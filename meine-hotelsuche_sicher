@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v128</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v136</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -215,6 +215,18 @@ input,select{
   0%,100%{border-color:#b91c1c;box-shadow:0 0 6px rgba(220,38,38,.35)}
   50%{border-color:#ef4444;box-shadow:0 0 18px rgba(239,68,68,.85)}
 }
+@keyframes pulseTitle{
+  0%,100%{
+    text-shadow:-1px -1px 0 #b91c1c,1px -1px 0 #b91c1c,
+      -1px 1px 0 #b91c1c,1px 1px 0 #b91c1c,
+      0 0 6px rgba(220,38,38,.45)
+  }
+  50%{
+    text-shadow:-1.5px -1.5px 0 #ef4444,1.5px -1.5px 0 #ef4444,
+      -1.5px 1.5px 0 #ef4444,1.5px 1.5px 0 #ef4444,
+      0 0 16px rgba(239,68,68,.95)
+  }
+}
 .hint{
   margin-top:12px;background:#0f2942;color:#fff;
   border:4px solid #dc2626;border-left:11px solid #b91c1c;
@@ -222,6 +234,11 @@ input,select{
   font-size:1.01rem;line-height:1.34;
   flex:1;display:flex;flex-direction:column;justify-content:center;
   animation:pulseHint 2.2s infinite ease-in-out
+}
+.hint-tit{
+  display:block;font-size:1.38rem;font-weight:900;
+  color:#fff;margin-bottom:4px;line-height:1.18;
+  animation:pulseTitle 2.2s infinite ease-in-out
 }
 .b-ag{
   background:#38bdf8;color:#0f172a;font-weight:900;
@@ -259,11 +276,11 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v128</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v136</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
-    <div class="seg" id="dt">23.11.2026</div>
+    <div class="seg" id="dt">29.11.2026</div>
     <div class="seg" id="nt">1 NACHT</div>
     <span class="seg act" id="navAct">🏨 HOTELSUCHE (AKTIV)</span>
     <a href="index.html" class="seg nav" id="navFlt">✈️ Flugsuche</a>
@@ -287,11 +304,11 @@ function enterHotel(){
     </div>
     <div class="f" id="cib">
       <label id="lblCi">Check-in (Anreise)</label>
-      <input type="date" id="ci" min="2026-11-26">
+      <input type="date" id="ci" min="2026-11-29">
     </div>
     <div class="f" id="cob">
       <label id="lblCo">Check-out (Abreise)</label>
-      <input type="date" id="co" min="2026-11-27">
+      <input type="date" id="co" min="2026-11-30">
     </div>
   </div>
   <div class="card">
@@ -400,21 +417,22 @@ function enterHotel(){
   </div>
   <div class="hint" id="hintBox">
     <div>
-      ℹ️ <b>Wichtiger Hinweis zur Hotelsuche:</b> Bitte kontrollieren
-      und ergänzen Sie je nach Bedarf auf der Buchungsseite unbedingt
-      alle Filter (z. B. 5 Sterne, mit Balkon usw.). Stellen Sie diese
-      bei Bedarf direkt auf der aktivierten Seite ein und aktivieren Sie
-      dort die Suche, um optimale Ergebnisse zu erhalten.
+      <span class="hint-tit">ℹ️ Wichtiger Hinweis zur Hotelsuche:</span>
+      Leider übernehmen
       <span class="b-ag">AGODA</span> und
-      <span class="b-tr">TRIVAGO</span> akzeptieren über unsere Suche
-      keine kleineren Orte! Große Städte wie Bangkok oder Paris laufen
-      sauber durch. Da Sie Reisedaten und Personenanzahl bereits über
-      unsere Seite hinterlegt haben, tippen Sie dort einfach bei
+      <span class="b-tr">TRIVAGO</span> die Reiseziele nicht direkt.
+      Deshalb lassen Sie bei Ihrer Suche mit
       <span class="b-ag">AGODA</span> und
-      <span class="b-tr">TRIVAGO</span> nur Ihren Zielort ein und
-      starten die Suche. Wir bitten diese technische Einschränkung der
-      Anbieter zu entschuldigen! Wir hätten gern mehr geliefert, aber
-      die mögen uns nicht. 🤣
+      <span class="b-tr">TRIVAGO</span> auf unserer Seite das
+      Reiseziel einfach offen (geben Sie nichts ein!!!). Ihre
+      Reisedaten und die Personenanzahl füllen Sie aber immer aus.
+      Beim Absprung auf die Seite von
+      <span class="b-ag">AGODA</span> oder
+      <span class="b-tr">TRIVAGO</span> brauchen Sie dann nur noch
+      die gewünschte Stadt dort einzutragen und die Suche zu starten.
+      Wir bitten, diese technische Einschränkung der Anbieter zu
+      entschuldigen! Wir hätten gern mehr geliefert, aber die mögen
+      uns nicht. 🤣
     </div>
   </div>
 </div>
@@ -427,7 +445,6 @@ var H_TR="www."+String.fromCharCode(116,114,105,118,97,103,111);
 var H_OM="geocoding-api."+
   String.fromCharCode(111,112,101,110,45,109,101,116,101,111)+".com";
 var acT=null,cc="de",selCountry="",bgmOn=false,lang="de";
-var agCache={},agBusy="";
 function readLang(){
   try{lang=(localStorage.getItem("pab_lang")==="en")?"en":"de";}catch(e){}
 }
@@ -447,10 +464,7 @@ function slugify(s){
   return normCity(s).replace(/^-+|-+$/g,"")
     .split(" ").join("-").split(".").join("-");
 }
-function findId(raw,k,cache){
-  if(cache&&Object.prototype.hasOwnProperty.call(cache,k)){
-    return Object.getOwnPropertyDescriptor(cache,k).value;
-  }
+function findId(raw,k){
   var p=raw.split(";"),i,kv;
   for(i=0;i<p.length;i++){
     kv=p.slice(i,i+1).pop().split(":");
@@ -459,27 +473,9 @@ function findId(raw,k,cache){
   return"";
 }
 var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
-  "palermo:16011;berlin:16154;hamburg:14764;muenchen:15836;"+
-  "munich:15836;frankfurt:15778;frankfurt am main:15778;"+
-  "koeln:15722;cologne:15722;duesseldorf:15737;stuttgart:15791;"+
-  "wien:14756;vienna:14756;hannover:15751;leipzig:15760;"+
-  "dresden:15740;nuernberg:15793;nuremberg:15793;bremen:15716;"+
-  "zuerich:16590;zurich:16590;paris:15470;london:233;"+
-  "rom:16582;rome:16582;barcelona:14563;madrid:16583;"+
-  "lissabon:15192;lisbon:15192;dubai:2994;istanbul:14932;"+
-  "amsterdam:13868;prag:16578;prague:16578;warschau:16107;"+
-  "warsaw:16107;budapest:15129;athen:16575;athens:16575;"+
-  "venedig:16585;venice:16585;florenz:16581;florence:16581;"+
-  "neapel:16584;naples:16584;bruessel:14672;brussels:14672;"+
-  "kopenhagen:14830;copenhagen:14830;stockholm:16143;oslo:15987;"+
-  "helsinki:15283;dublin:14916;new york:318;los angeles:12772;"+
-  "miami:12840;las vegas:17072;toronto:16254;sydney:14370;"+
-  "melbourne:14367;auckland:14453;kairo:14708;cairo:14708;"+
-  "hurghada:15342;marrakesch:15654;marrakech:15654;"+
-  "phuket:16056;chiang mai:7401;koh samui:17198;ko samui:17198;"+
-  "krabi:14865;singapur:4064;singapore:4064;kuala lumpur:14524;"+
-  "tokio:5085;tokyo:5085;manila:15644;cebu:4001;"+
-  "cebu city:4001;dumaguete:14925;pagadian:85509";
+  "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
+  "pagadian:85509;phuket:16056;singapur:4064;singapore:4064;"+
+  "tokio:5085;tokyo:5085;london:233;new york:318";
 var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
@@ -497,30 +493,11 @@ var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "hanoi:-3714993;singapur:-73635;singapore:-73635;"+
   "kuala lumpur:-2403010;tokio:-246227;tokyo:-246227;"+
   "manila:-2437894;cebu:-2421265;dumaguete:-2424739;"+
-  "pagadian:-2443809";
-var TR_DB="seevetal:200-5994;bangkok:200-15893";
-function getAid(c){return findId(AG_DB,normCity(c),agCache);}
-function getBid(c){return findId(BK_DB,normCity(c),null);}
-function getTid(c){return findId(TR_DB,normCity(c),null);}
-function resolveAgodaId(city){
-  var k=normCity(city);
-  if(!k||k.length<2||k===agBusy||getAid(city))return;
-  agBusy=k;
-  var u=P+H_AG+"/api/cronos/search/GetUnifiedSuggestResult/"+
-    "V1/1/1/0/"+encodeURIComponent(city)+"?languageId=1&origin=DE";
-  fetch(u).then(function(r){return r.json();}).then(function(j){
-    var a=(j&&j.ViewModelList)?j.ViewModelList:j;
-    if(Array.isArray(a))for(var i=0;i<a.length;i++){
-      var it=a.slice(i,i+1).pop();
-      if(it&&it.ObjectID&&String(it.ObjectID)!=="0"){
-        Object.defineProperty(agCache,k,{
-          value:String(it.ObjectID),configurable:true
-        });
-        upd();break;
-      }
-    }
-  }).catch(function(){});
-}
+  "pagadian:-2443809;goeteborg:-2482949;gothenburg:-2482949";
+var TR_DB="seevetal:200-5994;bangkok:200-15893;goeteborg:200-13702";
+function getAid(c){return findId(AG_DB,normCity(c));}
+function getBid(c){return findId(BK_DB,normCity(c));}
+function getTid(c){return findId(TR_DB,normCity(c));}
 function makeBadge(cls,txt){
   var sp=document.createElement("span");
   sp.className=cls;sp.textContent=txt;return sp;
@@ -529,11 +506,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v128"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v128";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v128"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v128";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -576,75 +553,89 @@ function applyLang(){
   $("lblSt").textContent=e?"Minimum Stars":"Mindest-Sterne";
   $("st0").textContent=e?"All Categories":"Alle Kategorien";
   $("st3").textContent=e
-    ?"3+ Stars \u2B50\u2B50\u2B50":"Ab 3 Sterne \u2B50\u2B50\u2B50";
+    ?"From 3 Stars \u2B50\u2B50\u2B50"
+    :"Ab 3 Sterne \u2B50\u2B50\u2B50";
   $("st4").textContent=e
-    ?"4+ Stars \u2B50\u2B50\u2B50\u2B50"
+    ?"From 4 Stars \u2B50\u2B50\u2B50\u2B50"
     :"Ab 4 Sterne \u2B50\u2B50\u2B50\u2B50";
   $("st5").textContent=e
     ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
     :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
   $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
-  var tickTxt=e
-    ?"Please urgently read the notices below in this search \u2022 "
-    :"Beachten Sie dringend die unten stehenden Hinweise "+
-      "in dieser Suche \u2022 ";
+  $("h1").textContent="Kayak Hotels";
+  $("h2").textContent="Expedia Hotels";
+  $("h3").textContent="Momondo";
+  $("h8").textContent="Airbnb";
+  var tMsg=e
+    ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
+    :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
-    el.textContent=tickTxt;
+    el.textContent=tMsg;
   });
   var hb=$("hintBox");hb.textContent="";
   var wrap=document.createElement("div");
-  var b1=document.createElement("b");
+  var b1=document.createElement("span");
+  b1.className="hint-tit";
   b1.textContent=e
-    ?"\u2139\uFE0F Important Notice on Hotel Search: "
-    :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche: ";
+    ?"\u2139\uFE0F Important Note on Hotel Search:"
+    :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche:";
   wrap.appendChild(b1);
   if(e){
     wrap.appendChild(document.createTextNode(
-      "Please check and add all filters (e.g. 5 stars, balcony, "+
-      "etc.) on the booking page as needed, and start the search "+
-      "there for best results. "
+      "Unfortunately, "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " do not accept smaller towns via our search! Big cities "+
-      "like Bangkok or Paris work smoothly. Since dates and guests "+
-      "are already entered, simply type your destination at "
+      " do not transfer destinations directly. Therefore, when "+
+      "searching with "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " and start searching. Sorry for this technical limitation "+
-      "\u2013 we would have loved to deliver more, but they don't "+
-      "like us. \uD83E\uDD23"
+      " on our page, simply leave the destination field empty "+
+      "(do not enter anything!!!). However, always fill in your "+
+      "travel dates and number of guests. Once redirected to "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" or "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      ", you only need to enter your desired city there and start "+
+      "the search. We apologize for this technical limitation of "+
+      "the providers! We would have loved to deliver more, but "+
+      "they don't like us. \uD83E\uDD23"
     ));
   }else{
     wrap.appendChild(document.createTextNode(
-      "Bitte kontrollieren und erg\u00e4nzen Sie je nach Bedarf "+
-      "auf der Buchungsseite unbedingt alle Filter (z. B. 5 Sterne, "+
-      "mit Balkon usw.). Stellen Sie diese bei Bedarf direkt auf der "+
-      "aktivierten Seite ein und aktivieren Sie dort die Suche, um "+
-      "optimale Ergebnisse zu erhalten. "
+      "Leider \u00fcbernehmen "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" und "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " akzeptieren \u00fcber unsere Suche keine kleineren Orte! "+
-      "Gro\u00dfe St\u00e4dte wie Bangkok oder Paris laufen sauber "+
-      "durch. Da Sie Reisedaten und Personenanzahl bereits \u00fcber "+
-      "unsere Seite hinterlegt haben, tippen Sie dort einfach bei "
+      " die Reiseziele nicht direkt. Deshalb lassen Sie bei "+
+      "Ihrer Suche mit "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" und "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " nur Ihren Zielort ein und starten die Suche. Wir bitten "+
-      "diese technische Einschr\u00e4nkung der Anbieter zu "+
-      "entschuldigen! Wir h\u00e4tten gern mehr geliefert, aber die "+
-      "m\u00f6gen uns nicht. \uD83E\uDD23"
+      " auf unserer Seite das Reiseziel einfach offen (geben "+
+      "Sie nichts ein!!!). Ihre Reisedaten und die Personenanzahl "+
+      "f\u00fcllen Sie aber immer aus. Beim Absprung auf die Seite von "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" oder "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " brauchen Sie dann nur noch die gew\u00fcnschte Stadt "+
+      "einzutragen und die Suche zu starten. Wir bitten, diese "+
+      "technische Einschr\u00e4nkung der Anbieter zu entschuldigen! "+
+      "Wir h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
+      "nicht. \uD83E\uDD23"
     ));
   }
   hb.appendChild(wrap);
@@ -684,7 +675,6 @@ function upd(){
   var px=+$("px").value||2,rm=+$("rm").value||1;
   var st=+$("st").value||0,ab=$("ab").checked;
   var aid=getAid(city),bid=getBid(city),tid=getTid(city);
-  if(city&&!aid)resolveAgodaId(city);
   $("f4").action=P+H_BK+"/searchresults.html";
   document.querySelectorAll(".htl").forEach(function(el){
     el.classList.toggle("off",ab);
@@ -730,11 +720,11 @@ function upd(){
     $("b_px").value=px;$("b_rm").value=rm;
     $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
     var agLoc=e?"en-gb":"de-de";
-    $("h5").href=P+H_AG+"/"+agLoc+"/search?"+
-      (aid?("city="+aid+"&"):"")+
-      "checkIn="+ci+"&checkOut="+co+"&los="+n+
+    var agCityId=aid||"16154";
+    $("h5").href=P+H_AG+"/"+agLoc+"/search?city="+agCityId+
+      "&checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
-      "&currency=EUR&cid=1844104";
+      "&currencyCode=EUR&languageId="+(e?"1":"9");
     var dt1=ci.replace(/-/g,""),dt2=co.replace(/-/g,"");
     var trHost=H_TR+(e?".co.uk":".de");
     var trBase=e?"/en-GB":"/de";
@@ -878,3 +868,5 @@ applyLang();upd();setInterval(upd,1000);
 </script>
 </body>
 </html>
+
+  
