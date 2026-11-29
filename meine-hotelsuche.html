@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v129</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v130</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,11 +259,11 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v129</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v130</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
-    <div class="seg" id="dt">23.11.2026</div>
+    <div class="seg" id="dt">29.11.2026</div>
     <div class="seg" id="nt">1 NACHT</div>
     <span class="seg act" id="navAct">🏨 HOTELSUCHE (AKTIV)</span>
     <a href="index.html" class="seg nav" id="navFlt">✈️ Flugsuche</a>
@@ -287,11 +287,11 @@ function enterHotel(){
     </div>
     <div class="f" id="cib">
       <label id="lblCi">Check-in (Anreise)</label>
-      <input type="date" id="ci" min="2026-11-26">
+      <input type="date" id="ci" min="2026-11-29">
     </div>
     <div class="f" id="cob">
       <label id="lblCo">Check-out (Abreise)</label>
-      <input type="date" id="co" min="2026-11-27">
+      <input type="date" id="co" min="2026-11-30">
     </div>
   </div>
   <div class="card">
@@ -464,25 +464,82 @@ var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
   "koeln:15722;cologne:15722;duesseldorf:15737;stuttgart:15791;"+
   "wien:14756;vienna:14756;hannover:15751;leipzig:15760;"+
   "dresden:15740;nuernberg:15793;nuremberg:15793;bremen:15716;"+
-  "zuerich:16590;zurich:16590;paris:15470;london:233;"+
-  "rom:16582;rome:16582;barcelona:14563;madrid:16583;"+
-  "lissabon:15192;lisbon:15192;dubai:2994;istanbul:14932;"+
-  "amsterdam:13868;prag:16578;prague:16578;warschau:16107;"+
-  "warsaw:16107;budapest:15129;athen:16575;athens:16575;"+
-  "venedig:16585;venice:16585;florenz:16581;florence:16581;"+
-  "neapel:16584;naples:16584;bruessel:14672;brussels:14672;"+
-  "kopenhagen:14830;copenhagen:14830;stockholm:16143;oslo:15987;"+
-  "helsinki:15283;dublin:14916;new york:318;los angeles:12772;"+
-  "miami:12840;las vegas:17072;toronto:16254;sydney:14370;"+
-  "melbourne:14367;auckland:14453;kairo:14708;cairo:14708;"+
-  "hurghada:15342;marrakesch:15654;marrakech:15654;"+
-  "phuket:16056;chiang mai:7401;koh samui:17198;ko samui:17198;"+
-  "krabi:14865;pattaya:16025;hua hin:15338;singapur:4064;"+
-  "singapore:4064;kuala lumpur:14524;tokio:5085;tokyo:5085;"+
+  "dortmund:15735;essen:15744;duisburg:15738;bochum:15712;"+
+  "wuppertal:15808;bielefeld:15710;bonn:15713;muenster:15837;"+
+  "karlsruhe:15757;mannheim:15767;augsburg:15703;wiesbaden:15806;"+
+  "aachen:15698;kiel:15758;luebeck:15764;rostock:15784;"+
+  "magdeburg:15765;dessau:15731;dessau-rosslau:15731;erfurt:15743;"+
+  "potsdam:15780;freiburg:15746;heidelberg:15752;regensburg:15782;"+
+  "wuerzburg:15807;konstanz:15759;sylt:16171;usedom:16322;"+
+  "ruegen:16096;salzburg:16098;innsbruck:15360;graz:14746;"+
+  "linz:15602;zuerich:16590;zurich:16590;genf:15058;geneva:15058;"+
+  "basel:14566;bern:14585;luzern:15628;lucerne:15628;"+
+  "paris:15470;nizza:15928;nice:15928;lyon:15630;marseille:15656;"+
+  "bordeaux:14642;strassburg:16150;strasbourg:16150;cannes:14717;"+
+  "london:233;manchester:15642;edinburgh:14949;liverpool:15604;"+
+  "glasgow:15068;birmingham:14602;dublin:14916;cork:14834;"+
+  "rom:16582;rome:16582;venedig:16585;venice:16585;florenz:16581;"+
+  "florence:16581;neapel:16584;naples:16584;turin:16283;"+
+  "bologna:14637;verona:16344;genua:15059;genoa:15059;"+
+  "catania:14734;bari:14564;sardinien:16100;sizilien:16117;"+
+  "barcelona:14563;madrid:16583;valencia:16333;sevilla:16112;"+
+  "seville:16112;malaga:15639;bilbao:14599;palma:16012;"+
+  "mallorca:15640;ibiza:15351;teneriffa:16207;tenerife:16207;"+
+  "gran canaria:15080;fuerteventura:15035;lanzarote:15564;"+
+  "lissabon:15192;lisbon:15192;porto:16066;faro:15003;"+
+  "madeira:15636;funchal:15037;amsterdam:13868;rotterdam:16091;"+
+  "den haag:16216;the hague:16216;utrecht:16325;bruessel:14672;"+
+  "brussels:14672;antwerpen:13885;antwerp:13885;bruegge:14670;"+
+  "bruges:14670;luxemburg:15627;luxembourg:15627;"+
+  "kopenhagen:14830;copenhagen:14830;aarhus:13815;"+
+  "stockholm:16143;goeteborg:15076;gothenburg:15076;malmoe:15641;"+
+  "malmo:15641;oslo:15987;bergen:14582;stavanger:16141;"+
+  "tromsoe:16276;tromso:16276;helsinki:15283;reykjavik:16083;"+
+  "prag:16578;prague:16578;warschau:16107;warsaw:16107;"+
+  "krakau:15517;krakow:15517;danzig:15055;gdansk:15055;"+
+  "breslau:16386;wroclaw:16386;budapest:15129;bratislava:14653;"+
+  "ljubljana:15607;zagreb:16406;split:16136;dubrovnik:14918;"+
+  "belgrad:14575;belgrade:14575;bukarest:14674;bucharest:14674;"+
+  "sofia:16127;athen:16575;athens:16575;thessaloniki:16220;"+
+  "kreta:14842;crete:14842;rhodos:16085;rhodes:16085;"+
+  "korfu:14833;corfu:14833;mykonos:15845;santorin:16101;"+
+  "santorini:16101;nikosia:15931;nicosia:15931;valletta:16334;"+
+  "malta:15643;istanbul:14932;antalya:13884;izmir:15374;"+
+  "ankara:13881;bodrum:14632;dubai:2994;abu dhabi:13825;"+
+  "doha:14908;maskat:15841;muscat:15841;riad:16088;riyadh:16088;"+
+  "tel aviv:16204;jerusalem:15393;amman:13867;kairo:14708;"+
+  "cairo:14708;hurghada:15342;sharm el sheikh:16114;"+
+  "luxor:15629;marrakesch:15654;marrakech:15654;casablanca:14730;"+
+  "agadir:13831;tunis:16282;kapstadt:14722;cape town:14722;"+
+  "johannesburg:15399;nairobi:15855;sansibar:16407;zanzibar:16407;"+
+  "mauritius:15666;seychellen:16113;seychelles:16113;"+
+  "malediven:15638;maldives:15638;male:15640;new york:318;"+
+  "los angeles:12772;san francisco:16099;miami:12840;"+
+  "las vegas:17072;chicago:14772;orlando:15984;boston:14645;"+
+  "washington:16362;seattle:16108;honolulu:15326;hawaii:15275;"+
+  "toronto:16254;vancouver:16336;montreal:15826;cancun:14716;"+
+  "mexiko-stadt:15693;mexico city:15693;havanna:15274;havana:15274;"+
+  "punta cana:16072;rio de janeiro:16087;sao paulo:16102;"+
+  "buenos aires:14676;santiago:16100;lima:15597;bogota:14634;"+
+  "sydney:14370;melbourne:14367;brisbane:14659;perth:16036;"+
+  "auckland:14453;queenstown:16075;phuket:16056;chiang mai:7401;"+
+  "chiang rai:14771;koh samui:17198;ko samui:17198;krabi:14865;"+
+  "pattaya:16025;hua hin:15338;koh phangan:15499;koh tao:15501;"+
+  "khao lak:15457;singapur:4064;singapore:4064;kuala lumpur:14524;"+
+  "penang:16030;langkawi:15562;kota kinabalu:15509;jakarta:15382;"+
+  "bali:17193;denpasar:14899;ubud:16304;lombok:15612;"+
+  "hanoi:15262;ho-chi-minh-stadt:15316;saigon:15316;da nang:14887;"+
+  "hoi an:15322;nha trang:15926;phu quoc:16057;siem reap:16119;"+
+  "phnom penh:16054;vientiane:16348;luang prabang:15620;"+
   "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
   "pagadian:85509;davao:14893;angeles:13878;boracay:14641;"+
-  "el nido:14957;palawan:16010;bohol:14635;tagbilaran:16176";
-var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
+  "el nido:14957;palawan:16010;bohol:14635;tagbilaran:16176;"+
+  "hongkong:16808;hong kong:16808;macau:15633;taipeh:16180;"+
+  "taipei:16180;tokio:5085;tokyo:5085;osaka:15986;kyoto:15532;"+
+  "seoul:14690;busan:14681;peking:14573;beijing:14573;"+
+  "shanghai:16113;neu-delhi:15916;new delhi:15916;mumbai:15835;"+
+  "goa:15072;colombo:14815;kathmandu:15437";
+  var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
   "frankfurt am main:-1771148;koeln:-1810561;cologne:-1810561;"+
@@ -499,8 +556,8 @@ var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "hanoi:-3714993;singapur:-73635;singapore:-73635;"+
   "kuala lumpur:-2403010;tokio:-246227;tokyo:-246227;"+
   "manila:-2437894;cebu:-2421265;dumaguete:-2424739;"+
-  "pagadian:-2443809";
-var TR_DB="seevetal:200-5994;bangkok:200-15893";
+  "pagadian:-2443809;goeteborg:-2482949;gothenburg:-2482949";
+var TR_DB="seevetal:200-5994;bangkok:200-15893;goeteborg:200-13702";
 function getAid(c){return findId(AG_DB,normCity(c),agCache);}
 function getBid(c){return findId(BK_DB,normCity(c),null);}
 function getTid(c){return findId(TR_DB,normCity(c),null);}
@@ -531,11 +588,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v129"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v129";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v130"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v130";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v129"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v129";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v130"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v130";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -587,9 +644,9 @@ function applyLang(){
     ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
     :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
   $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
-  $("h1").textContent=e?"Kayak Hotels":"Kayak Hotels";
-  $("h2").textContent=e?"Expedia Hotels":"Expedia Hotels";
-  $("h3").textContent=e?"Momondo":"Momondo";
+  $("h1").textContent="Kayak Hotels";
+  $("h2").textContent="Expedia Hotels";
+  $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
   var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
@@ -614,17 +671,17 @@ function applyLang(){
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " do not accept smaller towns via our search! Big cities "+
-      "like Bangkok or Paris work smoothly. Since dates and guests "+
+      " do not accept smaller towns via our search! Over 200 "+
+      "major cities worldwide run smoothly. Since dates and guests "+
       "are already entered, simply type your destination at "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " and start searching. Sorry for this technical limitation "+
-      "\u2013 we would have loved to deliver more, but they don't "+
-      "like us. \uD83E\uDD23"
+      " if a small town does not appear directly. Sorry for this "+
+      "technical limitation \u2013 we would have loved to deliver "+
+      "more, but they don't like us. \uD83E\uDD23"
     ));
   }else{
     wrap.appendChild(document.createTextNode(
@@ -639,7 +696,7 @@ function applyLang(){
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
       " akzeptieren \u00fcber unsere Suche keine kleineren Orte! "+
-      "Gro\u00dfe St\u00e4dte wie Bangkok oder Paris laufen sauber "+
+      "\u00dcber 200 gro\u00dfe St\u00e4dte weltweit laufen sauber "+
       "durch. Da Sie Reisedaten und Personenanzahl bereits \u00fcber "+
       "unsere Seite hinterlegt haben, tippen Sie dort einfach bei "
     ));
@@ -647,10 +704,10 @@ function applyLang(){
     wrap.appendChild(document.createTextNode(" und "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " nur Ihren Zielort ein und starten die Suche. Wir bitten "+
-      "diese technische Einschr\u00e4nkung der Anbieter zu "+
-      "entschuldigen! Wir h\u00e4tten gern mehr geliefert, aber die "+
-      "m\u00f6gen uns nicht. \uD83E\uDD23"
+      " nur Ihren Zielort ein, falls ein kleiner Ort nicht direkt "+
+      "erscheint. Wir bitten diese technische Einschr\u00e4nkung der "+
+      "Anbieter zu entschuldigen! Wir h\u00e4tten gern mehr geliefert, "+
+      "aber die m\u00f6gen uns nicht. \uD83E\uDD23"
     ));
   }
   hb.appendChild(wrap);
@@ -736,9 +793,9 @@ function upd(){
     $("b_px").value=px;$("b_rm").value=rm;
     $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
     var agLoc=e?"en-gb":"de-de";
-    $("h5").href=P+H_AG+"/"+agLoc+"/search?"+
+    var agPath=aid?"/search":"/index.html";
+    $("h5").href=P+H_AG+"/"+agLoc+agPath+"?"+
       (aid?("city="+aid+"&"):"")+
-      (city?("textToSearch="+qFull+"&"):"")+
       "checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
       "&currencyCode=EUR&languageId="+(e?"1":"9");
