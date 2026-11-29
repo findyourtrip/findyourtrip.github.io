@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v128</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v129</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,7 +259,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v128</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v129</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -477,9 +477,11 @@ var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
   "melbourne:14367;auckland:14453;kairo:14708;cairo:14708;"+
   "hurghada:15342;marrakesch:15654;marrakech:15654;"+
   "phuket:16056;chiang mai:7401;koh samui:17198;ko samui:17198;"+
-  "krabi:14865;singapur:4064;singapore:4064;kuala lumpur:14524;"+
-  "tokio:5085;tokyo:5085;manila:15644;cebu:4001;"+
-  "cebu city:4001;dumaguete:14925;pagadian:85509";
+  "krabi:14865;pattaya:16025;hua hin:15338;singapur:4064;"+
+  "singapore:4064;kuala lumpur:14524;tokio:5085;tokyo:5085;"+
+  "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
+  "pagadian:85509;davao:14893;angeles:13878;boracay:14641;"+
+  "el nido:14957;palawan:16010;bohol:14635;tagbilaran:16176";
 var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
@@ -529,11 +531,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v128"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v128";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v129"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v129";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v128"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v128";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v129"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v129";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -576,26 +578,30 @@ function applyLang(){
   $("lblSt").textContent=e?"Minimum Stars":"Mindest-Sterne";
   $("st0").textContent=e?"All Categories":"Alle Kategorien";
   $("st3").textContent=e
-    ?"3+ Stars \u2B50\u2B50\u2B50":"Ab 3 Sterne \u2B50\u2B50\u2B50";
+    ?"From 3 Stars \u2B50\u2B50\u2B50"
+    :"Ab 3 Sterne \u2B50\u2B50\u2B50";
   $("st4").textContent=e
-    ?"4+ Stars \u2B50\u2B50\u2B50\u2B50"
+    ?"From 4 Stars \u2B50\u2B50\u2B50\u2B50"
     :"Ab 4 Sterne \u2B50\u2B50\u2B50\u2B50";
   $("st5").textContent=e
     ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
     :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
   $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
-  var tickTxt=e
-    ?"Please urgently read the notices below in this search \u2022 "
-    :"Beachten Sie dringend die unten stehenden Hinweise "+
-      "in dieser Suche \u2022 ";
+  $("h1").textContent=e?"Kayak Hotels":"Kayak Hotels";
+  $("h2").textContent=e?"Expedia Hotels":"Expedia Hotels";
+  $("h3").textContent=e?"Momondo":"Momondo";
+  $("h8").textContent="Airbnb";
+  var tMsg=e
+    ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
+    :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
-    el.textContent=tickTxt;
+    el.textContent=tMsg;
   });
   var hb=$("hintBox");hb.textContent="";
   var wrap=document.createElement("div");
   var b1=document.createElement("b");
   b1.textContent=e
-    ?"\u2139\uFE0F Important Notice on Hotel Search: "
+    ?"\u2139\uFE0F Important Note on Hotel Search: "
     :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche: ";
   wrap.appendChild(b1);
   if(e){
@@ -732,9 +738,10 @@ function upd(){
     var agLoc=e?"en-gb":"de-de";
     $("h5").href=P+H_AG+"/"+agLoc+"/search?"+
       (aid?("city="+aid+"&"):"")+
+      (city?("textToSearch="+qFull+"&"):"")+
       "checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
-      "&currency=EUR&cid=1844104";
+      "&currencyCode=EUR&languageId="+(e?"1":"9");
     var dt1=ci.replace(/-/g,""),dt2=co.replace(/-/g,"");
     var trHost=H_TR+(e?".co.uk":".de");
     var trBase=e?"/en-GB":"/de";
