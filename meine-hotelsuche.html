@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v134</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v135</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,7 +259,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v134</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v135</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -400,21 +400,21 @@ function enterHotel(){
   </div>
   <div class="hint" id="hintBox">
     <div>
-      ℹ️ <b>Wichtiger Hinweis zur Hotelsuche:</b> Bitte kontrollieren
-      und ergänzen Sie je nach Bedarf auf der Buchungsseite unbedingt
-      alle Filter (z. B. 5 Sterne, mit Balkon usw.). Stellen Sie diese
-      bei Bedarf direkt auf der aktivierten Seite ein und aktivieren Sie
-      dort die Suche, um optimale Ergebnisse zu erhalten.
+      ℹ️ <b>Wichtiger Hinweis zur Hotelsuche:</b> Leider übernehmen
       <span class="b-ag">AGODA</span> und
-      <span class="b-tr">TRIVAGO</span> akzeptieren über unsere Suche
-      keine kleineren Orte! Große Städte wie Bangkok oder Paris laufen
-      sauber durch. Da Sie Reisedaten und Personenanzahl bereits über
-      unsere Seite hinterlegt haben, tippen Sie dort einfach bei
+      <span class="b-tr">TRIVAGO</span> die Reiseziele nicht direkt.
+      Deshalb lassen Sie bei Ihrer Suche mit
       <span class="b-ag">AGODA</span> und
-      <span class="b-tr">TRIVAGO</span> nur Ihren Zielort ein und
-      starten die Suche. Wir bitten diese technische Einschränkung der
-      Anbieter zu entschuldigen! Wir hätten gern mehr geliefert, aber
-      die mögen uns nicht. 🤣
+      <span class="b-tr">TRIVAGO</span> auf unserer Seite das
+      Reiseziel einfach offen (geben Sie nichts ein!!!). Ihre
+      Reisedaten und die Personenanzahl füllen Sie aber immer aus.
+      Beim Absprung auf die Seite von
+      <span class="b-ag">AGODA</span> oder
+      <span class="b-tr">TRIVAGO</span> brauchen Sie dann nur noch
+      die gewünschte Stadt dort einzutragen und die Suche zu starten.
+      Wir bitten, diese technische Einschränkung der Anbieter zu
+      entschuldigen! Wir hätten gern mehr geliefert, aber die mögen
+      uns nicht. 🤣
     </div>
   </div>
 </div>
@@ -488,11 +488,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v134"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v134";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v135"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v135";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v134"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v134";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v135"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v135";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -544,10 +544,6 @@ function applyLang(){
     ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
     :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
   $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
-  $("h1").textContent="Kayak Hotels";
-  $("h2").textContent="Expedia Hotels";
-  $("h3").textContent="Momondo";
-  $("h8").textContent="Airbnb";
   var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
@@ -563,52 +559,60 @@ function applyLang(){
   wrap.appendChild(b1);
   if(e){
     wrap.appendChild(document.createTextNode(
-      "Please check and add all filters (e.g. 5 stars, balcony, "+
-      "etc.) on the booking page as needed, and start the search "+
-      "there for best results. "
+      "Unfortunately, "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " do not accept smaller towns via our search! Big cities "+
-      "like Bangkok or Manila run smoothly. Since dates and guests "+
-      "are already entered, simply type your destination into the "+
-      "empty search bar at "
+      " do not transfer destinations directly. Therefore, when "+
+      "searching with "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " and start searching. Sorry for this technical limitation "+
-      "\u2013 we would have loved to deliver more, but they don't "+
-      "like us. \uD83E\uDD23"
+      " on our page, simply leave the destination field empty "+
+      "(do not enter anything!!!). However, always fill in your "+
+      "travel dates and number of guests. Once redirected to "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" or "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      ", you only need to enter your desired city there and start "+
+      "the search. We apologize for this technical limitation of "+
+      "the providers! We would have loved to deliver more, but "+
+      "they don't like us. \uD83E\uDD23"
     ));
   }else{
     wrap.appendChild(document.createTextNode(
-      "Bitte kontrollieren und erg\u00e4nzen Sie je nach Bedarf "+
-      "auf der Buchungsseite unbedingt alle Filter (z. B. 5 Sterne, "+
-      "mit Balkon usw.). Stellen Sie diese bei Bedarf direkt auf der "+
-      "aktivierten Seite ein und aktivieren Sie dort die Suche, um "+
-      "optimale Ergebnisse zu erhalten. "
+      "Leider \u00fcbernehmen "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" und "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " akzeptieren \u00fcber unsere Suche keine kleineren Orte! "+
-      "Gro\u00dfe St\u00e4dte wie Bangkok oder Manila laufen sauber "+
-      "durch. Da Sie Reisedaten und Personenanzahl bereits \u00fcber "+
-      "unsere Seite hinterlegt haben, tippen Sie dort einfach bei "
+      " die Reiseziele nicht direkt. Deshalb lassen Sie bei "+
+      "Ihrer Suche mit "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
     wrap.appendChild(document.createTextNode(" und "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " nur Ihren Zielort in das leere Suchfeld ein und starten "+
-      "Sie die Suche. Wir bitten diese technische Einschr\u00e4nkung "+
-      "der Anbieter zu entschuldigen! Wir h\u00e4tten gern mehr "+
-      "geliefert, aber die m\u00f6gen uns nicht. \uD83E\uDD23"
+      " auf unserer Seite das Reiseziel einfach offen (geben "+
+      "Sie nichts ein!!!). Ihre Reisedaten und die Personenanzahl "+
+      "f\u00fcllen Sie aber immer aus. Beim Absprung auf die Seite von "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" oder "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " brauchen Sie dann dort nur noch die gew\u00fcnschte Stadt "+
+      "einzutragen und die Suche zu starten. Wir bitten, diese "+
+      "technische Einschr\u00e4nkung der Anbieter zu entschuldigen! "+
+      "Wir h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
+      "nicht. \uD83E\uDD23"
     ));
   }
   hb.appendChild(wrap);
@@ -841,3 +845,8 @@ applyLang();upd();setInterval(upd,1000);
 </script>
 </body>
 </html>
+  $("h1").textContent="Kayak Hotels";
+  $("h2").textContent="Expedia Hotels";
+  $("h3").textContent="Momondo";
+  $("h8").textContent="Airbnb";
+  
