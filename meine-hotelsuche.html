@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v133</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v134</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,7 +259,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v133</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v134</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -455,9 +455,9 @@ function findId(raw,k){
   return"";
 }
 var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
-  "berlin:16154;manila:15644;cebu:4001;cebu city:4001;"+
-  "dumaguete:14925;pagadian:85509;phuket:16056;singapur:4064;"+
-  "singapore:4064;tokio:5085;tokyo:5085;london:233;new york:318";
+  "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
+  "pagadian:85509;phuket:16056;singapur:4064;singapore:4064;"+
+  "tokio:5085;tokyo:5085;london:233;new york:318";
 var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
@@ -488,11 +488,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v133"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v133";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v134"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v134";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v133"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v133";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v134"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v134";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -571,17 +571,18 @@ function applyLang(){
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " do not accept smaller towns directly via our search! Big "+
-      "cities like Bangkok or Berlin run smoothly. For other towns, "+
-      "a placeholder city appears at "
+      " do not accept smaller towns via our search! Big cities "+
+      "like Bangkok or Manila run smoothly. Since dates and guests "+
+      "are already entered, simply type your destination into the "+
+      "empty search bar at "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" and "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " while your dates and guests are already saved \u2013 "+
-      "simply type your destination into the search bar there and "+
-      "start searching. Sorry for this technical limitation \u2013 "+
-      "we would have loved to deliver more, but they don't like "+
-      "us. \uD83E\uDD23"
+      " and start searching. Sorry for this technical limitation "+
+      "\u2013 we would have loved to deliver more, but they don't "+
+      "like us. \uD83E\uDD23"
     ));
   }else{
     wrap.appendChild(document.createTextNode(
@@ -596,18 +597,18 @@ function applyLang(){
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
       " akzeptieren \u00fcber unsere Suche keine kleineren Orte! "+
-      "Gro\u00dfe St\u00e4dte wie Bangkok oder Berlin laufen sauber "+
-      "durch. Bei anderen Orten erscheint bei "
+      "Gro\u00dfe St\u00e4dte wie Bangkok oder Manila laufen sauber "+
+      "durch. Da Sie Reisedaten und Personenanzahl bereits \u00fcber "+
+      "unsere Seite hinterlegt haben, tippen Sie dort einfach bei "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" und "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " oben zun\u00e4chst ein Platzhalter-Ort, w\u00e4hrend Ihre "+
-      "Reisedaten und Personenanzahl bereits \u00fcbernommen sind "+
-      "\u2013 tippen Sie dort oben einfach Ihren Zielort ein und "+
-      "starten Sie die Suche. Wir bitten diese technische "+
-      "Einschr\u00e4nkung der Anbieter zu entschuldigen! Wir "+
-      "h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
-      "nicht. \uD83E\uDD23"
+      " nur Ihren Zielort in das leere Suchfeld ein und starten "+
+      "Sie die Suche. Wir bitten diese technische Einschr\u00e4nkung "+
+      "der Anbieter zu entschuldigen! Wir h\u00e4tten gern mehr "+
+      "geliefert, aber die m\u00f6gen uns nicht. \uD83E\uDD23"
     ));
   }
   hb.appendChild(wrap);
@@ -692,7 +693,7 @@ function upd(){
     $("b_px").value=px;$("b_rm").value=rm;
     $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
     var agLoc=e?"en-gb":"de-de";
-    var agCityId=aid||"9395";
+    var agCityId=aid||"16154";
     $("h5").href=P+H_AG+"/"+agLoc+"/search?city="+agCityId+
       "&checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
