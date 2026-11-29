@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v132</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v133</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,7 +259,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v132</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v133</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -488,11 +488,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v132"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v132";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v133"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v133";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v132"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v132";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v133"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v133";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -548,7 +548,7 @@ function applyLang(){
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-   var tMsg=e
+  var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
@@ -571,17 +571,17 @@ function applyLang(){
     wrap.appendChild(document.createTextNode(" and "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " do not accept smaller towns via our search! Big cities "+
-      "like Bangkok or Paris run smoothly. Since dates and guests "+
-      "are already entered, simply type your destination at "
+      " do not accept smaller towns directly via our search! Big "+
+      "cities like Bangkok or Berlin run smoothly. For other towns, "+
+      "a placeholder city appears at "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
-    wrap.appendChild(document.createTextNode(" and "));
-    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " and start searching. Sorry for this technical limitation "+
-      "\u2013 we would have loved to deliver more, but they don't "+
-      "like us. \uD83E\uDD23"
+      " while your dates and guests are already saved \u2013 "+
+      "simply type your destination into the search bar there and "+
+      "start searching. Sorry for this technical limitation \u2013 "+
+      "we would have loved to deliver more, but they don't like "+
+      "us. \uD83E\uDD23"
     ));
   }else{
     wrap.appendChild(document.createTextNode(
@@ -596,18 +596,18 @@ function applyLang(){
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
       " akzeptieren \u00fcber unsere Suche keine kleineren Orte! "+
-      "Gro\u00dfe St\u00e4dte wie Bangkok oder Paris laufen sauber "+
-      "durch. Da Sie Reisedaten und Personenanzahl bereits \u00fcber "+
-      "unsere Seite hinterlegt haben, tippen Sie dort einfach bei "
+      "Gro\u00dfe St\u00e4dte wie Bangkok oder Berlin laufen sauber "+
+      "durch. Bei anderen Orten erscheint bei "
     ));
     wrap.appendChild(makeBadge("b-ag","AGODA"));
-    wrap.appendChild(document.createTextNode(" und "));
-    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " nur Ihren Zielort ein und starten die Suche. Wir bitten "+
-      "diese technische Einschr\u00e4nkung der Anbieter zu "+
-      "entschuldigen! Wir h\u00e4tten gern mehr geliefert, aber die "+
-      "m\u00f6gen uns nicht. \uD83E\uDD23"
+      " oben zun\u00e4chst ein Platzhalter-Ort, w\u00e4hrend Ihre "+
+      "Reisedaten und Personenanzahl bereits \u00fcbernommen sind "+
+      "\u2013 tippen Sie dort oben einfach Ihren Zielort ein und "+
+      "starten Sie die Suche. Wir bitten diese technische "+
+      "Einschr\u00e4nkung der Anbieter zu entschuldigen! Wir "+
+      "h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
+      "nicht. \uD83E\uDD23"
     ));
   }
   hb.appendChild(wrap);
@@ -628,12 +628,6 @@ function playBgm(){
 function toggleBgm(){
   var a=$("bgm");if(!a)return;
   if(bgmOn){a.pause();bgmOn=false;updBgmBtn();}else{playBgm();}
-}
-function makeGuid(){
-  return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
-    var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);
-    return v.toString(16);
-  });
 }
 function upd(){
   readLang();var e=isEn(),loc=e?"en-GB":"de-DE";
@@ -698,13 +692,11 @@ function upd(){
     $("b_px").value=px;$("b_rm").value=rm;
     $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
     var agLoc=e?"en-gb":"de-de";
-    var agQ=aid
-      ?("city="+aid+"&")
-      :(city?("textToSearch="+qFull+"&searchText="+qFull+"&selectedproperty=0&guid="+makeGuid()+"&"):"");
-    $("h5").href=P+H_AG+"/"+agLoc+"/search?"+agQ+
-      "checkIn="+ci+"&checkOut="+co+"&los="+n+
+    var agCityId=aid||"9395";
+    $("h5").href=P+H_AG+"/"+agLoc+"/search?city="+agCityId+
+      "&checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
-      "&currencyCode=EUR&origin=DE&languageId="+(e?"1":"9");
+      "&currencyCode=EUR&languageId="+(e?"1":"9");
     var dt1=ci.replace(/-/g,""),dt2=co.replace(/-/g,"");
     var trHost=H_TR+(e?".co.uk":".de");
     var trBase=e?"/en-GB":"/de";
