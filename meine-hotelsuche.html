@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v135</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v136</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -215,6 +215,18 @@ input,select{
   0%,100%{border-color:#b91c1c;box-shadow:0 0 6px rgba(220,38,38,.35)}
   50%{border-color:#ef4444;box-shadow:0 0 18px rgba(239,68,68,.85)}
 }
+@keyframes pulseTitle{
+  0%,100%{
+    text-shadow:-1px -1px 0 #b91c1c,1px -1px 0 #b91c1c,
+      -1px 1px 0 #b91c1c,1px 1px 0 #b91c1c,
+      0 0 6px rgba(220,38,38,.45)
+  }
+  50%{
+    text-shadow:-1.5px -1.5px 0 #ef4444,1.5px -1.5px 0 #ef4444,
+      -1.5px 1.5px 0 #ef4444,1.5px 1.5px 0 #ef4444,
+      0 0 16px rgba(239,68,68,.95)
+  }
+}
 .hint{
   margin-top:12px;background:#0f2942;color:#fff;
   border:4px solid #dc2626;border-left:11px solid #b91c1c;
@@ -222,6 +234,11 @@ input,select{
   font-size:1.01rem;line-height:1.34;
   flex:1;display:flex;flex-direction:column;justify-content:center;
   animation:pulseHint 2.2s infinite ease-in-out
+}
+.hint-tit{
+  display:block;font-size:1.38rem;font-weight:900;
+  color:#fff;margin-bottom:4px;line-height:1.18;
+  animation:pulseTitle 2.2s infinite ease-in-out
 }
 .b-ag{
   background:#38bdf8;color:#0f172a;font-weight:900;
@@ -259,7 +276,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v135</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v136</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -400,7 +417,8 @@ function enterHotel(){
   </div>
   <div class="hint" id="hintBox">
     <div>
-      ℹ️ <b>Wichtiger Hinweis zur Hotelsuche:</b> Leider übernehmen
+      <span class="hint-tit">ℹ️ Wichtiger Hinweis zur Hotelsuche:</span>
+      Leider übernehmen
       <span class="b-ag">AGODA</span> und
       <span class="b-tr">TRIVAGO</span> die Reiseziele nicht direkt.
       Deshalb lassen Sie bei Ihrer Suche mit
@@ -488,11 +506,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v135"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v135";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v135"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v135";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -544,6 +562,10 @@ function applyLang(){
     ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
     :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
   $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
+  $("h1").textContent="Kayak Hotels";
+  $("h2").textContent="Expedia Hotels";
+  $("h3").textContent="Momondo";
+  $("h8").textContent="Airbnb";
   var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
@@ -552,10 +574,11 @@ function applyLang(){
   });
   var hb=$("hintBox");hb.textContent="";
   var wrap=document.createElement("div");
-  var b1=document.createElement("b");
+  var b1=document.createElement("span");
+  b1.className="hint-tit";
   b1.textContent=e
-    ?"\u2139\uFE0F Important Note on Hotel Search: "
-    :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche: ";
+    ?"\u2139\uFE0F Important Note on Hotel Search:"
+    :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche:";
   wrap.appendChild(b1);
   if(e){
     wrap.appendChild(document.createTextNode(
@@ -608,7 +631,7 @@ function applyLang(){
     wrap.appendChild(document.createTextNode(" oder "));
     wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
     wrap.appendChild(document.createTextNode(
-      " brauchen Sie dann dort nur noch die gew\u00fcnschte Stadt "+
+      " brauchen Sie dann nur noch die gew\u00fcnschte Stadt "+
       "einzutragen und die Suche zu starten. Wir bitten, diese "+
       "technische Einschr\u00e4nkung der Anbieter zu entschuldigen! "+
       "Wir h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
@@ -845,8 +868,5 @@ applyLang();upd();setInterval(upd,1000);
 </script>
 </body>
 </html>
-  $("h1").textContent="Kayak Hotels";
-  $("h2").textContent="Expedia Hotels";
-  $("h3").textContent="Momondo";
-  $("h8").textContent="Airbnb";
+
   
