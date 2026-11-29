@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v131</title>
+<title id="pgTit">🏨 Meine Hotelsuche PRO v132</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -259,7 +259,7 @@ function enterHotel(){
 }
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v131</h1>
+  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v132</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -488,11 +488,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v131"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v131";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v132"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v132";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v131"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v131";
+    ?"\uD83C\uDFE8 My Hotel Search PRO v132"
+    :"\uD83C\uDFE8 Meine Hotelsuche PRO v132";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -548,7 +548,7 @@ function applyLang(){
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-  var tMsg=e
+   var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
@@ -629,6 +629,12 @@ function toggleBgm(){
   var a=$("bgm");if(!a)return;
   if(bgmOn){a.pause();bgmOn=false;updBgmBtn();}else{playBgm();}
 }
+function makeGuid(){
+  return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+    var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);
+    return v.toString(16);
+  });
+}
 function upd(){
   readLang();var e=isEn(),loc=e?"en-GB":"de-DE";
   var now=new Date(),t=iso(now);
@@ -692,12 +698,13 @@ function upd(){
     $("b_px").value=px;$("b_rm").value=rm;
     $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
     var agLoc=e?"en-gb":"de-de";
-    var agPath=aid?"/search":"/index.html";
-    $("h5").href=P+H_AG+"/"+agLoc+agPath+"?"+
-      (aid?("city="+aid+"&"):"")+
+    var agQ=aid
+      ?("city="+aid+"&")
+      :(city?("textToSearch="+qFull+"&searchText="+qFull+"&selectedproperty=0&guid="+makeGuid()+"&"):"");
+    $("h5").href=P+H_AG+"/"+agLoc+"/search?"+agQ+
       "checkIn="+ci+"&checkOut="+co+"&los="+n+
       "&rooms="+rm+"&adults="+px+"&children=0"+
-      "&currencyCode=EUR&languageId="+(e?"1":"9");
+      "&currencyCode=EUR&origin=DE&languageId="+(e?"1":"9");
     var dt1=ci.replace(/-/g,""),dt2=co.replace(/-/g,"");
     var trHost=H_TR+(e?".co.uk":".de");
     var trBase=e?"/en-GB":"/de";
@@ -841,5 +848,3 @@ applyLang();upd();setInterval(upd,1000);
 </script>
 </body>
 </html>
-
-  
