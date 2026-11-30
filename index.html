@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f2942">
+<link rel="apple-touch-icon" href="/Strand.jpg">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -760,6 +763,11 @@ byId("rd").min = todayStr;
 applyLang();
 upd();
 setInterval(updClock, 1000);
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
 </script>
 </body>
 </html>
