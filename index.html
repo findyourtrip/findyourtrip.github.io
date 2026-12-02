@@ -207,6 +207,7 @@ html,body{
   text-align:center;
   box-shadow:0 8px 20px rgba(2,132,199,.45);
   transition:transform .15s,box-shadow .15s;
+  touch-action:manipulation;
   user-select:none
 }
 .w-btn:hover{
@@ -837,6 +838,31 @@ details p{
   font-weight:bold;
   cursor:pointer
 }
+.danke-box{
+  position:relative;
+  z-index:3001;
+  max-width:420px;
+  width:100%;
+  margin:auto;
+  padding:24px;
+  background:#fff;
+  border-radius:12px;
+  text-align:center
+}
+.danke-ico{
+  font-size:2.4rem;
+  margin-bottom:8px
+}
+.danke-ct{
+  border:none;
+  font-size:1.1rem;
+  color:#15803d
+}
+.danke-sub{
+  font-size:.82rem;
+  color:#475569;
+  margin:6px 0 0 0
+}
 @media(max-width:600px){
   html,body{
     padding:4px;
@@ -929,7 +955,7 @@ details p{
       Deinem weltweiten Reiseportal für Flüge und Hotels.
       <span class="w-sub-en">Your worldwide travel portal for flights and hotels.</span>
     </p>
-    <button type="button" class="w-btn" id="wEnterBtn">
+    <label for="enter-chk" class="w-btn" id="wEnterBtn">
       <span class="btn-p p1">✈️</span>
       <span class="btn-p p2">✈️</span>
       <span class="btn-p p3">✈️</span>
@@ -966,7 +992,7 @@ details p{
         <path d="M35,32 L212,24" stroke="#0284c7" stroke-width="1.4" opacity=".8"/>
       </svg>
       <span class="w-btn-txt">🏖️ Eintreten / Entry ➡️</span>
-    </button>
+    </label>
     <svg class="w-wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,10 Q50,0 100,10 T200,10 T300,10 T400,10 L400,20 L0,20 Z" fill="#38bdf8"/>
     </svg>
@@ -1218,15 +1244,20 @@ details p{
 </div>
 <div id="lb_danke" class="lb">
   <a href="#_" class="lb-bg"></a>
-  <div class="fb-box">
+  <div class="danke-box">
     <a href="#_" class="lb-x fb-close">
       <span class="de-txt">✖ Schließen</span>
       <span class="en-txt">✖ Close</span>
     </a>
-    <div class="ct">
-      <span class="de-txt">✅ Mail wurde versandt! Vielen Dank für deine Nachricht.</span>
-      <span class="en-txt">✅ Mail has been sent! Thank you for your message.</span>
+    <div class="danke-ico">✅</div>
+    <div class="ct danke-ct">
+      <span class="de-txt">Mail wurde versandt! Vielen Dank für deine Nachricht.</span>
+      <span class="en-txt">Mail has been sent! Thank you for your message.</span>
     </div>
+    <p class="danke-sub">
+      <span class="de-txt">Du wirst in 5 Sekunden zur Startseite zurückgeleitet...</span>
+      <span class="en-txt">Returning to start page in 5 seconds...</span>
+    </p>
   </div>
 </div>
 <script>
@@ -1246,6 +1277,7 @@ function setLang(l){
   document.documentElement.lang=isE?"en":"de";
   const pi=document.getElementById("pi");
   if(pi)pi.placeholder=isE?"Password...":"Passwort...";
+  try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
   setTimeout(updBgmLabel,10);
 }
 function updBgmLabel(){
@@ -1260,6 +1292,7 @@ function updBgmLabel(){
 }
 function startBgm(){
   bgmOn=true;
+  try{localStorage.setItem("pab_bgm","on");}catch(e){}
   updBgmLabel();
   const a=document.getElementById("bgm");
   if(a){
@@ -1269,6 +1302,7 @@ function startBgm(){
 }
 function stopBgm(){
   bgmOn=false;
+  try{localStorage.setItem("pab_bgm","off");}catch(e){}
   updBgmLabel();
   const a=document.getElementById("bgm");
   if(a)a.pause();
@@ -1281,7 +1315,9 @@ function enterPortal(){
   const c=document.getElementById("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
-  startBgm();
+  let savedBgm="on";
+  try{savedBgm=localStorage.getItem("pab_bgm")||"on";}catch(e){}
+  if(savedBgm==="off"){stopBgm();}else{startBgm();}
 }
 const wb=document.getElementById("wEnterBtn");
 if(wb){
@@ -1304,6 +1340,7 @@ function unlock(){
   if(pi)pi.style.display="none";
   const pb=document.getElementById("pb");
   if(pb)pb.style.display="none";
+  try{sessionStorage.setItem("pab_ok","1");}catch(e){}
 }
 function checkPw(){
   const val=(document.getElementById("pi").value||"").trim();
@@ -1334,10 +1371,17 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
     });
   }
 });
+(function(){
+  try{
+    if(sessionStorage.getItem("pab_ok")==="1")unlock();
+    const l=localStorage.getItem("pab_lang");
+    if(l==="en")setLang("en");
+  }catch(e){}
+  if(window.location.hash==="#lb_danke"){
+    enterPortal();
+    setTimeout(function(){window.location.hash="#_";},5000);
+  }
+})();
 </script>
 </body>
 </html>
-
-
-
-  
