@@ -302,7 +302,7 @@ input,select{
     <label for="lang-en" class="flg flg-en">🇬🇧</label>
   </div>
 </div>
-<form class="row" action="https://google.com" method="GET" target="_blank">
+<form class="row" id="fltForm" action="https://google.com" method="GET" target="_blank">
   <div class="card">
     <div>
       <div class="ct">
@@ -315,14 +315,14 @@ input,select{
             <span class="de-txt">Abflughafen (z.B. FRA, BER, MUC)</span>
             <span class="en-txt">Departure Airport (e.g. FRA, BER)</span>
           </label>
-          <input type="text" id="von" name="q" required placeholder="z.B. FRA nach MNL">
+          <input type="text" id="von" name="q" required placeholder="z.B. FRA">
         </div>
         <div class="f req">
           <label for="nach">
             <span class="de-txt">Zielflughafen (z.B. MNL, BKK, CEB)</span>
             <span class="en-txt">Destination Airport (e.g. MNL, BKK)</span>
           </label>
-          <input type="text" id="nach" required placeholder="z.B. Manila (MNL)">
+          <input type="text" id="nach" required placeholder="z.B. MNL">
         </div>
       </div>
       <div class="grid2">
@@ -382,12 +382,12 @@ input,select{
         <span class="en-txt">🌐 Direct Jump to Flight Portals</span>
       </div>
       <div class="port-grid">
-        <a href="https://skyscanner.de" target="_blank" class="pbtn">🔍 Skyscanner</a>
-        <a href="https://kayak.de" target="_blank" class="pbtn">🔍 Kayak</a>
-        <a href="https://momondo.de" target="_blank" class="pbtn">🔍 Momondo</a>
-        <a href="https://trip.com" target="_blank" class="pbtn">🔍 Trip.com</a>
-        <a href="https://kiwi.com" target="_blank" class="pbtn">🔍 Kiwi.com</a>
-        <a href="https://expedia.de" target="_blank" class="pbtn">🔍 Expedia</a>
+        <a id="lnkSky" href="https://skyscanner.de" target="_blank" class="pbtn">🔍 Skyscanner</a>
+        <a id="lnkKyk" href="https://kayak.de" target="_blank" class="pbtn">🔍 Kayak</a>
+        <a id="lnkMom" href="https://momondo.de" target="_blank" class="pbtn">🔍 Momondo</a>
+        <a id="lnkTrp" href="https://trip.com" target="_blank" class="pbtn">🔍 Trip.com</a>
+        <a id="lnkKwi" href="https://kiwi.com" target="_blank" class="pbtn">🔍 Kiwi.com</a>
+        <a id="lnkExp" href="https://expedia.de" target="_blank" class="pbtn">🔍 Expedia</a>
         <a href="https://lufthansa.com" target="_blank" class="pbtn">✈️ Lufthansa</a>
         <a href="https://turkishairlines.com" target="_blank" class="pbtn">✈️ Turkish Airlines</a>
         <a href="https://qatarairways.com" target="_blank" class="pbtn">✈️ Qatar Airways</a>
@@ -397,16 +397,16 @@ input,select{
       </div>
     </div>
     <div class="bn">
-      <span class="de-txt">💡 Tipp: Gib oben im ersten Feld z.B. „FRA nach MNL“ ein und klicke unten auf den blauen Such-Button.</span>
-      <span class="en-txt">💡 Tip: Enter e.g. „FRA to MNL“ in the first field and click the blue search button below.</span>
+      <span class="de-txt">💡 Tipp: Wähle oben deine Daten aus und klicke rechts auf dein Wunschportal.</span>
+      <span class="en-txt">💡 Tip: Enter your details on the left and click your preferred portal on the right.</span>
     </div>
   </div>
 </form>
 <div class="bb">
-  <a href="https://google.com" target="_blank" class="go-btn">
+  <button type="submit" form="fltForm" class="go-btn">
     <span class="de-txt">✈️ Flugsuche auf Google Flights starten ➡️</span>
     <span class="en-txt">✈️ Start Flight Search on Google Flights ➡️</span>
-  </a>
+  </button>
   <div class="hintbox">
     <span class="de-txt">
       ℹ️ Hinweis: Achten Sie bei der Buchung auf Freigepäck, Umsteigezeiten und eine Reisepass-Gültigkeit von mindestens 6 Monaten.
@@ -418,7 +418,3 @@ input,select{
 </div>
 </body>
 </html>
-
-
-
-  
