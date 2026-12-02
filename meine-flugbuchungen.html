@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
-<link rel="apple-touch-icon" href="/FindyourTrip.jpg">
+<link rel="apple-touch-icon"
+  href="https://github.io">
 <title id="pgTit">✈️ FyT Meine aktuellen Buchungen PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
@@ -222,7 +223,9 @@ select{border-color:#93c5fd;color:var(--t)}
     </button>
   </div>
 </div>
-<audio id="bgm" src="../musik.mp3" loop preload="auto"></audio>
+<audio id="bgm"
+  src="https://github.io"
+  loop preload="auto"></audio>
 <script>
 try{
   if(localStorage.getItem("pab_bgm")==="off"){
@@ -244,7 +247,7 @@ try{
     <a href="meine-hotelsuche.html" class="seg upg" id="navHtl">
       🏨 Hotelsuche ➡️
     </a>
-    <a href="../index.html" class="seg nav" id="navHome">
+    <a href="./index.html" class="seg nav" id="navHome">
       🏠 Zurück zur Startseite
     </a>
   </div>
@@ -347,7 +350,7 @@ try{
             onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
         </div>
       </div>
-      <div class="f" id="f_mail">
+     <div class="f" id="f_mail">
         <label for="u4" id="lblMail">Buchungs-E-Mail</label>
         <div class="inrow">
           <input type="email" id="u4" placeholder="name@beispiel.de">
@@ -443,7 +446,6 @@ function resetCpBtns(){
     if(b){b.classList.remove("ok");b.textContent=cpTxt;}
   });
 }
-
 function applyLang(){
   const e=isEn();
   document.documentElement.lang=e?"en":"de";
@@ -697,10 +699,17 @@ keys.forEach(k=>{
 </script>
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.register('./sw.js');
   }
 </script>
 </body>
 </html>
+
+
+
+  
+
+
+
 
   
