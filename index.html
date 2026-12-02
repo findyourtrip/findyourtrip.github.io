@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
-<link rel="apple-touch-icon" href="/FindyourTrip.jpg">
+<link rel="apple-touch-icon"
+  href="https://github.io">
 <title id="pgTit">✈️ FyT Reisekonfiguration PRO – Flugsuche</title>
 <style>
 :root{
@@ -280,7 +281,7 @@ body:has(#ow:checked) .st{
     <a href="meine-flugbuchungen.html" class="seg upg" id="navBkg">
       ✈️ Meine Flugbuchungen ➡️
     </a>
-    <a href="../index.html" class="seg upg" id="navHome">
+    <a href="./index.html" class="seg upg" id="navHome">
       🏠 Zurück zur Startseite
     </a>
   </div>
@@ -424,7 +425,7 @@ body:has(#ow:checked) .st{
         </div>
       </div>
     </div>
-     <div class="bn" id="hintBox">
+    <div class="bn" id="hintBox">
       <div>
         ℹ️ <b>Hinweis:</b> Gepäck muss auf der entsprechend
         angeklickten Website beim Anbieter ausgewählt werden. Außerdem
@@ -465,7 +466,7 @@ var byId = function(id){ return document.getElementById(id); };
 var P = "https:" + String.fromCharCode(47, 47);
 var H_KW = "www." + String.fromCharCode(107,105,119,105) + ".com";
 var H_TR = "www." + String.fromCharCode(116,114,105,112) + ".com";
-var bgmPlayer = new Audio("../musik.mp3");
+var bgmPlayer = new Audio("https://github.io");
 bgmPlayer.loop = true;
 bgmPlayer.volume = 0.45;
 var bgmRunning = false;
@@ -476,7 +477,6 @@ try {
 } catch(e){}
 
 function isEn(){ return lang === "en"; }
-
 function applyLang(){
   var e = isEn();
   document.documentElement.lang = e ? "en" : "de";
@@ -549,6 +549,7 @@ function applyLang(){
     ? "Select stops on website" : "Stopps auf Website wählen";
   renderFlightBgm();
 }
+
 function renderFlightBgm(){
   var b = byId("mbtn");
   if(!b) return;
@@ -601,7 +602,6 @@ try {
     stopFlightBgm();
   }
 } catch(e){}
-
 function iata(val){
   var s = String(val || "").trim().toUpperCase();
   var p1 = s.indexOf("("), p2 = s.indexOf(")");
@@ -646,7 +646,8 @@ function kiwiSlug(code, rawVal){
   if(c === "FAO") return "faro-portugal";
   if(c === "CHC") return "christchurch-neuseeland";
   var clean = String(rawVal || c).split("(").shift().trim().toLowerCase();
-  return clean.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || c.toLowerCase();
+  return clean.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    || c.toLowerCase();
 }
 
 function iso(d){
@@ -720,7 +721,7 @@ function upd(){
     o + "-" + d + "/" + od +
     (ow ? "" : "/" + rd) + "/" + px + "adults" + stopK;
 
-  var expHost = e ? "://expedia.com" : "www.expedia.de";
+  var expHost = e ? "www.expedia.com" : "www.expedia.de";
   byId("u4").href = P + expHost +
     "/Flights-Search?trip=" + (ow ? "oneway" : "roundtrip") +
     "&leg1=from:" + o + ",to:" + d + ",departure:" + od + "TANYT" +
@@ -776,11 +777,8 @@ setInterval(updClock, 1000);
 </script>
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.register('./sw.js');
   }
 </script>
 </body>
 </html>
-
-
-  
