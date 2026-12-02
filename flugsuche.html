@@ -36,12 +36,14 @@ html,body{
 }
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
-#lang-en:checked ~ .bb .de-txt{
+#lang-en:checked ~ .bb .de-txt,
+#lang-en:checked ~ .cal-pop .de-txt{
   display:none
 }
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
-#lang-en:checked ~ .bb .en-txt{
+#lang-en:checked ~ .bb .en-txt,
+#lang-en:checked ~ .cal-pop .en-txt{
   display:inline
 }
 #lang-de:checked ~ .hdr .flg-de,
@@ -117,9 +119,7 @@ html,body{
   align-items:stretch
 }
 @media(max-width:780px){
-  .row{
-    grid-template-columns:1fr
-  }
+  .row{grid-template-columns:1fr}
 }
 .card{
   box-sizing:border-box;
@@ -168,9 +168,7 @@ html,body{
   gap:8px
 }
 @media(max-width:520px){
-  .grid2{
-    grid-template-columns:1fr
-  }
+  .grid2{grid-template-columns:1fr}
 }
 label{
   font-weight:bold;
@@ -181,8 +179,8 @@ label{
 .f.req label{
   color:#b91c1c
 }
-input,select{
-  height:35px;
+.txt-inp,.date-inp,.sel-inp{
+  height:36px;
   padding:0 10px;
   border:1px solid #93c5fd;
   border-radius:7px;
@@ -192,7 +190,13 @@ input,select{
   color:var(--t);
   width:100%
 }
-.f.req input{
+.date-inp{
+  cursor:pointer;
+  background:#f0f9ff;
+  font-weight:bold;
+  color:#0c4a6e
+}
+.f.req .txt-inp,.f.req .date-inp{
   border:2px solid #dc2626;
   background:#fef2f2;
   color:#7f1d1d;
@@ -233,15 +237,127 @@ input,select{
 .pbtn:hover{
   background:#0369a1
 }
+.cal-pop{
+  position:fixed;
+  inset:0;
+  background:rgba(15,41,66,.65);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2500;
+  padding:16px
+}
+.cal-pop.open{
+  display:flex
+}
+.cal-box{
+  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
+  border:2px solid #0284c7;
+  border-radius:14px;
+  width:100%;
+  max-width:330px;
+  box-shadow:0 14px 34px rgba(15,41,66,.45);
+  overflow:hidden
+}
+.cal-hdr{
+  background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
+  color:#fff;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-weight:bold
+}
+.cal-nav{
+  background:#0284c7;
+  color:#fff;
+  border:1px solid #7dd3fc;
+  border-radius:6px;
+  width:30px;
+  height:28px;
+  font-weight:bold;
+  cursor:pointer
+}
+.cal-sub{
+  background:#e0f2fe;
+  color:#0c4a6e;
+  font-size:.78rem;
+  font-weight:bold;
+  text-align:center;
+  padding:5px;
+  border-bottom:1px solid #bae6fd
+}
+.cal-wk,.cal-days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  padding:6px 10px
+}
+.cal-wk span{
+  text-align:center;
+  font-size:.75rem;
+  font-weight:bold;
+  color:#0369a1
+}
+.cal-day{
+  height:34px;
+  border-radius:7px;
+  border:1px solid #bae6fd;
+  background:#fff;
+  color:#0f172a;
+  font-weight:bold;
+  font-size:.84rem;
+  cursor:pointer
+}
+.cal-day:hover{
+  background:#bae6fd;
+  color:#0c4a6e
+}
+.cal-day.sel{
+  background:#0284c7;
+  color:#fff;
+  border-color:#0f2942;
+  box-shadow:0 0 8px rgba(2,132,199,.5)
+}
+.cal-day.dis{
+  background:#e2e8f0;
+  color:#94a3b8;
+  border-color:#cbd5e1;
+  text-decoration:line-through;
+  cursor:not-allowed;
+  pointer-events:none;
+  opacity:.55
+}
+.cal-day.emp{
+  border:none;
+  background:transparent;
+  pointer-events:none
+}
+.cal-ft{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px 10px 10px;
+  border-top:1px solid #bae6fd
+}
+.cal-btn{
+  flex:1;
+  height:30px;
+  border-radius:6px;
+  border:1px solid #38bdf8;
+  background:#0284c7;
+  color:#fff;
+  font-weight:bold;
+  font-size:.78rem;
+  cursor:pointer
+}
+.cal-btn.clr{
+  background:#64748b;
+  border-color:#94a3b8
+}
 @keyframes pulseHint{
-  0%,100%{
-    border-color:#7f1d1d;
-    box-shadow:0 0 0 rgba(185,28,28,0)
-  }
-  50%{
-    border-color:#dc2626;
-    box-shadow:0 0 14px rgba(185,28,28,.7)
-  }
+  0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
+  50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
 }
 .bb{
   width:100%;
@@ -321,16 +437,29 @@ input,select{
   <option value="VIE">VIE - Wien (Österreich)</option>
   <option value="ZRH">ZRH - Zürich (Schweiz)</option>
   <option value="AMS">AMS - Amsterdam (Niederlande)</option>
+  <option value="PFO">PFO - Paphos (Zypern / Cyprus)</option>
+  <option value="LCA">LCA - Larnaka (Zypern / Cyprus)</option>
   <option value="IST">IST - Istanbul (Türkei)</option>
   <option value="DXB">DXB - Dubai (VAE)</option>
   <option value="DOH">DOH - Doha (Katar)</option>
   <option value="MNL">MNL - Manila (Philippinen)</option>
   <option value="CEB">CEB - Cebu (Philippinen)</option>
+  <option value="PAG">PAG - Pagadian (Philippinen)</option>
+  <option value="DGT">DGT - Dumaguete (Philippinen)</option>
   <option value="CRK">CRK - Clark (Philippinen)</option>
   <option value="MPH">MPH - Boracay Caticlan (Philippinen)</option>
   <option value="PPS">PPS - Puerto Princesa Palawan (Philippinen)</option>
+  <option value="ENI">ENI - El Nido Palawan (Philippinen)</option>
+  <option value="USU">USU - Coron Busuanga (Philippinen)</option>
   <option value="TAG">TAG - Panglao Bohol (Philippinen)</option>
   <option value="DVO">DVO - Davao (Philippinen)</option>
+  <option value="ZAM">ZAM - Zamboanga (Philippinen)</option>
+  <option value="GES">GES - General Santos (Philippinen)</option>
+  <option value="BXU">BXU - Butuan (Philippinen)</option>
+  <option value="TAC">TAC - Tacloban (Philippinen)</option>
+  <option value="IAO">IAO - Siargao (Philippinen)</option>
+  <option value="ILO">ILO - Iloilo (Philippinen)</option>
+  <option value="BCD">BCD - Bacolod (Philippinen)</option>
   <option value="BKK">BKK - Bangkok (Thailand)</option>
   <option value="HKT">HKT - Phuket (Thailand)</option>
   <option value="SIN">SIN - Singapur (Singapur)</option>
@@ -355,39 +484,41 @@ input,select{
             <span class="de-txt">Abflughafen (Stadt oder Code)</span>
             <span class="en-txt">Departure Airport (City or Code)</span>
           </label>
-          <input type="text" id="von" list="iataList" placeholder="z.B. FRA" oninput="updLinks()">
+          <input type="text" id="von" class="txt-inp" list="iataList" placeholder="z.B. FRA oder Paphos" oninput="updLinks()">
         </div>
         <div class="f req">
           <label for="nach">
             <span class="de-txt">Zielflughafen (Stadt oder Code)</span>
             <span class="en-txt">Destination Airport (City or Code)</span>
           </label>
-          <input type="text" id="nach" list="iataList" placeholder="z.B. MNL" oninput="updLinks()">
+          <input type="text" id="nach" class="txt-inp" list="iataList" placeholder="z.B. Pagadian, Dumaguete" oninput="updLinks()">
         </div>
       </div>
       <div class="grid2">
         <div class="f req">
-          <label for="hin">
-            <span class="de-txt">Hinflug-Datum</span>
-            <span class="en-txt">Departure Date</span>
+          <label for="hinDisp">
+            <span class="de-txt">📅 Hinflug-Datum</span>
+            <span class="en-txt">📅 Departure Date</span>
           </label>
-          <input type="date" id="hin" onchange="updLinks()">
+          <input type="text" id="hinDisp" class="date-inp" readonly placeholder="Datum wählen..." onclick="openCal('hin')">
+          <input type="hidden" id="hin">
         </div>
         <div class="f">
-          <label for="rueck">
-            <span class="de-txt">Rückflug-Datum (leer = Hinflug)</span>
-            <span class="en-txt">Return Date (empty = One-way)</span>
+          <label for="rueckDisp">
+            <span class="de-txt">📅 Rückflug-Datum (leer = Hinflug)</span>
+            <span class="en-txt">📅 Return Date (empty = One-way)</span>
           </label>
-          <input type="date" id="rueck" onchange="updLinks()">
+          <input type="text" id="rueckDisp" class="date-inp" readonly placeholder="Optional wählen..." onclick="openCal('rueck')">
+          <input type="hidden" id="rueck">
         </div>
       </div>
-      <div class="grid2">
+       <div class="grid2">
         <div class="f">
           <label for="pax">
             <span class="de-txt">Personenzahl</span>
             <span class="en-txt">Passengers</span>
           </label>
-          <select id="pax" onchange="updLinks()">
+          <select id="pax" class="sel-inp" onchange="updLinks()">
             <option value="1">1 Erwachsener / Adult</option>
             <option value="2">2 Erwachsene / Adults</option>
             <option value="3">3 Personen / Passengers</option>
@@ -401,7 +532,7 @@ input,select{
             <span class="de-txt">Reiseklasse</span>
             <span class="en-txt">Cabin Class</span>
           </label>
-          <select id="cls" onchange="updLinks()">
+          <select id="cls" class="sel-inp" onchange="updLinks()">
             <option value="economy">Economy</option>
             <option value="premium">Premium Economy</option>
             <option value="business">Business Class</option>
@@ -411,23 +542,23 @@ input,select{
       </div>
     </div>
     <div class="bn" id="statusBox">
-      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – alle Links übernehmen deine Daten sofort.</span>
-      <span class="en-txt">🔴 Please enter departure, destination and date – all links update with your data automatically.</span>
+      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – dann Portal anklicken.</span>
+      <span class="en-txt">🔴 Please enter departure, destination and date – then click a portal.</span>
     </div>
   </div>
-   <div class="card">
+  <div class="card">
     <div>
       <div class="ct">
         <span class="de-txt">🌐 Direkt-Absprung (mit Datenübergabe)</span>
         <span class="en-txt">🌐 Direct Jump (with Data Transfer)</span>
       </div>
       <div class="port-grid">
-        <a id="lnkSky" href="https://skyscanner.de" target="_blank" class="pbtn">🔍 Skyscanner</a>
-        <a id="lnkKyk" href="https://kayak.de" target="_blank" class="pbtn">🔍 Kayak</a>
-        <a id="lnkMom" href="https://momondo.de" target="_blank" class="pbtn">🔍 Momondo</a>
-        <a id="lnkTrp" href="https://trip.com" target="_blank" class="pbtn">🔍 Trip.com</a>
-        <a id="lnkKwi" href="https://kiwi.com" target="_blank" class="pbtn">🔍 Kiwi.com</a>
-        <a id="lnkExp" href="https://expedia.de" target="_blank" class="pbtn">🔍 Expedia</a>
+        <a id="lnkSky" href="https://skyscanner.de" target="_blank" class="pbtn" onclick="return goPortal('sky')">🔍 Skyscanner</a>
+        <a id="lnkKyk" href="https://kayak.de" target="_blank" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
+        <a id="lnkMom" href="https://momondo.de" target="_blank" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
+        <a id="lnkTrp" href="https://trip.com" target="_blank" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
+        <a id="lnkKwi" href="https://kiwi.com" target="_blank" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
+        <a id="lnkExp" href="https://expedia.de" target="_blank" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
         <a href="https://lufthansa.com" target="_blank" class="pbtn">✈️ Lufthansa</a>
         <a href="https://turkishairlines.com" target="_blank" class="pbtn">✈️ Turkish Airlines</a>
         <a href="https://qatarairways.com" target="_blank" class="pbtn">✈️ Qatar Airways</a>
@@ -437,13 +568,13 @@ input,select{
       </div>
     </div>
     <div class="bn">
-      <span class="de-txt">💡 Tipp: Stadtnamen eintippen (z.B. „Manila“ oder „Cebu“) – über 7.000 weltweite Flughäfen werden geladen.</span>
-      <span class="en-txt">💡 Tip: Type a city name (e.g. „Manila“ or „Cebu“) – over 7,000 worldwide airports are loaded.</span>
+      <span class="de-txt">💡 Tipp: Auch Regionalflughäfen wie Paphos, Pagadian oder Dumaguete direkt eintippen – über 7.000 Flughäfen aktiv.</span>
+      <span class="en-txt">💡 Tip: Type regional airports like Paphos, Pagadian or Dumaguete directly – over 7,000 airports active.</span>
     </div>
   </div>
 </div>
 <div class="bb">
-  <a id="lnkGgl" href="https://google.com" target="_blank" class="go-btn">
+  <a id="lnkGgl" href="https://google.com" target="_blank" class="go-btn" onclick="return goPortal('ggl')">
     <span class="de-txt">✈️ Flugsuche auf Google Flights starten ➡️</span>
     <span class="en-txt">✈️ Start Flight Search on Google Flights ➡️</span>
   </a>
@@ -456,34 +587,189 @@ input,select{
     </span>
   </div>
 </div>
+<div class="cal-pop" id="calPop" onclick="if(event.target===this)closeCal()">
+  <div class="cal-box">
+    <div class="cal-hdr">
+      <button type="button" class="cal-nav" onclick="stepMonth(-1)">◀</button>
+      <span id="calTitle">Monat Jahr</span>
+      <button type="button" class="cal-nav" onclick="stepMonth(1)">▶</button>
+    </div>
+    <div class="cal-sub" id="calSub">Datum wählen</div>
+    <div class="cal-wk" id="calWk"></div>
+    <div class="cal-days" id="calDays"></div>
+    <div class="cal-ft">
+      <button type="button" class="cal-btn clr" onclick="clearCal()">
+        <span class="de-txt">🗑️ Löschen</span>
+        <span class="en-txt">🗑️ Clear</span>
+      </button>
+      <button type="button" class="cal-btn" onclick="closeCal()">
+        <span class="de-txt">✖ Schließen</span>
+        <span class="en-txt">✖ Close</span>
+      </button>
+    </div>
+  </div>
+</div>
 <script>
-function byId(id){
-  return document.getElementById(id);
-}
+let calMode="hin",calY=2026,calM=11;
+function byId(id){return document.getElementById(id);}
+function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function setLang(l){
   const isE=(l==="en");
-  const rEn=byId("lang-en");
-  const rDe=byId("lang-de");
-  if(rEn)rEn.checked=isE;
-  if(rDe)rDe.checked=!isE;
+  byId("lang-en").checked=isE;
+  byId("lang-de").checked=!isE;
   document.documentElement.lang=isE?"en":"de";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
+  updDateDisplays();
 }
-function cleanIata(val){
-  const txt=(val||"").trim().toUpperCase();
-  return txt.slice(0,3);
+function pad2(n){return n<10?"0"+n:""+n;}
+function todayIso(){
+  const d=new Date();
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 }
-function skyDate(d){
+function fmtDisp(iso){
+  if(!iso)return "";
+  const p=iso.split("-");
+  if(p.length!==3)return iso;
+  const yy=p.shift(),mm=p.shift(),dd=p.join("");
+  return dd+"."+mm+"."+yy;
+}
+function updDateDisplays(){
+  byId("hinDisp").value=fmtDisp(byId("hin").value);
+  byId("rueckDisp").value=fmtDisp(byId("rueck").value);
+}
+function openCal(mode){
+  calMode=mode;
+  const cur=byId(mode).value||byId("hin").value||todayIso();
+  const p=cur.split("-");
+  calY=parseInt(p.shift(),10);
+  calM=parseInt(p.shift(),10)-1;
+  renderCal();
+  byId("calPop").classList.add("open");
+}
+function closeCal(){byId("calPop").classList.remove("open");}
+function stepMonth(delta){
+  calM+=delta;
+  if(calM>11){calM=0;calY++;}
+  if(calM<0){calM=11;calY--;}
+  renderCal();
+}
+function clearCal(){
+  byId(calMode).value="";
+  if(calMode==="hin")byId("rueck").value="";
+  updDateDisplays();
+  updLinks();
+  closeCal();
+}
+function pickDate(iso){
+  if(calMode==="hin"){
+    byId("hin").value=iso;
+    const rVal=byId("rueck").value;
+    if(rVal && rVal<iso)byId("rueck").value="";
+  }else{
+    const hVal=byId("hin").value||todayIso();
+    if(iso<hVal)return;
+    byId("rueck").value=iso;
+  }
+  updDateDisplays();
+  updLinks();
+  closeCal();
+}
+function renderCal(){
+  const e=isEn();
+  const mStr=e
+    ?"January,February,March,April,May,June,July,August,September,October,November,December"
+    :"Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember";
+  const mName=mStr.split(",").slice(calM,calM+1).join("");
+  byId("calTitle").textContent=mName+" "+calY;
+  byId("calSub").textContent=(calMode==="hin")
+    ?(e?"Select Departure Date":"Hinflug-Datum wählen")
+    :(e?"Select Return Date (not before departure)":"Rückflug-Datum wählen (nicht vor Hinflug)");
+  const wk=byId("calWk");
+  wk.textContent="";
+  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So").split(",").forEach(function(w){
+    const s=document.createElement("span");
+    s.textContent=w;
+    wk.appendChild(s);
+  });
+  const daysBox=byId("calDays");
+  daysBox.textContent="";
+  const firstDow=(new Date(calY,calM,1).getDay()+6)%7;
+  const maxDays=new Date(calY,calM+1,0).getDate();
+  const minIso=(calMode==="rueck")?(byId("hin").value||todayIso()):todayIso();
+  const selIso=byId(calMode).value;
+  for(let i=0;i<firstDow;i++){
+    const emp=document.createElement("span");
+    emp.className="cal-day emp";
+    daysBox.appendChild(emp);
+  }
+  for(let d=1;d<=maxDays;d++){
+    const iso=calY+"-"+pad2(calM+1)+"-"+pad2(d);
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="cal-day";
+    btn.textContent=""+d;
+    if(iso<minIso){
+      btn.classList.add("dis");
+      btn.disabled=true;
+    }else{
+      if(iso===selIso)btn.classList.add("sel");
+      btn.onclick=function(){pickDate(iso);};
+    }
+    daysBox.appendChild(btn);
+  }
+}
+function cleanIata(val){return (val||"").trim().toUpperCase().slice(0,3);}
+function skyDate(d){return d?d.replace(/-/g,"").slice(2):"";}
+function deDate(d){
   if(!d)return "";
-  return d.replace(/-/g,"").slice(2);
+  const p=d.split("-");
+  if(p.length!==3)return "";
+  const yy=p.shift(),mm=p.shift(),dd=p.join("");
+  return dd+"/"+mm+"/"+yy;
+}
+function buildUrl(type,von,nach,hin,rueck,pax,cls){
+  const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
+  const sHin=skyDate(hin),sRueck=skyDate(rueck);
+  if(type==="sky"){
+    let u="https://skyscanner.de"+vLow+"/"+nLow+"/"+sHin+"/";
+    if(sRueck)u+=sRueck+"/";
+    return u+"?adults="+pax+"&cabinclass="+cls;
+  }
+  if(type==="kyk"){
+    let u="https://kayak.de"+von+"-"+nach+"/"+hin;
+    if(rueck)u+="/"+rueck;
+    return u+"/"+pax+"adults?sort=bestflight_a";
+  }
+  if(type==="mom"){
+    let u="https://momondo.de"+von+"-"+nach+"/"+hin;
+    if(rueck)u+="/"+rueck;
+    return u+"/"+pax+"adults?sort=bestflight_a";
+  }
+  if(type==="trp"){
+    let u="https://trip.com"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow+
+      "?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+cls;
+    return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
+  }
+  if(type==="kwi"){
+    let u="https://kiwi.com"+vLow+"/"+nLow+"/"+hin;
+    if(rueck)u+="/"+rueck;
+    return u+"?adults="+pax;
+  }
+  if(type==="exp"){
+    let u="https://expedia.de"+(rueck?"roundtrip":"oneway")+
+      "&leg1=from:"+von+",to:"+nach+",departure:"+deDate(hin)+"TANYT";
+    if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+deDate(rueck)+"TANYT";
+    return u+"&passengers=adults:"+pax+"&mode=search";
+  }
+  let q="Flights from "+von+" to "+nach+" on "+hin;
+  if(rueck)q+=" through "+rueck;
+  return "https://google.com"+encodeURIComponent(q);
 }
 function updLinks(){
-  const von=cleanIata(byId("von").value);
-  const nach=cleanIata(byId("nach").value);
-  const hin=byId("hin").value||"";
-  const rueck=byId("rueck").value||"";
-  const pax=byId("pax").value||"1";
-  const cls=byId("cls").value||"economy";
+  const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
+  let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
+  if(hin && rueck && rueck<hin){rueck="";byId("rueck").value="";updDateDisplays();}
+  const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
   try{
     localStorage.setItem("fyt_von",von);
     localStorage.setItem("fyt_nach",nach);
@@ -491,91 +777,68 @@ function updLinks(){
     localStorage.setItem("fyt_rueck",rueck);
     localStorage.setItem("fyt_pax",pax);
   }catch(e){}
-  const htlParams="?ziel="+encodeURIComponent(nach)+
-    "&hin="+encodeURIComponent(hin)+
-    "&rueck="+encodeURIComponent(rueck)+
-    "&pax="+encodeURIComponent(pax);
-  byId("lnkHtl").href="meine-hotelsuche.html"+htlParams;
+  byId("lnkHtl").href="meine-hotelsuche.html?ziel="+encodeURIComponent(nach)+
+    "&hin="+encodeURIComponent(hin)+"&rueck="+encodeURIComponent(rueck)+"&pax="+encodeURIComponent(pax);
   if(von.length===3 && nach.length===3 && hin){
-    const vLow=von.toLowerCase();
-    const nLow=nach.toLowerCase();
-    const sHin=skyDate(hin);
-    const sRueck=skyDate(rueck);
-    let skyUrl="https://skyscanner.de"+vLow+"/"+nLow+"/"+sHin+"/";
-    if(sRueck)skyUrl+=sRueck+"/";
-    skyUrl+="?adults="+pax+"&cabinclass="+cls;
-    byId("lnkSky").href=skyUrl;
-    let kykUrl="https://kayak.de"+von+"-"+nach+"/"+hin;
-    if(rueck)kyUrl+="/"+rueck;
-    kyUrl+="/"+pax+"adults?sort=bestflight_a";
-    byId("lnkKyk").href=kyUrl;
-    let momUrl="https://momondo.de"+von+"-"+nach+"/"+hin;
-    if(rueck)momUrl+="/"+rueck;
-    momUrl+="/"+pax+"adults?sort=bestflight_a";
-    byId("lnkMom").href=momUrl;
-    let gglQ="Flights from "+von+" to "+nach+" on "+hin;
-    if(rueck)gglQ+=" through "+rueck;
-    byId("lnkGgl").href="https://google.com"+encodeURIComponent(gglQ);
-    let trpUrl="https://trip.com"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow+
-      "?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+cls;
-    if(rueck)trpUrl+="&rdate="+rueck+"&flighttype=rt";
-    else trpUrl+="&flighttype=ow";
-    byId("lnkTrp").href=trpUrl;
-    let kwiUrl="https://kiwi.com"+vLow+"/"+nLow+"/"+hin;
-    if(rueck)kwiUrl+="/"+rueck;
-    kwiUrl+="?adults="+pax;
-    byId("lnkKwi").href=kwiUrl;
+    byId("lnkSky").href=buildUrl("sky",von,nach,hin,rueck,pax,cls);
+    byId("lnkKyk").href=buildUrl("kyk",von,nach,hin,rueck,pax,cls);
+    byId("lnkMom").href=buildUrl("mom",von,nach,hin,rueck,pax,cls);
+    byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
+    byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
+    byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
+    byId("lnkGgl").href=buildUrl("ggl",von,nach,hin,rueck,pax,cls);
     const sb=byId("statusBox");
-    if(sb){
-      sb.style.borderColor="#16a34a";
-      sb.style.background="#f0fdf4";
-      sb.style.color="#166534";
-    }
+    if(sb){sb.style.borderColor="#16a34a";sb.style.background="#f0fdf4";sb.style.color="#166534";}
   }
+}
+function goPortal(type){
+  updLinks();
+  const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
+  const hin=byId("hin").value||"",rueck=byId("rueck").value||"";
+  const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
+  if(von.length!==3 || nach.length!==3 || !hin){
+    const sb=byId("statusBox");
+    if(sb){sb.style.borderColor="#dc2626";sb.style.background="#fef2f2";sb.style.color="#991b1b";}
+    return false;
+  }
+  window.open(buildUrl(type,von,nach,hin,rueck,pax,cls),"_blank");
+  return false;
 }
 (function loadAllAirports(){
   const dl=byId("iataList");
   if(!dl)return;
-  const url="https://githubusercontent.com";
-  fetch(url).then(function(r){return r.json();}).then(function(data){
-    const seen=new Set();
-    const frag=document.createDocumentFragment();
-    Object.keys(data).forEach(function(k){
-      const desc=Object.getOwnPropertyDescriptor(data,k);
-      const a=desc?desc.value:null;
-      if(a&&a.iata&&a.iata.length===3&&!seen.has(a.iata)){
-        seen.add(a.iata);
-        const opt=document.createElement("option");
-        opt.value=a.iata;
-        opt.textContent=a.iata+" - "+a.city+" ("+a.name+", "+a.country+")";
-        frag.appendChild(opt);
-      }
-    });
-    dl.textContent="";
-    dl.appendChild(frag);
-  }).catch(function(){});
+  fetch("https://githubusercontent.com")
+    .then(function(r){return r.json();})
+    .then(function(data){
+      const seen=new Set(),frag=document.createDocumentFragment();
+      Object.keys(data).forEach(function(k){
+        const desc=Object.getOwnPropertyDescriptor(data,k);
+        const a=desc?desc.value:null;
+        if(a&&a.iata&&a.iata.length===3&&!seen.has(a.iata)){
+          seen.add(a.iata);
+          const opt=document.createElement("option");
+          opt.value=a.iata;
+          opt.textContent=a.iata+" - "+a.city+" ("+a.name+", "+a.country+")";
+          frag.appendChild(opt);
+        }
+      });
+      dl.textContent="";
+      dl.appendChild(frag);
+    }).catch(function(){});
 })();
 (function(){
   try{
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
-    const v=localStorage.getItem("fyt_von");
-    const n=localStorage.getItem("fyt_nach");
-    const h=localStorage.getItem("fyt_hin");
-    const r=localStorage.getItem("fyt_rueck");
-    const p=localStorage.getItem("fyt_pax");
-    if(v)byId("von").value=v;
-    if(n)byId("nach").value=n;
-    if(h)byId("hin").value=h;
-    if(r)byId("rueck").value=r;
-    if(p)byId("pax").value=p;
+    if(localStorage.getItem("fyt_von"))byId("von").value=localStorage.getItem("fyt_von");
+    if(localStorage.getItem("fyt_nach"))byId("nach").value=localStorage.getItem("fyt_nach");
+    if(localStorage.getItem("fyt_hin"))byId("hin").value=localStorage.getItem("fyt_hin");
+    if(localStorage.getItem("fyt_rueck"))byId("rueck").value=localStorage.getItem("fyt_rueck");
+    if(localStorage.getItem("fyt_pax"))byId("pax").value=localStorage.getItem("fyt_pax");
   }catch(e){}
+  updDateDisplays();
   updLinks();
 })();
 </script>
 </body>
 </html>
-
-  
-
-
   
