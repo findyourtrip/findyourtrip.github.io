@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2942">
+<link rel="apple-touch-icon" href="FindyourTrip.jpg">
+<title>✈️ FyT Flugsuche &amp; Flugkonfiguration</title>
+<style>
+:root{
+  --r:#0369a1;
+  --d:#0c4a6e;
+  --t:#0f172a
+}
+html,body{
+  margin:0;
+  padding:8px 14px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);
+  font-family:sans-serif;
+  color:var(--t);
+  box-sizing:border-box;
+  gap:8px
+}
+.state-inp{
+  position:fixed;
+  opacity:0;
+  pointer-events:none
+}
+.en-txt{
+  display:none
+}
+#lang-en:checked ~ .hdr .de-txt,
+#lang-en:checked ~ .row .de-txt,
+#lang-en:checked ~ .bb .de-txt{
+  display:none
+}
+#lang-en:checked ~ .hdr .en-txt,
+#lang-en:checked ~ .row .en-txt,
+#lang-en:checked ~ .bb .en-txt{
+  display:inline
+}
+#lang-de:checked ~ .hdr .flg-de,
+#lang-en:checked ~ .hdr .flg-en{
+  background:#0284c7;
+  border-color:#7dd3fc;
+  box-shadow:0 0 8px rgba(125,211,252,.5)
+}
+.hdr{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0f2942;
+  padding:7px 14px;
+  border-radius:11px;
+  flex-wrap:wrap;
+  gap:6px;
+  flex-shrink:0
+}
+.tit{
+  font-weight:bold;
+  color:#fff;
+  font-size:1.08rem;
+  margin:0
+}
+.cp{
+  display:flex;
+  gap:5px;
+  align-items:center;
+  flex-wrap:wrap
+}
+.seg{
+  font-size:.69rem;
+  padding:4px 8px;
+  border-radius:6px;
+  font-weight:bold;
+  color:#fff;
+  text-transform:uppercase;
+  background:#0284c7;
+  text-decoration:none;
+  border:1px solid #38bdf8;
+  white-space:nowrap
+}
+.seg.nav{
+  background:#1e40af
+}
+.seg.upg{
+  background:#0369a1
+}
+.seg.act{
+  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  border:2px solid #e0f2fe;
+  padding:3px 9px;
+  cursor:default
+}
+.flg{
+  background:#1e3a8a;
+  color:#fff;
+  border:1px solid #60a5fa;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.75rem;
+  font-weight:bold;
+  cursor:pointer;
+  user-select:none
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  flex:1;
+  min-height:0;
+  align-items:stretch
+}
+@media(max-width:780px){
+  .row{
+    grid-template-columns:1fr
+  }
+}
+.card{
+  box-sizing:border-box;
+  border:1px solid #93c5fd;
+  border-radius:11px;
+  padding:12px 15px;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(3,105,161,.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:0
+}
+.ct{
+  font-weight:bold;
+  font-size:.98rem;
+  color:var(--d);
+  border-bottom:2px solid #e0f2fe;
+  padding-bottom:4px;
+  margin-bottom:8px
+}
+.f{
+  margin-bottom:8px;
+  display:flex;
+  flex-direction:column
+}
+.f:last-child{
+  margin-bottom:0
+}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px
+}
+@media(max-width:520px){
+  .grid2{
+    grid-template-columns:1fr
+  }
+}
+label{
+  font-weight:bold;
+  font-size:.8rem;
+  margin-bottom:3px;
+  color:#0c4a6e
+}
+.f.req label{
+  color:#b91c1c
+}
+input,select{
+  height:35px;
+  padding:0 10px;
+  border:1px solid #93c5fd;
+  border-radius:7px;
+  box-sizing:border-box;
+  font-size:.92rem;
+  background:#f8fafc;
+  color:var(--t);
+  width:100%
+}
+.f.req input{
+  border:2px solid #dc2626;
+  background:#fef2f2;
+  color:#7f1d1d;
+  font-weight:bold
+}
+.bn{
+  background:#eff6ff;
+  border:1px solid #93c5fd;
+  border-left:5px solid #0284c7;
+  border-radius:7px;
+  padding:8px 11px;
+  color:#1e3a8a;
+  font-weight:bold;
+  font-size:.83rem;
+  margin-top:8px
+}
+.port-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:6px
+}
+.pbtn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:36px;
+  border-radius:7px;
+  background:#0284c7;
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:.84rem;
+  border:1px solid #38bdf8;
+  text-align:center;
+  padding:0 8px
+}
+.pbtn:hover{
+  background:#0369a1
+}
+@keyframes pulseHint{
+  0%,100%{
+    border-color:#7f1d1d;
+    box-shadow:0 0 0 rgba(185,28,28,0)
+  }
+  50%{
+    border-color:#dc2626;
+    box-shadow:0 0 14px rgba(185,28,28,.7)
+  }
+}
+.bb{
+  width:100%;
+  box-sizing:border-box;
+  flex-shrink:0;
+  border:1px solid #93c5fd;
+  background:#fff;
+  border-radius:11px;
+  padding:10px 14px;
+  box-shadow:0 4px 12px rgba(3,105,161,.08)
+}
+.go-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:42px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:.96rem;
+  border:none;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
+  box-shadow:0 4px 12px rgba(2,132,199,.35)
+}
+.go-btn:hover{
+  background:#1d4ed8
+}
+.hintbox{
+  margin-top:8px;
+  background:#0f2942;
+  color:#fff;
+  border:3px solid #991b1b;
+  border-left:7px solid #991b1b;
+  border-radius:8px;
+  padding:8px 12px;
+  font-weight:bold;
+  font-size:.84rem;
+  line-height:1.35;
+  animation:pulseHint 2.2s infinite ease-in-out
+}
+</style>
+</head>
+<body>
+<input type="radio" name="lang" id="lang-de" class="state-inp" checked>
+<input type="radio" name="lang" id="lang-en" class="state-inp">
+<div class="hdr">
+  <h1 class="tit">
+    <span class="de-txt">✈️ FyT Flugsuche &amp; Flugkonfiguration</span>
+    <span class="en-txt">✈️ FyT Flight Search &amp; Configuration</span>
+  </h1>
+  <div class="cp">
+    <span class="seg act">
+      <span class="de-txt">✈️ FLUGSUCHE (AKTIV)</span>
+      <span class="en-txt">✈️ FLIGHT SEARCH (ACTIVE)</span>
+    </span>
+    <a href="meine-hotelsuche.html" class="seg upg">
+      <span class="de-txt">🏨 Hotelsuche ➡️</span>
+      <span class="en-txt">🏨 Hotel Search ➡️</span>
+    </a>
+    <a href="meine-flugbuchungen.html" class="seg nav">
+      <span class="de-txt">🎫 Meine Flugbuchungen</span>
+      <span class="en-txt">🎫 My Flight Bookings</span>
+    </a>
+    <a href="index.html" class="seg nav">
+      <span class="de-txt">🏠 Zurück zur Startseite</span>
+      <span class="en-txt">🏠 Back to Home</span>
+    </a>
+    <label for="lang-de" class="flg flg-de">🇩🇪</label>
+    <label for="lang-en" class="flg flg-en">🇬🇧</label>
+  </div>
+</div>
+<form class="row" action="https://google.com" method="GET" target="_blank">
+  <div class="card">
+    <div>
+      <div class="ct">
+        <span class="de-txt">🛫 Strecke &amp; Reisedaten</span>
+        <span class="en-txt">🛫 Route &amp; Travel Dates</span>
+      </div>
+      <div class="grid2">
+        <div class="f req">
+          <label for="von">
+            <span class="de-txt">Abflughafen (z.B. FRA, BER, MUC)</span>
+            <span class="en-txt">Departure Airport (e.g. FRA, BER)</span>
+          </label>
+          <input type="text" id="von" name="q" required placeholder="z.B. FRA nach MNL">
+        </div>
+        <div class="f req">
+          <label for="nach">
+            <span class="de-txt">Zielflughafen (z.B. MNL, BKK, CEB)</span>
+            <span class="en-txt">Destination Airport (e.g. MNL, BKK)</span>
+          </label>
+          <input type="text" id="nach" required placeholder="z.B. Manila (MNL)">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="f req">
+          <label for="hin">
+            <span class="de-txt">Hinflug-Datum</span>
+            <span class="en-txt">Departure Date</span>
+          </label>
+          <input type="date" id="hin" required>
+        </div>
+        <div class="f">
+          <label for="rueck">
+            <span class="de-txt">Rückflug-Datum (leer = Hinflug)</span>
+            <span class="en-txt">Return Date (empty = One-way)</span>
+          </label>
+          <input type="date" id="rueck">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label for="pax">
+            <span class="de-txt">Personenzahl</span>
+            <span class="en-txt">Passengers</span>
+          </label>
+          <select id="pax">
+            <option value="1">1 Erwachsener / Adult</option>
+            <option value="2">2 Erwachsene / Adults</option>
+            <option value="3">3 Personen / Passengers</option>
+            <option value="4">4 Personen / Passengers</option>
+            <option value="5">5 Personen / Passengers</option>
+            <option value="6">6 Personen / Passengers</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="cls">
+            <span class="de-txt">Reiseklasse</span>
+            <span class="en-txt">Cabin Class</span>
+          </label>
+          <select id="cls">
+            <option value="economy">Economy</option>
+            <option value="premium">Premium Economy</option>
+            <option value="business">Business Class</option>
+            <option value="first">First Class</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="bn">
+      <span class="de-txt">🔴 Rot markierte Felder bitte vor dem Start ausfüllen.</span>
+      <span class="en-txt">🔴 Please fill in red marked fields before starting.</span>
+    </div>
+  </div>
+  <div class="card">
+    <div>
+      <div class="ct">
+        <span class="de-txt">🌐 Direkt-Absprung zu Flugportalen</span>
+        <span class="en-txt">🌐 Direct Jump to Flight Portals</span>
+      </div>
+      <div class="port-grid">
+        <a href="https://skyscanner.de" target="_blank" class="pbtn">🔍 Skyscanner</a>
+        <a href="https://kayak.de" target="_blank" class="pbtn">🔍 Kayak</a>
+        <a href="https://momondo.de" target="_blank" class="pbtn">🔍 Momondo</a>
+        <a href="https://trip.com" target="_blank" class="pbtn">🔍 Trip.com</a>
+        <a href="https://kiwi.com" target="_blank" class="pbtn">🔍 Kiwi.com</a>
+        <a href="https://expedia.de" target="_blank" class="pbtn">🔍 Expedia</a>
+        <a href="https://lufthansa.com" target="_blank" class="pbtn">✈️ Lufthansa</a>
+        <a href="https://turkishairlines.com" target="_blank" class="pbtn">✈️ Turkish Airlines</a>
+        <a href="https://qatarairways.com" target="_blank" class="pbtn">✈️ Qatar Airways</a>
+        <a href="https://emirates.com" target="_blank" class="pbtn">✈️ Emirates</a>
+        <a href="https://singaporeair.com" target="_blank" class="pbtn">✈️ Singapore Airlines</a>
+        <a href="https://cathaypacific.com" target="_blank" class="pbtn">✈️ Cathay Pacific</a>
+      </div>
+    </div>
+    <div class="bn">
+      <span class="de-txt">💡 Tipp: Gib oben im ersten Feld z.B. „FRA nach MNL“ ein und klicke unten auf den blauen Such-Button.</span>
+      <span class="en-txt">💡 Tip: Enter e.g. „FRA to MNL“ in the first field and click the blue search button below.</span>
+    </div>
+  </div>
+</form>
+<div class="bb">
+  <a href="https://google.com" target="_blank" class="go-btn">
+    <span class="de-txt">✈️ Flugsuche auf Google Flights starten ➡️</span>
+    <span class="en-txt">✈️ Start Flight Search on Google Flights ➡️</span>
+  </a>
+  <div class="hintbox">
+    <span class="de-txt">
+      ℹ️ Hinweis: Achten Sie bei der Buchung auf Freigepäck, Umsteigezeiten und eine Reisepass-Gültigkeit von mindestens 6 Monaten.
+    </span>
+    <span class="en-txt">
+      ℹ️ Note: When booking, check baggage allowance, layover times, and a passport validity of at least 6 months.
+    </span>
+  </div>
+</div>
+</body>
+</html>
+
+
+
+  
