@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
-<link rel="apple-touch-icon" href="/FindyourTrip.jpg">
+<link rel="apple-touch-icon"
+  href="https://github.io">
 <title id="pgTit">🏨 FyT Meine Hotelsuche PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
@@ -270,7 +271,9 @@ input,select{
     </button>
   </div>
 </div>
-<audio id="bgm" src="../musik.mp3" loop preload="auto"></audio>
+<audio id="bgm"
+  src="https://github.io"
+  loop preload="auto"></audio>
 <script>
 function enterHotel(){
   var w=document.getElementById("wOverlay");
@@ -296,7 +299,7 @@ try{
     <a href="meine-flugbuchungen.html" class="seg upg" id="navBkg">
       ✈️ Meine aktuellen Buchungen ➡️
     </a>
-    <a href="../index.html" class="seg nav" id="navHome">
+    <a href="./index.html" class="seg nav" id="navHome">
       🏠 Zurück zur Startseite
     </a>
   </div>
@@ -341,7 +344,7 @@ try{
         </select>
       </div>
     </div>
-    <div class="f">
+ <div class="f">
       <label for="st" id="lblSt">Mindest-Sterne</label>
       <select id="st">
         <option value="0" id="st0">Alle Kategorien</option>
@@ -695,7 +698,7 @@ function upd(){
     el.classList.toggle("off",ab);
   });
   $("h8").classList.toggle("off",!ab);
-  var bad=(ci&&ci<t)||(co&&co<=t)||(ci&&co&&co<=ci);
+    var bad=(ci&&ci<t)||(co&&co<=t)||(ci&&co&&co<=ci);
   $("cib").classList.toggle("err",Boolean(ci&&ci<t));
   $("cob").classList.toggle("err",Boolean(bad));
   if(ci&&co&&!bad){
@@ -879,11 +882,13 @@ if(!$("co").value||$("co").value<=$("ci").value)$("co").value=iso(d2);
   $(id).addEventListener("input",upd);
   $(id).addEventListener("change",upd);
 });
-applyLang();upd();setInterval(upd,1000);
+applyLang();
+upd();
+setInterval(upd,1000);
 </script>
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.register('./sw.js');
   }
 </script>
 </body>
