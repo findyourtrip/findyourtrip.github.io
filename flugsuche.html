@@ -139,7 +139,20 @@ html,body{
   color:var(--d);
   border-bottom:2px solid #e0f2fe;
   padding-bottom:4px;
-  margin-bottom:8px
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+.iata-lnk{
+  font-size:.74rem;
+  background:#e0f2fe;
+  color:#0369a1;
+  padding:3px 8px;
+  border-radius:5px;
+  text-decoration:none;
+  border:1px solid #7dd3fc;
+  font-weight:bold
 }
 .f{
   margin-bottom:8px;
@@ -249,14 +262,10 @@ input,select{
   border-radius:8px;
   font-weight:bold;
   font-size:.96rem;
-  border:none;
-  cursor:pointer;
+  text-decoration:none;
   color:#fff;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   box-shadow:0 4px 12px rgba(2,132,199,.35)
-}
-.go-btn:hover{
-  background:#1d4ed8
 }
 .hintbox{
   margin-top:8px;
@@ -286,7 +295,7 @@ input,select{
       <span class="de-txt">✈️ FLUGSUCHE (AKTIV)</span>
       <span class="en-txt">✈️ FLIGHT SEARCH (ACTIVE)</span>
     </span>
-    <a href="meine-hotelsuche.html" class="seg upg">
+    <a id="lnkHtl" href="meine-hotelsuche.html" class="seg upg">
       <span class="de-txt">🏨 Hotelsuche ➡️</span>
       <span class="en-txt">🏨 Hotel Search ➡️</span>
     </a>
@@ -298,31 +307,62 @@ input,select{
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
-    <label for="lang-de" class="flg flg-de">🇩🇪</label>
-    <label for="lang-en" class="flg flg-en">🇬🇧</label>
+    <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
+    <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
   </div>
 </div>
-<form class="row" id="fltForm" action="https://google.com" method="GET" target="_blank">
+<datalist id="iataList">
+  <option value="FRA">FRA - Frankfurt am Main (Deutschland)</option>
+  <option value="MUC">MUC - München (Deutschland)</option>
+  <option value="BER">BER - Berlin Brandenburg (Deutschland)</option>
+  <option value="DUS">DUS - Düsseldorf (Deutschland)</option>
+  <option value="HAM">HAM - Hamburg (Deutschland)</option>
+  <option value="LEJ">LEJ - Leipzig/Halle (Deutschland)</option>
+  <option value="VIE">VIE - Wien (Österreich)</option>
+  <option value="ZRH">ZRH - Zürich (Schweiz)</option>
+  <option value="AMS">AMS - Amsterdam (Niederlande)</option>
+  <option value="IST">IST - Istanbul (Türkei)</option>
+  <option value="DXB">DXB - Dubai (VAE)</option>
+  <option value="DOH">DOH - Doha (Katar)</option>
+  <option value="MNL">MNL - Manila (Philippinen)</option>
+  <option value="CEB">CEB - Cebu (Philippinen)</option>
+  <option value="CRK">CRK - Clark (Philippinen)</option>
+  <option value="MPH">MPH - Boracay Caticlan (Philippinen)</option>
+  <option value="PPS">PPS - Puerto Princesa Palawan (Philippinen)</option>
+  <option value="TAG">TAG - Panglao Bohol (Philippinen)</option>
+  <option value="DVO">DVO - Davao (Philippinen)</option>
+  <option value="BKK">BKK - Bangkok (Thailand)</option>
+  <option value="HKT">HKT - Phuket (Thailand)</option>
+  <option value="SIN">SIN - Singapur (Singapur)</option>
+  <option value="HKG">HKG - Hongkong (China)</option>
+</datalist>
+<div class="row">
   <div class="card">
     <div>
       <div class="ct">
-        <span class="de-txt">🛫 Strecke &amp; Reisedaten</span>
-        <span class="en-txt">🛫 Route &amp; Travel Dates</span>
+        <span>
+          <span class="de-txt">🛫 Strecke &amp; Reisedaten</span>
+          <span class="en-txt">🛫 Route &amp; Travel Dates</span>
+        </span>
+        <a href="https://iata.org" target="_blank" class="iata-lnk">
+          <span class="de-txt">🔎 Alle IATA-Codes</span>
+          <span class="en-txt">🔎 All IATA Codes</span>
+        </a>
       </div>
       <div class="grid2">
         <div class="f req">
           <label for="von">
-            <span class="de-txt">Abflughafen (z.B. FRA, BER, MUC)</span>
-            <span class="en-txt">Departure Airport (e.g. FRA, BER)</span>
+            <span class="de-txt">Abflughafen (Stadt oder Code)</span>
+            <span class="en-txt">Departure Airport (City or Code)</span>
           </label>
-          <input type="text" id="von" name="q" required placeholder="z.B. FRA">
+          <input type="text" id="von" list="iataList" placeholder="z.B. FRA" oninput="updLinks()">
         </div>
         <div class="f req">
           <label for="nach">
-            <span class="de-txt">Zielflughafen (z.B. MNL, BKK, CEB)</span>
-            <span class="en-txt">Destination Airport (e.g. MNL, BKK)</span>
+            <span class="de-txt">Zielflughafen (Stadt oder Code)</span>
+            <span class="en-txt">Destination Airport (City or Code)</span>
           </label>
-          <input type="text" id="nach" required placeholder="z.B. MNL">
+          <input type="text" id="nach" list="iataList" placeholder="z.B. MNL" oninput="updLinks()">
         </div>
       </div>
       <div class="grid2">
@@ -331,14 +371,14 @@ input,select{
             <span class="de-txt">Hinflug-Datum</span>
             <span class="en-txt">Departure Date</span>
           </label>
-          <input type="date" id="hin" required>
+          <input type="date" id="hin" onchange="updLinks()">
         </div>
         <div class="f">
           <label for="rueck">
             <span class="de-txt">Rückflug-Datum (leer = Hinflug)</span>
             <span class="en-txt">Return Date (empty = One-way)</span>
           </label>
-          <input type="date" id="rueck">
+          <input type="date" id="rueck" onchange="updLinks()">
         </div>
       </div>
       <div class="grid2">
@@ -347,7 +387,7 @@ input,select{
             <span class="de-txt">Personenzahl</span>
             <span class="en-txt">Passengers</span>
           </label>
-          <select id="pax">
+          <select id="pax" onchange="updLinks()">
             <option value="1">1 Erwachsener / Adult</option>
             <option value="2">2 Erwachsene / Adults</option>
             <option value="3">3 Personen / Passengers</option>
@@ -361,7 +401,7 @@ input,select{
             <span class="de-txt">Reiseklasse</span>
             <span class="en-txt">Cabin Class</span>
           </label>
-          <select id="cls">
+          <select id="cls" onchange="updLinks()">
             <option value="economy">Economy</option>
             <option value="premium">Premium Economy</option>
             <option value="business">Business Class</option>
@@ -370,16 +410,16 @@ input,select{
         </div>
       </div>
     </div>
-    <div class="bn">
-      <span class="de-txt">🔴 Rot markierte Felder bitte vor dem Start ausfüllen.</span>
-      <span class="en-txt">🔴 Please fill in red marked fields before starting.</span>
+    <div class="bn" id="statusBox">
+      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – alle Links übernehmen deine Daten sofort.</span>
+      <span class="en-txt">🔴 Please enter departure, destination and date – all links update with your data automatically.</span>
     </div>
   </div>
-  <div class="card">
+   <div class="card">
     <div>
       <div class="ct">
-        <span class="de-txt">🌐 Direkt-Absprung zu Flugportalen</span>
-        <span class="en-txt">🌐 Direct Jump to Flight Portals</span>
+        <span class="de-txt">🌐 Direkt-Absprung (mit Datenübergabe)</span>
+        <span class="en-txt">🌐 Direct Jump (with Data Transfer)</span>
       </div>
       <div class="port-grid">
         <a id="lnkSky" href="https://skyscanner.de" target="_blank" class="pbtn">🔍 Skyscanner</a>
@@ -397,16 +437,16 @@ input,select{
       </div>
     </div>
     <div class="bn">
-      <span class="de-txt">💡 Tipp: Wähle oben deine Daten aus und klicke rechts auf dein Wunschportal.</span>
-      <span class="en-txt">💡 Tip: Enter your details on the left and click your preferred portal on the right.</span>
+      <span class="de-txt">💡 Tipp: Stadtnamen eintippen (z.B. „Manila“ oder „Cebu“) – über 7.000 weltweite Flughäfen werden geladen.</span>
+      <span class="en-txt">💡 Tip: Type a city name (e.g. „Manila“ or „Cebu“) – over 7,000 worldwide airports are loaded.</span>
     </div>
   </div>
-</form>
+</div>
 <div class="bb">
-  <button type="submit" form="fltForm" class="go-btn">
+  <a id="lnkGgl" href="https://google.com" target="_blank" class="go-btn">
     <span class="de-txt">✈️ Flugsuche auf Google Flights starten ➡️</span>
     <span class="en-txt">✈️ Start Flight Search on Google Flights ➡️</span>
-  </button>
+  </a>
   <div class="hintbox">
     <span class="de-txt">
       ℹ️ Hinweis: Achten Sie bei der Buchung auf Freigepäck, Umsteigezeiten und eine Reisepass-Gültigkeit von mindestens 6 Monaten.
@@ -416,5 +456,126 @@ input,select{
     </span>
   </div>
 </div>
+<script>
+function byId(id){
+  return document.getElementById(id);
+}
+function setLang(l){
+  const isE=(l==="en");
+  const rEn=byId("lang-en");
+  const rDe=byId("lang-de");
+  if(rEn)rEn.checked=isE;
+  if(rDe)rDe.checked=!isE;
+  document.documentElement.lang=isE?"en":"de";
+  try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
+}
+function cleanIata(val){
+  const txt=(val||"").trim().toUpperCase();
+  return txt.slice(0,3);
+}
+function skyDate(d){
+  if(!d)return "";
+  return d.replace(/-/g,"").slice(2);
+}
+function updLinks(){
+  const von=cleanIata(byId("von").value);
+  const nach=cleanIata(byId("nach").value);
+  const hin=byId("hin").value||"";
+  const rueck=byId("rueck").value||"";
+  const pax=byId("pax").value||"1";
+  const cls=byId("cls").value||"economy";
+  try{
+    localStorage.setItem("fyt_von",von);
+    localStorage.setItem("fyt_nach",nach);
+    localStorage.setItem("fyt_hin",hin);
+    localStorage.setItem("fyt_rueck",rueck);
+    localStorage.setItem("fyt_pax",pax);
+  }catch(e){}
+  const htlParams="?ziel="+encodeURIComponent(nach)+
+    "&hin="+encodeURIComponent(hin)+
+    "&rueck="+encodeURIComponent(rueck)+
+    "&pax="+encodeURIComponent(pax);
+  byId("lnkHtl").href="meine-hotelsuche.html"+htlParams;
+  if(von.length===3 && nach.length===3 && hin){
+    const vLow=von.toLowerCase();
+    const nLow=nach.toLowerCase();
+    const sHin=skyDate(hin);
+    const sRueck=skyDate(rueck);
+    let skyUrl="https://skyscanner.de"+vLow+"/"+nLow+"/"+sHin+"/";
+    if(sRueck)skyUrl+=sRueck+"/";
+    skyUrl+="?adults="+pax+"&cabinclass="+cls;
+    byId("lnkSky").href=skyUrl;
+    let kykUrl="https://kayak.de"+von+"-"+nach+"/"+hin;
+    if(rueck)kyUrl+="/"+rueck;
+    kyUrl+="/"+pax+"adults?sort=bestflight_a";
+    byId("lnkKyk").href=kyUrl;
+    let momUrl="https://momondo.de"+von+"-"+nach+"/"+hin;
+    if(rueck)momUrl+="/"+rueck;
+    momUrl+="/"+pax+"adults?sort=bestflight_a";
+    byId("lnkMom").href=momUrl;
+    let gglQ="Flights from "+von+" to "+nach+" on "+hin;
+    if(rueck)gglQ+=" through "+rueck;
+    byId("lnkGgl").href="https://google.com"+encodeURIComponent(gglQ);
+    let trpUrl="https://trip.com"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow+
+      "?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+cls;
+    if(rueck)trpUrl+="&rdate="+rueck+"&flighttype=rt";
+    else trpUrl+="&flighttype=ow";
+    byId("lnkTrp").href=trpUrl;
+    let kwiUrl="https://kiwi.com"+vLow+"/"+nLow+"/"+hin;
+    if(rueck)kwiUrl+="/"+rueck;
+    kwiUrl+="?adults="+pax;
+    byId("lnkKwi").href=kwiUrl;
+    const sb=byId("statusBox");
+    if(sb){
+      sb.style.borderColor="#16a34a";
+      sb.style.background="#f0fdf4";
+      sb.style.color="#166534";
+    }
+  }
+}
+(function loadAllAirports(){
+  const dl=byId("iataList");
+  if(!dl)return;
+  const url="https://githubusercontent.com";
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    const seen=new Set();
+    const frag=document.createDocumentFragment();
+    Object.keys(data).forEach(function(k){
+      const desc=Object.getOwnPropertyDescriptor(data,k);
+      const a=desc?desc.value:null;
+      if(a&&a.iata&&a.iata.length===3&&!seen.has(a.iata)){
+        seen.add(a.iata);
+        const opt=document.createElement("option");
+        opt.value=a.iata;
+        opt.textContent=a.iata+" - "+a.city+" ("+a.name+", "+a.country+")";
+        frag.appendChild(opt);
+      }
+    });
+    dl.textContent="";
+    dl.appendChild(frag);
+  }).catch(function(){});
+})();
+(function(){
+  try{
+    if(localStorage.getItem("pab_lang")==="en")setLang("en");
+    const v=localStorage.getItem("fyt_von");
+    const n=localStorage.getItem("fyt_nach");
+    const h=localStorage.getItem("fyt_hin");
+    const r=localStorage.getItem("fyt_rueck");
+    const p=localStorage.getItem("fyt_pax");
+    if(v)byId("von").value=v;
+    if(n)byId("nach").value=n;
+    if(h)byId("hin").value=h;
+    if(r)byId("rueck").value=r;
+    if(p)byId("pax").value=p;
+  }catch(e){}
+  updLinks();
+})();
+</script>
 </body>
 </html>
+
+  
+
+
+  
