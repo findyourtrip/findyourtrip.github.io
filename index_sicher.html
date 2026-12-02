@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">✈️ Reisekonfiguration PRO v30 – Flugsuche</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f2942">
+<link rel="apple-touch-icon" href="/FindyourTrip.jpg">
+<title id="pgTit">✈️ FyT Reisekonfiguration PRO – Flugsuche</title>
 <style>
 :root{
   --r:#0369a1;--d:#0c4a6e;--bg:#e8f1f8;--t:#0f172a;
@@ -264,7 +267,7 @@ body:has(#ow:checked) .st{
   </div>
 </div>
 <div class="hdr">
-  <h1 class="tit" id="hTit">✈️ Reisekonfiguration PRO v30 – Flugsuche</h1>
+  <h1 class="tit" id="hTit">✈️ FyT Reisekonfiguration PRO – Flugsuche</h1>
   <div class="cp">
     <button type="button" class="mbtn" id="mbtn"
       onclick="toggleFlightBgm()">🎵 Musik An</button>
@@ -298,7 +301,7 @@ body:has(#ow:checked) .st{
             list="airports" placeholder="z.B. BKK, DAD, CEB">
         </div>
       </div>
-         </div>
+    </div>
     <datalist id="airports">
       <option value="Berlin Brandenburg (BER)">
       <option value="Frankfurt am Main (FRA)">
@@ -421,7 +424,7 @@ body:has(#ow:checked) .st{
         </div>
       </div>
     </div>
-    <div class="bn" id="hintBox">
+     <div class="bn" id="hintBox">
       <div>
         ℹ️ <b>Hinweis:</b> Gepäck muss auf der entsprechend
         angeklickten Website beim Anbieter ausgewählt werden. Außerdem
@@ -462,7 +465,7 @@ var byId = function(id){ return document.getElementById(id); };
 var P = "https:" + String.fromCharCode(47, 47);
 var H_KW = "www." + String.fromCharCode(107,105,119,105) + ".com";
 var H_TR = "www." + String.fromCharCode(116,114,105,112) + ".com";
-var bgmPlayer = new Audio(P + "paulausbkk.github.io/musik.mp3");
+var bgmPlayer = new Audio("../musik.mp3");
 bgmPlayer.loop = true;
 bgmPlayer.volume = 0.45;
 var bgmRunning = false;
@@ -478,11 +481,11 @@ function applyLang(){
   var e = isEn();
   document.documentElement.lang = e ? "en" : "de";
   byId("pgTit").textContent = e
-    ? "✈️ Travel Config PRO v30 – Flight Search"
-    : "✈️ Reisekonfiguration PRO v30 – Flugsuche";
+    ? "✈️ FyT Travel Configurator PRO – Flight Search"
+    : "✈️ FyT Reisekonfiguration PRO – Flugsuche";
   byId("hTit").textContent = e
-    ? "✈️ Travel Config PRO v30 – Flight Search"
-    : "✈️ Reisekonfiguration PRO v30 – Flugsuche";
+    ? "✈️ FyT Travel Configurator PRO – Flight Search"
+    : "✈️ FyT Reisekonfiguration PRO – Flugsuche";
   byId("navAct").textContent = e
     ? "✈️ Flight Search (Active)" : "✈️ Flugsuche (Aktiv)";
   byId("navHtl").textContent = e
@@ -490,7 +493,7 @@ function applyLang(){
   byId("navBkg").textContent = e
     ? "✈️ My Flight Bookings ➡️" : "✈️ Meine Flugbuchungen ➡️";
   byId("navHome").textContent = e
-    ? "🏠 Back to Home" : "🏠 Zurück zur Startseite";
+    ? "🏠 Back to Start Page" : "🏠 Zurück zur Startseite";
   byId("c1Tit").textContent = e
     ? "📋 Core Travel Data (Direct Jump)"
     : "📋 Kern-Reisedaten (Direkt-Absprung)";
@@ -524,18 +527,18 @@ function applyLang(){
   b1.textContent = e ? "ℹ️ Note: " : "ℹ️ Hinweis: ";
   wrap.appendChild(b1);
   wrap.appendChild(document.createTextNode(e
-    ? "Baggage must be selected on the respective provider website "+
-      "you click. You must also select your desired cabin class "+
-      "there, such as Economy, Premium Economy, Business, First "+
-      "Class or other. Furthermore, please make sure the travel "+
-      "time slider is set accordingly. Otherwise, no search "+
+    ? "Baggage must be selected on the respective provider website " +
+      "you click. You must also select your desired cabin class " +
+      "there, such as Economy, Premium Economy, Business, First " +
+      "Class or other. Furthermore, please make sure the travel " +
+      "time slider is set accordingly. Otherwise, no search " +
       "results may be displayed."
-    : "Gepäck muss auf der entsprechend angeklickten Website beim "+
-      "Anbieter ausgewählt werden. Außerdem müssen Sie dort auch "+
-      "Ihre gewünschte Reiseklasse, also Economy, Premium Economy, "+
-      "Business, First Class oder anderes wählen. Des Weiteren "+
-      "achten Sie bitte dringend darauf, dass der Schieberegler "+
-      "Reisezeit entsprechend gesetzt ist. Ist dies nicht der "+
+    : "Gepäck muss auf der entsprechend angeklickten Website beim " +
+      "Anbieter ausgewählt werden. Außerdem müssen Sie dort auch " +
+      "Ihre gewünschte Reiseklasse, also Economy, Premium Economy, " +
+      "Business, First Class or anderes wählen. Des Weiteren " +
+      "achten Sie bitte dringend darauf, dass der Schieberegler " +
+      "Reisezeit entsprechend gesetzt ist. Ist dies nicht der " +
       "Fall, werden unter Umständen keine Suchergebnisse ausgegeben."));
   hb.appendChild(wrap);
   byId("skySub").textContent = e
@@ -546,7 +549,6 @@ function applyLang(){
     ? "Select stops on website" : "Stopps auf Website wählen";
   renderFlightBgm();
 }
-
 function renderFlightBgm(){
   var b = byId("mbtn");
   if(!b) return;
@@ -560,15 +562,18 @@ function renderFlightBgm(){
 
 function startFlightBgm(){
   bgmRunning = true;
+  try { localStorage.setItem("pab_bgm", "on"); } catch(e){}
   renderFlightBgm();
   bgmPlayer.play().catch(function(){});
 }
 
 function stopFlightBgm(){
   bgmRunning = false;
+  try { localStorage.setItem("pab_bgm", "off"); } catch(e){}
   renderFlightBgm();
   bgmPlayer.pause();
 }
+
 function toggleFlightBgm(){
   if(bgmRunning){
     stopFlightBgm();
@@ -588,6 +593,14 @@ if(fb){
   fb.addEventListener("pointerdown", activateFlightPage);
   fb.addEventListener("click", activateFlightPage);
 }
+
+try {
+  if(localStorage.getItem("pab_bgm") === "off"){
+    var fm = byId("fModal");
+    if(fm) fm.style.display = "none";
+    stopFlightBgm();
+  }
+} catch(e){}
 
 function iata(val){
   var s = String(val || "").trim().toUpperCase();
@@ -761,5 +774,13 @@ applyLang();
 upd();
 setInterval(updClock, 1000);
 </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
 </body>
 </html>
+
+
+  
