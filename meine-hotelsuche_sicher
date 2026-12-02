@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title id="pgTit">🏨 Meine Hotelsuche PRO v136</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f2942">
+<link rel="apple-touch-icon" href="/FindyourTrip.jpg">
+<title id="pgTit">🏨 FyT Meine Hotelsuche PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html,body{
@@ -274,9 +277,15 @@ function enterHotel(){
   if(w)w.style.display="none";
   if(typeof playBgm==="function")playBgm();
 }
+try{
+  if(localStorage.getItem("pab_bgm")==="off"){
+    var w0=document.getElementById("wOverlay");
+    if(w0)w0.style.display="none";
+  }
+}catch(e){}
 </script>
 <div class="hdr">
-  <h1 class="tit" id="hTit">🏨 Meine Hotelsuche PRO v136</h1>
+  <h1 class="tit" id="hTit">🏨 FyT Meine Hotelsuche PRO</h1>
   <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
@@ -506,11 +515,11 @@ function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
   $("pgTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
+    ?"\uD83C\uDFE8 FyT My Hotel Search PRO"
+    :"\uD83C\uDFE8 FyT Meine Hotelsuche PRO";
   $("hTit").textContent=e
-    ?"\uD83C\uDFE8 My Hotel Search PRO v136"
-    :"\uD83C\uDFE8 Meine Hotelsuche PRO v136";
+    ?"\uD83C\uDFE8 FyT My Hotel Search PRO"
+    :"\uD83C\uDFE8 FyT Meine Hotelsuche PRO";
   $("navAct").textContent=e
     ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
     :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
@@ -650,12 +659,18 @@ function updBgmBtn(){
 }
 function playBgm(){
   var a=$("bgm");if(!a)return;a.volume=1.0;
+  try{localStorage.setItem("pab_bgm","on");}catch(e){}
   a.play().then(function(){bgmOn=true;updBgmBtn();})
     .catch(function(){bgmOn=false;updBgmBtn();});
 }
+function stopBgm(){
+  var a=$("bgm");if(a)a.pause();
+  bgmOn=false;
+  try{localStorage.setItem("pab_bgm","off");}catch(e){}
+  updBgmBtn();
+}
 function toggleBgm(){
-  var a=$("bgm");if(!a)return;
-  if(bgmOn){a.pause();bgmOn=false;updBgmBtn();}else{playBgm();}
+  if(bgmOn){stopBgm();}else{playBgm();}
 }
 function upd(){
   readLang();var e=isEn(),loc=e?"en-GB":"de-DE";
@@ -866,7 +881,10 @@ if(!$("co").value||$("co").value<=$("ci").value)$("co").value=iso(d2);
 });
 applyLang();upd();setInterval(upd,1000);
 </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
 </body>
 </html>
-
-  
