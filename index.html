@@ -54,29 +54,6 @@ html,body{
   border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
-#unlock-chk:checked ~ .hdr .seg,
-#unlock-chk:checked ~ .bento .cta{
-  opacity:1;
-  pointer-events:auto;
-  cursor:pointer
-}
-#unlock-chk:checked ~ .hdr .lock-ico,
-#unlock-chk:checked ~ .bento .lock-ico{
-  display:none
-}
-#unlock-chk:checked ~ .bento .unlock-lbl{
-  background:#15803d;
-  border-color:#86efac
-}
-#unlock-chk:checked ~ .bento .unlock-off{
-  display:none
-}
-.unlock-on{
-  display:none
-}
-#unlock-chk:checked ~ .bento .unlock-on{
-  display:inline
-}
 .welcome{
   position:fixed;
   inset:0;
@@ -353,6 +330,22 @@ html,body{
   flex-shrink:0;
   margin-left:18px
 }
+.mbtn{
+  background:#1e3a8a;
+  color:#fff;
+  border:1px solid #60a5fa;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.72rem;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap
+}
+.mbtn.on{
+  background:#0284c7;
+  border-color:#7dd3fc;
+  box-shadow:0 0 8px rgba(125,211,252,.5)
+}
 .langs{
   display:flex;
   gap:4px;
@@ -437,9 +430,14 @@ html,body{
   background:#0284c7;
   text-decoration:none;
   border:1px solid #38bdf8;
-  white-space:nowrap;
+  white-space:nowrap
+}
+.locked{
   opacity:.55;
-  pointer-events:none
+  cursor:not-allowed
+}
+body.unlocked .lock-ico{
+  display:none
 }
 .bento{
   display:grid;
@@ -574,9 +572,7 @@ html,body{
   padding:8px 16px;
   border-radius:8px;
   font-size:.88rem;
-  border:1px solid #7dd3fc;
-  opacity:.55;
-  pointer-events:none
+  border:1px solid #7dd3fc
 }
 .ct{
   font-weight:bold;
@@ -682,20 +678,34 @@ html,body{
   justify-content:flex-end;
   align-items:center;
   gap:6px;
-  margin-top:6px;
-  flex-shrink:0
+  margin-top:5px;
+  flex-shrink:0;
+  flex-wrap:wrap
 }
-.unlock-lbl{
-  display:inline-block;
-  padding:6px 12px;
+.pw-msg{
+  font-size:.74rem;
+  font-weight:bold;
+  color:#991b1b
+}
+.pw-inp{
+  height:28px;
+  padding:0 8px;
+  border:1px solid #0284c7;
+  border-radius:6px;
+  font-size:.8rem;
+  background:#fff;
+  width:130px
+}
+.pw-btn{
+  height:28px;
+  padding:0 10px;
   background:#0284c7;
   color:#fff;
-  border:1px solid #7dd3fc;
+  border:none;
   border-radius:6px;
   font-weight:bold;
-  font-size:.78rem;
-  cursor:pointer;
-  user-select:none
+  font-size:.76rem;
+  cursor:pointer
 }
 .bn{
   background:#0f2942;
@@ -899,7 +909,6 @@ details p{
 </head>
 <body>
 <input type="checkbox" id="enter-chk" class="state-inp">
-<input type="checkbox" id="unlock-chk" class="state-inp">
 <input type="radio" name="lang" id="lang-de" class="state-inp" checked>
 <input type="radio" name="lang" id="lang-en" class="state-inp">
 <div class="welcome" id="wOverlay">
@@ -920,7 +929,7 @@ details p{
       Deinem weltweiten Reiseportal für Flüge und Hotels.
       <span class="w-sub-en">Your worldwide travel portal for flights and hotels.</span>
     </p>
-    <label for="enter-chk" class="w-btn">
+    <button type="button" class="w-btn" id="wEnterBtn">
       <span class="btn-p p1">✈️</span>
       <span class="btn-p p2">✈️</span>
       <span class="btn-p p3">✈️</span>
@@ -957,12 +966,13 @@ details p{
         <path d="M35,32 L212,24" stroke="#0284c7" stroke-width="1.4" opacity=".8"/>
       </svg>
       <span class="w-btn-txt">🏖️ Eintreten / Entry ➡️</span>
-    </label>
+    </button>
     <svg class="w-wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,10 Q50,0 100,10 T200,10 T300,10 T400,10 L400,20 L0,20 Z" fill="#38bdf8"/>
     </svg>
   </div>
 </div>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <div class="hdr">
   <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
     <img src="FindyourTrip.jpg" alt="FyT Logo">
@@ -979,30 +989,31 @@ details p{
       </span>
     </h1>
     <div class="hdr-tools">
+      <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">🔇 Musik Aus</button>
       <div class="langs">
-        <label for="lang-de" class="flg flg-de">🇩🇪</label>
-        <label for="lang-en" class="flg flg-en">🇬🇧</label>
+        <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
+        <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
       </div>
     </div>
   </div>
   <div class="hdr-bot">
     <div class="cp">
-      <a id="b1" href="meine-hotelsuche.html" class="seg">
+      <a id="b1" href="meine-hotelsuche.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
         <span class="de-txt">🏨 Hotelsuche</span>
         <span class="en-txt">🏨 Hotel Search</span>
       </a>
-      <a id="b2" href="meine-flugbuchungen.html" class="seg">
+      <a id="b2" href="meine-flugbuchungen.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
         <span class="de-txt">✈️ Meine Flugbuchungen ➡️</span>
         <span class="en-txt">✈️ My Flight Bookings ➡️</span>
       </a>
-      <a id="b3" href="flugsuche.html" class="seg">
+      <a id="b3" href="flugsuche.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
         <span class="de-txt">✈️ Flugsuche ➡️</span>
         <span class="en-txt">✈️ Flight Search ➡️</span>
       </a>
-      <a id="b_feedback" href="#lb_feedback" class="seg">
+      <a id="b_feedback" href="#lb_feedback" class="seg locked">
         <span class="lock-ico">🔒 </span>
         <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
         <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
@@ -1028,7 +1039,7 @@ details p{
         <svg class="fly-arrow" viewBox="0 0 170 42" aria-hidden="true">
           <polygon points="163,3 167,13 38,31 44,40 2,39 30,15 35,23"/>
         </svg>
-        <a id="b4" href="flugsuche.html" class="cta">
+        <a id="b4" href="flugsuche.html" class="cta locked">
           <span class="lock-ico">🔒 </span>
           <span class="de-txt">✈️ Flugkonfiguration öffnen ➡️</span>
           <span class="en-txt">✈️ Open Flight Search ➡️</span>
@@ -1087,16 +1098,9 @@ details p{
         </span>
       </div>
       <div class="pw-row">
-        <label for="unlock-chk" class="unlock-lbl">
-          <span class="unlock-off">
-            <span class="de-txt">🔓 Hinweise gelesen &amp; Portal freischalten</span>
-            <span class="en-txt">🔓 Notes read &amp; unlock portal</span>
-          </span>
-          <span class="unlock-on">
-            <span class="de-txt">✅ Portal freigeschaltet</span>
-            <span class="en-txt">✅ Portal unlocked</span>
-          </span>
-        </label>
+        <span class="pw-msg" id="pm"></span>
+        <input type="password" class="pw-inp" id="pi" placeholder="Passwort..." onkeydown="if(event.key==='Enter')checkPw()">
+        <button type="button" class="pw-btn" id="pb" onclick="checkPw()">OK</button>
       </div>
     </div>
     <div class="bn">
@@ -1225,5 +1229,115 @@ details p{
     </div>
   </div>
 </div>
+<script>
+const PASS="123";
+let ok=false;
+let bgmOn=false;
+function isEn(){
+  const r=document.getElementById("lang-en");
+  return r&&r.checked;
+}
+function setLang(l){
+  const isE=(l==="en");
+  const rEn=document.getElementById("lang-en");
+  const rDe=document.getElementById("lang-de");
+  if(rEn)rEn.checked=isE;
+  if(rDe)rDe.checked=!isE;
+  document.documentElement.lang=isE?"en":"de";
+  const pi=document.getElementById("pi");
+  if(pi)pi.placeholder=isE?"Password...":"Passwort...";
+  setTimeout(updBgmLabel,10);
+}
+function updBgmLabel(){
+  const b=document.getElementById("mbtn");
+  if(!b)return;
+  b.classList.toggle("on",bgmOn);
+  if(bgmOn){
+    b.textContent=isEn()?"🔇 Music Off":"🔇 Musik Aus";
+  }else{
+    b.textContent=isEn()?"🎵 Music On":"🎵 Musik An";
+  }
+}
+function startBgm(){
+  bgmOn=true;
+  updBgmLabel();
+  const a=document.getElementById("bgm");
+  if(a){
+    a.volume=1.0;
+    a.play().catch(function(){});
+  }
+}
+function stopBgm(){
+  bgmOn=false;
+  updBgmLabel();
+  const a=document.getElementById("bgm");
+  if(a)a.pause();
+}
+function toggleBgm(){
+  if(bgmOn){stopBgm();}else{startBgm();}
+}
+function enterPortal(){
+  const w=document.getElementById("wOverlay");
+  const c=document.getElementById("enter-chk");
+  if(w)w.style.display="none";
+  if(c)c.checked=true;
+  startBgm();
+}
+const wb=document.getElementById("wEnterBtn");
+if(wb){
+  wb.addEventListener("pointerdown",enterPortal);
+  wb.addEventListener("click",enterPortal);
+}
+function unlock(){
+  ok=true;
+  document.body.classList.add("unlocked");
+  new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+    const el=document.getElementById(id);
+    if(el)el.classList.remove("locked");
+  });
+  const pm=document.getElementById("pm");
+  if(pm){
+    pm.style.color="#15803d";
+    pm.textContent=isEn()?"✅ Unlocked":"✅ Freigeschaltet";
+  }
+  const pi=document.getElementById("pi");
+  if(pi)pi.style.display="none";
+  const pb=document.getElementById("pb");
+  if(pb)pb.style.display="none";
+}
+function checkPw(){
+  const val=(document.getElementById("pi").value||"").trim();
+  if(val===PASS){
+    unlock();
+  }else{
+    const pm=document.getElementById("pm");
+    if(pm){
+      pm.style.color="#991b1b";
+      pm.textContent=isEn()?"❌ Wrong password":"❌ Falsches Passwort";
+    }
+  }
+}
+new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener("click",function(e){
+      if(!ok){
+        e.preventDefault();
+        const pm=document.getElementById("pm");
+        if(pm){
+          pm.style.color="#991b1b";
+          pm.textContent=isEn()?"🔒 Enter password first":"🔒 Bitte zuerst Passwort eingeben";
+        }
+        const pi=document.getElementById("pi");
+        if(pi)pi.focus();
+      }
+    });
+  }
+});
+</script>
 </body>
 </html>
+
+
+
+  
