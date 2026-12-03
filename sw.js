@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fyt-v1';
+const CACHE_NAME = 'talavo-v1';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
