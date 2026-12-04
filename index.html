@@ -233,8 +233,8 @@ body.unlocked .lock-ico{display:none}
   100%{transform:scale(0);opacity:0}
 }
 .gold-stars-sky{
-  position:absolute;left:42%;right:4px;top:4px;bottom:4px;
-  z-index:3;pointer-events:none;user-select:none
+  position:absolute;left:4px;right:4px;top:4px;bottom:4px;
+  z-index:1;pointer-events:none;user-select:none
 }
 .g-star{
   position:absolute;transform-origin:center center;
@@ -397,7 +397,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
   .bento{gap:6px}
   .box{padding:7px;border-radius:10px}
   .pic{min-height:110px;padding:8px 10px;background-size:cover}
-  .gold-stars-sky{left:36%;right:4px;top:4px;bottom:4px}
+  .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .pic-logo-wrap{border-radius:10px}
   .ptxt h2{font-size:1.05rem}
@@ -912,7 +912,7 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 (function(){
   const sky=document.getElementById("goldStarsSky");
   if(sky){
-    const pts="4,42,21|10,14,15|14,74,18|21,32,24|27,10,16|29,58,20|36,24,23|38,82,16|45,46,21|51,16,18|53,72,19|60,34,22|64,86,15|69,12,17|72,56,20|78,28,16|81,78,22|86,10,18|88,48,15|93,22,21|94,66,17|96,88,19|47,88,14|22,86,16";
+    const pts="2,18,16|3,62,20|6,85,15|9,36,22|12,12,17|15,74,19|18,48,15|21,24,23|24,88,16|27,56,21|30,14,18|33,70,15|36,38,24|39,84,17|42,20,16|45,52,21|48,78,18|51,12,16|54,42,23|57,66,19|60,26,22|63,86,15|66,48,20|69,16,18|72,72,19|75,34,22|78,86,15|81,12,17|84,56,20|87,28,16|89,78,22|92,10,18|93,48,15|96,22,21|96,66,17|97,88,19|64,88,14|49,88,16";
     let html="";
     pts.split("|").forEach(function(item,idx){
       const p=item.split(",");
@@ -940,14 +940,8 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
   
 
 
-  
 
   
-
-  
-
-
-          
 
 
   
