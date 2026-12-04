@@ -26,26 +26,16 @@ html,body{
   box-sizing:border-box;
   gap:8px
 }
-.state-inp{
-  position:fixed;
-  opacity:0;
-  pointer-events:none
-}
-.en-txt{
-  display:none
-}
+.state-inp{position:fixed;opacity:0;pointer-events:none}
+.en-txt{display:none}
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
 #lang-en:checked ~ .bb .de-txt,
-#lang-en:checked ~ .cal-pop .de-txt{
-  display:none
-}
+#lang-en:checked ~ .cal-pop .de-txt{display:none}
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
 #lang-en:checked ~ .bb .en-txt,
-#lang-en:checked ~ .cal-pop .en-txt{
-  display:inline
-}
+#lang-en:checked ~ .cal-pop .en-txt{display:inline}
 #lang-de:checked ~ .hdr .flg-de,
 #lang-en:checked ~ .hdr .flg-en{
   background:#0284c7;
@@ -63,18 +53,8 @@ html,body{
   gap:6px;
   flex-shrink:0
 }
-.tit{
-  font-weight:bold;
-  color:#fff;
-  font-size:1.08rem;
-  margin:0
-}
-.cp{
-  display:flex;
-  gap:5px;
-  align-items:center;
-  flex-wrap:wrap
-}
+.tit{font-weight:bold;color:#fff;font-size:1.08rem;margin:0}
+.cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .seg{
   font-size:.69rem;
   padding:4px 8px;
@@ -87,12 +67,8 @@ html,body{
   border:1px solid #38bdf8;
   white-space:nowrap
 }
-.seg.nav{
-  background:#1e40af
-}
-.seg.upg{
-  background:#0369a1
-}
+.seg.nav{background:#1e40af}
+.seg.upg{background:#0369a1}
 .seg.act{
   background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
   border:2px solid #e0f2fe;
@@ -118,9 +94,7 @@ html,body{
   min-height:0;
   align-items:stretch
 }
-@media(max-width:780px){
-  .row{grid-template-columns:1fr}
-}
+@media(max-width:780px){.row{grid-template-columns:1fr}}
 .card{
   box-sizing:border-box;
   border:1px solid #93c5fd;
@@ -154,31 +128,12 @@ html,body{
   border:1px solid #7dd3fc;
   font-weight:bold
 }
-.f{
-  margin-bottom:8px;
-  display:flex;
-  flex-direction:column
-}
-.f:last-child{
-  margin-bottom:0
-}
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px
-}
-@media(max-width:520px){
-  .grid2{grid-template-columns:1fr}
-}
-label{
-  font-weight:bold;
-  font-size:.8rem;
-  margin-bottom:3px;
-  color:#0c4a6e
-}
-.f.req label{
-  color:#b91c1c
-}
+.f{margin-bottom:8px;display:flex;flex-direction:column}
+.f:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+label{font-weight:bold;font-size:.8rem;margin-bottom:3px;color:#0c4a6e}
+.f.req label{color:#b91c1c}
 .txt-inp,.date-inp,.sel-inp{
   height:36px;
   padding:0 10px;
@@ -190,12 +145,7 @@ label{
   color:var(--t);
   width:100%
 }
-.date-inp{
-  cursor:pointer;
-  background:#f0f9ff;
-  font-weight:bold;
-  color:#0c4a6e
-}
+.date-inp{cursor:pointer;background:#f0f9ff;font-weight:bold;color:#0c4a6e}
 .f.req .txt-inp,.f.req .date-inp{
   border:2px solid #dc2626;
   background:#fef2f2;
@@ -213,12 +163,7 @@ label{
   font-size:.83rem;
   margin-top:8px
 }
-.port-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  margin-top:6px
-}
+.port-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
 .pbtn{
   display:flex;
   align-items:center;
@@ -234,9 +179,7 @@ label{
   text-align:center;
   padding:0 8px
 }
-.pbtn:hover{
-  background:#0369a1
-}
+.pbtn:hover{background:#0369a1}
 .cal-pop{
   position:fixed;
   inset:0;
@@ -247,9 +190,7 @@ label{
   z-index:2500;
   padding:16px
 }
-.cal-pop.open{
-  display:flex
-}
+.cal-pop.open{display:flex}
 .cal-box{
   background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
   border:2px solid #0284c7;
@@ -287,18 +228,8 @@ label{
   padding:5px;
   border-bottom:1px solid #bae6fd
 }
-.cal-wk,.cal-days{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-  padding:6px 10px
-}
-.cal-wk span{
-  text-align:center;
-  font-size:.75rem;
-  font-weight:bold;
-  color:#0369a1
-}
+.cal-wk,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 10px}
+.cal-wk span{text-align:center;font-size:.75rem;font-weight:bold;color:#0369a1}
 .cal-day{
   height:34px;
   border-radius:7px;
@@ -309,10 +240,7 @@ label{
   font-size:.84rem;
   cursor:pointer
 }
-.cal-day:hover{
-  background:#bae6fd;
-  color:#0c4a6e
-}
+.cal-day:hover{background:#bae6fd;color:#0c4a6e}
 .cal-day.sel{
   background:#0284c7;
   color:#fff;
@@ -328,11 +256,7 @@ label{
   pointer-events:none;
   opacity:.55
 }
-.cal-day.emp{
-  border:none;
-  background:transparent;
-  pointer-events:none
-}
+.cal-day.emp{border:none;background:transparent;pointer-events:none}
 .cal-ft{
   display:flex;
   justify-content:space-between;
@@ -351,10 +275,7 @@ label{
   font-size:.78rem;
   cursor:pointer
 }
-.cal-btn.clr{
-  background:#64748b;
-  border-color:#94a3b8
-}
+.cal-btn.clr{background:#64748b;border-color:#94a3b8}
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
@@ -369,22 +290,7 @@ label{
   padding:10px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.go-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  height:42px;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:.96rem;
-  text-decoration:none;
-  color:#fff;
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  box-shadow:0 4px 12px rgba(2,132,199,.35)
-}
 .hintbox{
-  margin-top:8px;
   background:#0f2942;
   color:#fff;
   border:3px solid #991b1b;
@@ -512,7 +418,7 @@ label{
           <input type="hidden" id="rueck">
         </div>
       </div>
-       <div class="grid2">
+      <div class="grid2">
         <div class="f">
           <label for="pax">
             <span class="de-txt">Personenzahl</span>
@@ -568,47 +474,29 @@ label{
       </div>
     </div>
     <div class="bn">
-      <span class="de-txt">💡 Tipp: Auch Regionalflughäfen wie Paphos, Pagadian oder Dumaguete direkt eintippen – über 7.000 Flughäfen aktiv.</span>
-      <span class="en-txt">💡 Tip: Type regional airports like Paphos, Pagadian or Dumaguete directly – over 7,000 airports active.</span>
+      <span class="de-txt">💡 Tipp: Auch Regionalflughäfen wie Pagadian (PAG) oder Dumaguete (DGT) werden direkt übergeben!</span>
+      <span class="en-txt">💡 Tip: Regional airports like Pagadian (PAG) or Dumaguete (DGT) are transferred directly too!</span>
     </div>
   </div>
 </div>
 <div class="bb">
-  <a id="lnkGgl" href="https://google.com" target="_blank" class="go-btn" onclick="return goPortal('ggl')">
-    <span class="de-txt">✈️ Flugsuche auf Google Flights starten ➡️</span>
-    <span class="en-txt">✈️ Start Flight Search on Google Flights ➡️</span>
-  </a>
   <div class="hintbox">
-    <span class="de-txt">
-      ℹ️ Hinweis: Achten Sie bei der Buchung auf Freigepäck, Umsteigezeiten und eine Reisepass-Gültigkeit von mindestens 6 Monaten.
-    </span>
-    <span class="en-txt">
-      ℹ️ Note: When booking, check baggage allowance, layover times, and a passport validity of at least 6 months.
-    </span>
+    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle zuerst Abflughafen, Zielflughafen und Hinflug-Datum aus und klicke danach auf eines der Vergleichsportale oben rechts, um deine Daten direkt zu übergeben.</span>
+    <span class="en-txt">⚠️ Important Note: Please fill in departure airport, destination airport, and departure date first, then click one of the comparison portals above right to transfer your data directly.</span>
   </div>
 </div>
-<div class="cal-pop" id="calPop" onclick="if(event.target===this)closeCal()">
+<div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()">
   <div class="cal-box">
     <div class="cal-hdr">
       <button type="button" class="cal-nav" onclick="stepMonth(-1)">◀</button>
-      <span id="calTitle">Monat Jahr</span>
+      <span id="calTitle"></span>
       <button type="button" class="cal-nav" onclick="stepMonth(1)">▶</button>
     </div>
-    <div class="cal-sub" id="calSub">Datum wählen</div>
+    <div class="cal-sub" id="calSub"></div>
     <div class="cal-wk" id="calWk"></div>
     <div class="cal-days" id="calDays"></div>
     <div class="cal-ft">
-      <button type="button" class="cal-btn clr" onclick="clearCal()">
-        <span class="de-txt">🗑️ Löschen</span>
-        <span class="en-txt">🗑️ Clear</span>
-      </button>
-      <button type="button" class="cal-btn" onclick="closeCal()">
-        <span class="de-txt">✖ Schließen</span>
-        <span class="en-txt">✖ Close</span>
-      </button>
-    </div>
-  </div>
-</div>
+    ```html
 <script>
 let calMode="hin",calY=2026,calM=11;
 function byId(id){return document.getElementById(id);}
@@ -731,39 +619,34 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
   const sHin=skyDate(hin),sRueck=skyDate(rueck);
   if(type==="sky"){
-    let u="https://skyscanner.de"+vLow+"/"+nLow+"/"+sHin+"/";
+    let u="https://www.skyscanner.de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin+"/";
     if(sRueck)u+=sRueck+"/";
     return u+"?adults="+pax+"&cabinclass="+cls;
   }
   if(type==="kyk"){
-    let u="https://kayak.de"+von+"-"+nach+"/"+hin;
+    let u="https://www.kayak.de/flights/"+von+"-"+nach+"/"+hin;
     if(rueck)u+="/"+rueck;
     return u+"/"+pax+"adults?sort=bestflight_a";
   }
   if(type==="mom"){
-    let u="https://momondo.de"+von+"-"+nach+"/"+hin;
+    let u="https://www.momondo.de/flight-search/"+von+"-"+nach+"/"+hin;
     if(rueck)u+="/"+rueck;
     return u+"/"+pax+"adults?sort=bestflight_a";
   }
   if(type==="trp"){
-    let u="https://trip.com"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow+
-      "?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+cls;
+    const tCls=(cls==="premium")?"Y_S":(cls==="business")?"C":(cls==="first")?"F":"Y";
+    let u="https://de.trip.com/flights/"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow+
+      "?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+tCls;
     return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
   }
   if(type==="kwi"){
-    let u="https://kiwi.com"+vLow+"/"+nLow+"/"+hin;
-    if(rueck)u+="/"+rueck;
-    return u+"?adults="+pax;
+    const kRet=rueck?rueck:"no-return";
+    return "https://www.kiwi.com/de/search/results/"+vLow+"/"+nLow+"/"+hin+"/"+kRet+"?adults="+pax;
   }
-  if(type==="exp"){
-    let u="https://expedia.de"+(rueck?"roundtrip":"oneway")+
-      "&leg1=from:"+von+",to:"+nach+",departure:"+deDate(hin)+"TANYT";
-    if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+deDate(rueck)+"TANYT";
-    return u+"&passengers=adults:"+pax+"&mode=search";
-  }
-  let q="Flights from "+von+" to "+nach+" on "+hin;
-  if(rueck)q+=" through "+rueck;
-  return "https://google.com"+encodeURIComponent(q);
+  let u="https://www.expedia.de/Flights-Search?trip="+(rueck?"roundtrip":"oneway")+
+    "&leg1=from:"+von+",to:"+nach+",departure:"+deDate(hin)+"TANYT";
+  if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+deDate(rueck)+"TANYT";
+  return u+"&passengers=adults:"+pax+"&mode=search";
 }
 function updLinks(){
   const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
@@ -786,7 +669,6 @@ function updLinks(){
     byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
     byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
     byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
-    byId("lnkGgl").href=buildUrl("ggl",von,nach,hin,rueck,pax,cls);
     const sb=byId("statusBox");
     if(sb){sb.style.borderColor="#16a34a";sb.style.background="#f0fdf4";sb.style.color="#166534";}
   }
@@ -807,7 +689,7 @@ function goPortal(type){
 (function loadAllAirports(){
   const dl=byId("iataList");
   if(!dl)return;
-  fetch("https://githubusercontent.com")
+  fetch("https://raw.githubusercontent.com/mwgg/Airports/master/airports.json")
     .then(function(r){return r.json();})
     .then(function(data){
       const seen=new Set(),frag=document.createDocumentFragment();
@@ -841,4 +723,3 @@ function goPortal(type){
 </script>
 </body>
 </html>
-  
