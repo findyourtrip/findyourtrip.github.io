@@ -217,8 +217,8 @@ body.unlocked .lock-ico{display:none}
   background:linear-gradient(180deg,rgba(15,41,66,.72) 0%,rgba(15,41,66,.18) 50%,rgba(15,41,66,.75) 100%)
 }
 @keyframes xmasTwinkle{
-  0%,100%{transform:scale(.45) rotate(0deg);opacity:.18}
-  50%{transform:scale(1.08) rotate(12deg);opacity:1}
+  0%,100%{transform:scale(.4) rotate(0deg);opacity:.15}
+  50%{transform:scale(1.1) rotate(12deg);opacity:1}
 }
 @keyframes floatAwayLogo{
   0%,18%{transform:translateY(0) scale(1);opacity:1}
@@ -233,7 +233,7 @@ body.unlocked .lock-ico{display:none}
   100%{transform:scale(0);opacity:0}
 }
 .gold-stars-sky{
-  position:absolute;left:43%;top:6px;width:min(33%,380px);height:110px;
+  position:absolute;left:42%;right:4px;top:4px;bottom:4px;
   z-index:3;pointer-events:none;user-select:none
 }
 .g-star{
@@ -241,17 +241,6 @@ body.unlocked .lock-ico{display:none}
   filter:drop-shadow(0 0 5px rgba(254,243,199,.95)) drop-shadow(0 0 11px rgba(212,175,55,.85));
   animation:xmasTwinkle 4.6s ease-in-out infinite
 }
-.g-star.s1{left:8%;top:58%;width:22px;height:22px;animation-duration:4.4s;animation-delay:0s}
-.g-star.s2{left:18%;top:22%;width:15px;height:15px;animation-duration:5.2s;animation-delay:-1.4s}
-.g-star.s3{left:27%;top:68%;width:17px;height:17px;animation-duration:4.8s;animation-delay:-2.9s}
-.g-star.s4{left:36%;top:36%;width:25px;height:25px;animation-duration:5.6s;animation-delay:-0.8s}
-.g-star.s5{left:47%;top:14%;width:16px;height:16px;animation-duration:4.5s;animation-delay:-3.5s}
-.g-star.s6{left:54%;top:56%;width:20px;height:20px;animation-duration:5.1s;animation-delay:-2.1s}
-.g-star.s7{left:63%;top:26%;width:24px;height:24px;animation-duration:4.9s;animation-delay:-4.1s}
-.g-star.s8{left:73%;top:64%;width:15px;height:15px;animation-duration:5.4s;animation-delay:-1.7s}
-.g-star.s9{left:81%;top:18%;width:21px;height:21px;animation-duration:4.7s;animation-delay:-3.1s}
-.g-star.s10{left:89%;top:44%;width:18px;height:18px;animation-duration:5.3s;animation-delay:-0.4s}
-.g-star.s11{left:43%;top:76%;width:14px;height:14px;animation-duration:4.3s;animation-delay:-2.5s}
 .pic-logo-slot{
   position:absolute;right:8px;top:8px;bottom:8px;height:calc(100% - 16px);
   aspect-ratio:1.8/1;z-index:4;display:flex;align-items:center;justify-content:center
@@ -408,7 +397,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
   .bento{gap:6px}
   .box{padding:7px;border-radius:10px}
   .pic{min-height:110px;padding:8px 10px;background-size:cover}
-  .gold-stars-sky{left:36%;top:4px;width:36%;height:64px}
+  .gold-stars-sky{left:36%;right:4px;top:4px;bottom:4px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .pic-logo-wrap{border-radius:10px}
   .ptxt h2{font-size:1.05rem}
@@ -565,19 +554,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
 <div class="bento">
   <div class="box wide">
     <div class="pic">
-      <div class="gold-stars-sky" aria-hidden="true">
-        <svg class="g-star s1" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s2" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s3" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s4" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s5" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s6" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s7" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s8" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s9" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s10" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-        <svg class="g-star s11" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
-      </div>
+      <div class="gold-stars-sky" id="goldStarsSky" aria-hidden="true"></div>
       <div class="pic-logo-slot">
         <svg class="wing-flash" viewBox="0 0 80 80" aria-hidden="true">
           <defs>
@@ -933,6 +910,18 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
   }
 });
 (function(){
+  const sky=document.getElementById("goldStarsSky");
+  if(sky){
+    const pts="4,42,21|10,14,15|14,74,18|21,32,24|27,10,16|29,58,20|36,24,23|38,82,16|45,46,21|51,16,18|53,72,19|60,34,22|64,86,15|69,12,17|72,56,20|78,28,16|81,78,22|86,10,18|88,48,15|93,22,21|94,66,17|96,88,19|47,88,14|22,86,16";
+    let html="";
+    pts.split("|").forEach(function(item,idx){
+      const p=item.split(",");
+      const dur=(4.3+(idx%5)*0.3).toFixed(1);
+      const del=(-0.4*(idx%11)).toFixed(1);
+      html+='<svg class="g-star" style="left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'px;height:'+p[2]+'px;animation-duration:'+dur+'s;animation-delay:'+del+'s" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>';
+    });
+    sky.innerHTML=html;
+  }
   try{
     if(sessionStorage.getItem("pab_ok")==="1")unlock();
     const l=localStorage.getItem("pab_lang");
@@ -948,10 +937,19 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </html>
 
 
+  
 
 
   
 
+  
 
+  
+
+
+          
+
+
+  
 
   
