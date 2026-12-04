@@ -218,51 +218,31 @@ body.unlocked .lock-ico{display:none}
 }
 @keyframes floatAwayLogo{
   0%,18%{transform:translateY(0) scale(1);opacity:1}
-  44%{transform:translateY(-4px) scale(.02);opacity:0}
-  56%{transform:translateY(-4px) scale(.02);opacity:0}
+  44%{transform:translateY(-4px) scale(0);opacity:0}
+  56%{transform:translateY(-4px) scale(0);opacity:0}
   82%,100%{transform:translateY(0) scale(1);opacity:1}
 }
-@keyframes planeFloatAway{
-  0%,16%{transform:translate(0,0) scale(1);opacity:1}
-  45%{transform:translate(-34px,-16px) scale(.03);opacity:0}
-  55%{transform:translate(-34px,-16px) scale(.03);opacity:0}
-  84%,100%{transform:translate(0,0) scale(1);opacity:1}
-}
 @keyframes implosionFlash{
-  0%,45.5%{transform:scale(.1);opacity:0}
-  47%{transform:scale(1.15);opacity:1}
-  48.5%{transform:scale(.15);opacity:0}
-  100%{transform:scale(.1);opacity:0}
-}
-.hero-plane-slot{
-  position:absolute;right:245px;top:12px;width:158px;height:76px;
-  z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center
-}
-.hero-plane-img{
-  width:100%;height:100%;object-fit:contain;display:block;
-  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
-  animation:planeFloatAway 14s ease-in-out infinite
-}
-.plane-flash{
-  position:absolute;left:42px;top:18px;width:38px;height:38px;
-  pointer-events:none;opacity:0;
-  filter:drop-shadow(0 0 8px #fef08a) drop-shadow(0 0 18px #f59e0b);
-  animation:implosionFlash 14s linear infinite
+  0%,43.5%{transform:scale(0);opacity:0}
+  45%{transform:scale(1.25);opacity:1}
+  46.8%{transform:scale(.15);opacity:0}
+  100%{transform:scale(0);opacity:0}
 }
 .pic-logo-slot{
   position:absolute;right:8px;top:8px;bottom:8px;height:calc(100% - 16px);
-  aspect-ratio:1.8/1;z-index:3;display:flex;align-items:center;justify-content:center
+  aspect-ratio:1.8/1;z-index:4;display:flex;align-items:center;justify-content:center
 }
 .pic-logo-wrap{
-  width:100%;height:100%;overflow:hidden;border-radius:18px;border:none;
-  box-shadow:none;background:#0a2a5e;display:block;cursor:zoom-in;
-  text-decoration:none;transform-origin:center center;
-  animation:floatAwayLogo 14s ease-in-out infinite
+  position:relative;z-index:5;width:100%;height:100%;overflow:hidden;
+  border-radius:18px;border:none;box-shadow:none;background:#0a2a5e;
+  display:block;cursor:zoom-in;text-decoration:none;
+  transform-origin:center center;animation:floatAwayLogo 14s ease-in-out infinite
 }
 .pic-logo-slot:hover .pic-logo-wrap{animation-play-state:paused}
 .wing-flash{
-  position:absolute;width:38px;height:38px;pointer-events:none;user-select:none;
-  opacity:0;filter:drop-shadow(0 0 8px #fef08a) drop-shadow(0 0 18px #f59e0b);
+  position:absolute;z-index:10;width:68px;height:68px;
+  pointer-events:none;user-select:none;opacity:0;
+  filter:drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 22px #facc15) drop-shadow(0 0 36px #f59e0b);
   animation:implosionFlash 14s linear infinite
 }
 .ptxt{
@@ -404,7 +384,6 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
   .bento{gap:6px}
   .box{padding:7px;border-radius:10px}
   .pic{min-height:110px;padding:8px 10px;background-size:cover}
-  .hero-plane-slot{right:105px;top:8px;width:88px;height:42px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .pic-logo-wrap{border-radius:10px}
   .ptxt h2{font-size:1.05rem}
@@ -561,37 +540,22 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
 <div class="bento">
   <div class="box wide">
     <div class="pic">
-      <div class="hero-plane-slot" aria-hidden="true">
-        <svg class="plane-flash" viewBox="0 0 60 60">
-          <defs>
-            <radialGradient id="planeGoldFlare" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="20%" stop-color="#fef08a" stop-opacity="1"/>
-              <stop offset="55%" stop-color="#facc15" stop-opacity=".8"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="30" cy="30" r="24" fill="url(#planeGoldFlare)"/>
-          <line x1="6" y1="30" x2="54" y2="30" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="30" y1="10" x2="30" y2="50" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="30" cy="30" r="3.6" fill="#fffbeb"/>
-        </svg>
-        <img src="AirplaineWebsitefreigestellt.png" alt="" class="hero-plane-img">
-      </div>
       <div class="pic-logo-slot">
-        <svg class="wing-flash" viewBox="0 0 60 60" aria-hidden="true">
+        <svg class="wing-flash" viewBox="0 0 80 80" aria-hidden="true">
           <defs>
             <radialGradient id="goldWingFlare" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="20%" stop-color="#fef08a" stop-opacity="1"/>
-              <stop offset="55%" stop-color="#facc15" stop-opacity=".8"/>
+              <stop offset="22%" stop-color="#fef08a" stop-opacity="1"/>
+              <stop offset="55%" stop-color="#facc15" stop-opacity=".85"/>
               <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <circle cx="30" cy="30" r="24" fill="url(#goldWingFlare)"/>
-          <line x1="6" y1="30" x2="54" y2="30" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="30" y1="10" x2="30" y2="50" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="30" cy="30" r="3.6" fill="#fffbeb"/>
+          <circle cx="40" cy="40" r="32" fill="url(#goldWingFlare)"/>
+          <line x1="4" y1="40" x2="76" y2="40" stroke="#fef9c3" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="40" y1="8" x2="40" y2="72" stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18" y1="18" x2="62" y2="62" stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="62" y1="18" x2="18" y2="62" stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="5" fill="#ffffff"/>
         </svg>
         <a href="#f_logo" class="pic-logo-wrap" title="Logo vergrößern">
           <svg class="talavo-svg" viewBox="0 0 360 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
@@ -944,3 +908,5 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </script>
 </body>
 </html>
+
+  
