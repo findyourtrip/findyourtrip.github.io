@@ -131,6 +131,11 @@ html,body{
   justify-content:space-between;
   min-height:0
 }
+Verwende Code mit Vorsicht.
+
+Block 3 von 11
+
+css
 .ct{
   font-weight:bold;
   font-size:.96rem;
@@ -280,24 +285,30 @@ label{
 }
 .port-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  margin-top:6px
+  grid-template-columns:repeat(6,1fr);
+  gap:8px
+}
+@media(max-width:860px){
+  .port-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+  .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
   display:flex;
   align-items:center;
   justify-content:center;
-  height:36px;
-  border-radius:7px;
-  background:#0284c7;
+  height:40px;
+  border-radius:8px;
+  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.85rem;
+  font-size:.87rem;
   border:1px solid #38bdf8;
   text-align:center;
-  padding:0 8px
+  padding:0 8px;
+  box-shadow:0 3px 8px rgba(2,132,199,.25)
 }
 .pbtn:hover{
   background:#0369a1
@@ -435,6 +446,7 @@ label{
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
 .hintbox{
+  margin-top:8px;
   background:#0f2942;
   color:#fff;
   border:3px solid #991b1b;
@@ -608,15 +620,15 @@ label{
       </div>
     </div>
     <div class="bn" id="statusBox">
-      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – dann Portal anklicken.</span>
-      <span class="en-txt">🔴 Please enter departure, destination and date – then click a portal.</span>
+      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – dann unten Portal anklicken.</span>
+      <span class="en-txt">🔴 Please enter departure, destination and date – then click a portal below.</span>
     </div>
   </div>
   <div class="card">
     <div>
       <div class="ct">
-        <span class="de-txt">🧳 Gepäck, Zwischenstopps &amp; Portale</span>
-        <span class="en-txt">🧳 Baggage, Layovers &amp; Portals</span>
+        <span class="de-txt">🧳 Gepäck &amp; Zwischenstopps</span>
+        <span class="en-txt">🧳 Baggage &amp; Layovers</span>
       </div>
       <div class="grid2">
         <div class="f">
@@ -677,28 +689,32 @@ label{
           <option value="5">6. Handgepäck + Aufgabegepäck 32 kg</option>
         </select>
       </div>
-      <div class="port-grid">
-        <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">🔍 Skyscanner</a>
-        <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
-        <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
-        <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
-        <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
-        <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
-      </div>
     </div>
     <div class="bn">
-      <span class="de-txt">💡 Tipp: Reisezeit, Stopps, Gepäck &amp; Strecke werden direkt übergeben.</span>
-      <span class="en-txt">💡 Tip: Travel time, stops, baggage &amp; route are transferred directly.</span>
+      <span class="de-txt">💡 Tipp: Reisezeit, Stopps, Gepäck &amp; Strecke werden direkt an die Portale unten übergeben.</span>
+      <span class="en-txt">💡 Tip: Travel time, stops, baggage &amp; route are transferred directly to the portals below.</span>
     </div>
   </div>
 </div>
 <div class="bb">
+  <div class="ct" style="margin-bottom:8px">
+    <span class="de-txt">🌐 Direkt-Absprung (mit Datenübergabe)</span>
+    <span class="en-txt">🌐 Direct Jump (with Data Transfer)</span>
+  </div>
+  <div class="port-grid">
+    <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">🔍 Skyscanner</a>
+    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
+    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
+    <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
+    <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
+    <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
+  </div>
   <div class="hintbox">
-    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle zuerst Strecke &amp; Reisedaten aus und klicke danach auf eines der 6 Vergleichsportale.</span>
-    <span class="en-txt">⚠️ Important Note: Please fill in route &amp; travel dates first, then click one of the 6 comparison portals.</span>
+    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 6 Vergleichsportale.</span>
+    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 6 comparison portals here.</span>
   </div>
 </div>
-<div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"><
+<div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()">
 <script>
 let calMode="hin",calY=2026,calM=11;
 let optStop1=true,optStop2=true,optLowCost=true;
@@ -1004,10 +1020,6 @@ restoreState();
 </body>
 </html>
 
-  
-
-
-
 
   
 
@@ -1015,14 +1027,13 @@ restoreState();
   
 
 
+  
+
 
   
 
 
-
-
   
 
-  
 
   
