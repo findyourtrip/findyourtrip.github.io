@@ -216,9 +216,9 @@ body.unlocked .lock-ico{display:none}
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(15,41,66,.72) 0%,rgba(15,41,66,.18) 50%,rgba(15,41,66,.75) 100%)
 }
-@keyframes waveVerticalRise{
-  0%,100%{transform:translateY(8px)}
-  50%{transform:translateY(-8px)}
+@keyframes xmasTwinkle{
+  0%,100%{transform:scale(.45) rotate(0deg);opacity:.18}
+  50%{transform:scale(1.08) rotate(12deg);opacity:1}
 }
 @keyframes floatAwayLogo{
   0%,18%{transform:translateY(0) scale(1);opacity:1}
@@ -232,18 +232,26 @@ body.unlocked .lock-ico{display:none}
   46.8%{transform:scale(.15);opacity:0}
   100%{transform:scale(0);opacity:0}
 }
-.wave-logo-slot{
-  position:absolute;left:43%;top:6px;width:min(32%,390px);height:112px;
-  z-index:4;display:flex;align-items:center;justify-content:center;
-  pointer-events:auto
+.gold-stars-sky{
+  position:absolute;left:43%;top:6px;width:min(33%,380px);height:110px;
+  z-index:3;pointer-events:none;user-select:none
 }
-.wave-logo-wrap{
-  width:100%;height:100%;display:block;cursor:zoom-in;text-decoration:none;
-  filter:drop-shadow(0 6px 14px rgba(10,42,94,.7));
-  animation:waveVerticalRise 8s ease-in-out infinite
+.g-star{
+  position:absolute;transform-origin:center center;
+  filter:drop-shadow(0 0 5px rgba(254,243,199,.95)) drop-shadow(0 0 11px rgba(212,175,55,.85));
+  animation:xmasTwinkle 4.6s ease-in-out infinite
 }
-.wave-logo-slot:hover .wave-logo-wrap{animation-play-state:paused}
-.wave-logo-svg{width:100%;height:100%;display:block;overflow:visible}
+.g-star.s1{left:8%;top:58%;width:22px;height:22px;animation-duration:4.4s;animation-delay:0s}
+.g-star.s2{left:18%;top:22%;width:15px;height:15px;animation-duration:5.2s;animation-delay:-1.4s}
+.g-star.s3{left:27%;top:68%;width:17px;height:17px;animation-duration:4.8s;animation-delay:-2.9s}
+.g-star.s4{left:36%;top:36%;width:25px;height:25px;animation-duration:5.6s;animation-delay:-0.8s}
+.g-star.s5{left:47%;top:14%;width:16px;height:16px;animation-duration:4.5s;animation-delay:-3.5s}
+.g-star.s6{left:54%;top:56%;width:20px;height:20px;animation-duration:5.1s;animation-delay:-2.1s}
+.g-star.s7{left:63%;top:26%;width:24px;height:24px;animation-duration:4.9s;animation-delay:-4.1s}
+.g-star.s8{left:73%;top:64%;width:15px;height:15px;animation-duration:5.4s;animation-delay:-1.7s}
+.g-star.s9{left:81%;top:18%;width:21px;height:21px;animation-duration:4.7s;animation-delay:-3.1s}
+.g-star.s10{left:89%;top:44%;width:18px;height:18px;animation-duration:5.3s;animation-delay:-0.4s}
+.g-star.s11{left:43%;top:76%;width:14px;height:14px;animation-duration:4.3s;animation-delay:-2.5s}
 .pic-logo-slot{
   position:absolute;right:8px;top:8px;bottom:8px;height:calc(100% - 16px);
   aspect-ratio:1.8/1;z-index:4;display:flex;align-items:center;justify-content:center
@@ -400,7 +408,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
   .bento{gap:6px}
   .box{padding:7px;border-radius:10px}
   .pic{min-height:110px;padding:8px 10px;background-size:cover}
-  .wave-logo-slot{left:36%;top:4px;width:36%;height:66px}
+  .gold-stars-sky{left:36%;top:4px;width:36%;height:64px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .pic-logo-wrap{border-radius:10px}
   .ptxt h2{font-size:1.05rem}
@@ -557,35 +565,18 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
 <div class="bento">
   <div class="box wide">
     <div class="pic">
-      <div class="wave-logo-slot">
-        <a href="#f_logo" class="wave-logo-wrap" title="Logo vergrößern">
-          <svg class="wave-logo-svg" viewBox="0 0 540 165" role="img" aria-label="TALAVO Welle">
-            <defs>
-              <clipPath id="talavoWaveClip">
-                <path d="M12,118 C110,80 185,124 275,92 C365,60 440,26 528,16 L516,84 C432,96 360,126 270,154 C180,182 104,142 6,158 Z"/>
-              </clipPath>
-              <linearGradient id="edleGoldKante" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#8a5a10"/>
-                <stop offset="22%" stop-color="#d4af37"/>
-                <stop offset="48%" stop-color="#f5e29c"/>
-                <stop offset="74%" stop-color="#aa771c"/>
-                <stop offset="100%" stop-color="#e5c158"/>
-              </linearGradient>
-            </defs>
-            <g clip-path="url(#talavoWaveClip)">
-              <rect width="540" height="165" fill="#0a2a5e"/>
-              <polygon points="0,165 320,0 430,0 110,165" fill="#dc2626"/>
-              <g transform="rotate(-11 268 88)">
-                <text x="268" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="52" letter-spacing="4">TALAVO</text>
-                <text x="456" y="114" text-anchor="end" fill="#e0f2fe" font-family="sans-serif" font-weight="bold" font-size="11.5">
-                  <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
-                  <tspan class="svg-en">Find your Hotel / Flight</tspan>
-                </text>
-              </g>
-            </g>
-            <path d="M12,118 C110,80 185,124 275,92 C365,60 440,26 528,16 L516,84 C432,96 360,126 270,154 C180,182 104,142 6,158 Z" fill="none" stroke="url(#edleGoldKante)" stroke-width="3.2" stroke-linejoin="round"/>
-          </svg>
-        </a>
+      <div class="gold-stars-sky" aria-hidden="true">
+        <svg class="g-star s1" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s2" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s3" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s4" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s5" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s6" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s7" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s8" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s9" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s10" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
+        <svg class="g-star s11" viewBox="0 0 40 40"><path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/></svg>
       </div>
       <div class="pic-logo-slot">
         <svg class="wing-flash" viewBox="0 0 80 80" aria-hidden="true">
@@ -955,3 +946,12 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </script>
 </body>
 </html>
+
+
+
+
+  
+
+
+
+  
