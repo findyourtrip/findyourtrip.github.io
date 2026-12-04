@@ -149,7 +149,7 @@ html,body{
 }
 .w-logo-wrap{
   height:66px;
-  width:90px;
+  width:92px;
   overflow:hidden;
   border-radius:14px;
   border:2px solid #38bdf8;
@@ -157,12 +157,9 @@ html,body{
   margin:0 auto 10px auto;
   background:#0a2a5e
 }
-.w-logo-wrap img{
+.talavo-svg{
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
-  transform:scale(1.34);
   display:block
 }
 .w-card h2{
@@ -272,7 +269,7 @@ html,body{
   justify-content:space-between;
   gap:10px;
   width:100%;
-  max-width:1090px;
+  max-width:1085px;
   padding-bottom:6px;
   border-bottom:1px solid rgba(125,211,252,.22)
 }
@@ -297,7 +294,7 @@ html,body{
   white-space:nowrap
 }
 .tit-right{
-  padding-left:134px;
+  padding-left:122px;
   white-space:nowrap
 }
 .tit-logo-wrap{
@@ -317,15 +314,6 @@ html,body{
   display:block;
   cursor:zoom-in;
   text-decoration:none
-}
-.tit-logo-wrap img{
-  width:100%;
-  height:100%;
-  margin:0;
-  object-fit:contain;
-  object-position:center;
-  transform:scale(1.36);
-  display:block
 }
 .hdr-tools{
   display:flex;
@@ -373,7 +361,7 @@ html,body{
   justify-content:flex-start;
   gap:8px;
   width:100%;
-  max-width:1090px
+  max-width:1085px
 }
 .cp{
   display:flex;
@@ -382,7 +370,7 @@ html,body{
   flex-wrap:nowrap;
   justify-content:flex-start;
   width:100%;
-  padding-left:294px;
+  padding-left:296px;
   box-sizing:border-box
 }
 @media(max-width:1100px){
@@ -499,31 +487,76 @@ body.unlocked .lock-ico{
     rgba(15,41,66,.75) 100%
   )
 }
-.pic-logo-wrap{
+@keyframes blackHoleLogo{
+  0%,14%{
+    transform:scale(1) rotate(0deg);
+    opacity:1
+  }
+  42%{
+    transform:scale(0) rotate(540deg);
+    opacity:0
+  }
+  58%{
+    transform:scale(0) rotate(540deg);
+    opacity:0
+  }
+  86%,100%{
+    transform:scale(1) rotate(1080deg);
+    opacity:1
+  }
+}
+@keyframes blackHoleStar{
+  0%,41%{
+    transform:scale(0) rotate(0deg);
+    opacity:0
+  }
+  50%{
+    transform:scale(1.25) rotate(180deg);
+    opacity:1
+  }
+  59%,100%{
+    transform:scale(0) rotate(360deg);
+    opacity:0
+  }
+}
+.pic-logo-slot{
   position:absolute;
   right:8px;
   top:8px;
   bottom:8px;
   height:calc(100% - 16px);
   aspect-ratio:1.38/1;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.pic-logo-wrap{
+  width:100%;
+  height:100%;
   overflow:hidden;
   border-radius:18px;
   border:none;
   box-shadow:none;
   background:#0a2a5e;
-  z-index:3;
   display:block;
   cursor:zoom-in;
-  text-decoration:none
+  text-decoration:none;
+  transform-origin:center center;
+  animation:blackHoleLogo 8.5s ease-in-out infinite
 }
-.pic-logo-wrap img{
-  width:100%;
-  height:100%;
-  margin:0;
-  object-fit:contain;
-  object-position:center;
-  transform:scale(1.36);
-  display:block
+.pic-logo-slot:hover .pic-logo-wrap{
+  animation-play-state:paused
+}
+.bh-star{
+  position:absolute;
+  width:52px;
+  height:52px;
+  pointer-events:none;
+  user-select:none;
+  opacity:0;
+  filter:drop-shadow(0 0 12px rgba(250,204,21,.95)) drop-shadow(0 0 22px rgba(253,224,71,.9));
+  animation:blackHoleStar 8.5s ease-in-out infinite
 }
 .ptxt{
   position:relative;
@@ -783,6 +816,14 @@ details p{
   box-shadow:0 10px 30px rgba(0,0,0,.6);
   object-fit:contain
 }
+.lb-logo-big{
+  width:min(84vw,520px);
+  aspect-ratio:1.38/1;
+  border-radius:18px;
+  border:3px solid #7dd3fc;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.6)
+}
 .lb-bg{
   position:absolute;
   inset:0;
@@ -898,10 +939,13 @@ details p{
     padding:8px 10px;
     background-size:cover
   }
-  .pic-logo-wrap{
+  .pic-logo-slot{
     right:5px;
     top:5px;
     bottom:5px;
+    height:calc(100% - 10px)
+  }
+  .pic-logo-wrap{
     border-radius:10px
   }
   .ptxt h2{font-size:1.05rem}
@@ -957,7 +1001,11 @@ details p{
       <span>🌊</span>
     </div>
     <div class="w-logo-wrap">
-      <img src="TALAVO-Logo.png" alt="TALAVO Logo">
+      <svg class="talavo-svg" viewBox="0 0 280 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="280" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 185,0 245,0 60,200" fill="#dc2626"/>
+        <text x="140" y="124" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="68" letter-spacing="1">TALAVO</text>
+      </svg>
     </div>
     <h2>🌴 Willkommen bei TALAVO</h2>
     <p>
@@ -1010,7 +1058,11 @@ details p{
 <audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <div class="hdr">
   <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
-    <img src="TALAVO-Logo.png" alt="TALAVO Logo">
+    <svg class="talavo-svg" viewBox="0 0 280 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <rect width="280" height="200" fill="#0a2a5e"/>
+      <polygon points="0,200 185,0 245,0 60,200" fill="#dc2626"/>
+      <text x="140" y="124" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="68" letter-spacing="1">TALAVO</text>
+    </svg>
   </a>
   <div class="hdr-top">
     <h1 class="tit">
@@ -1059,9 +1111,26 @@ details p{
 <div class="bento">
   <div class="box wide">
     <div class="pic">
-      <a href="#f_logo" class="pic-logo-wrap" title="Logo vergrößern">
-        <img src="TALAVO-Logo.png" alt="TALAVO Logo">
-      </a>
+      <div class="pic-logo-slot">
+        <svg class="bh-star" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="goldStarGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#fde047"/>
+              <stop offset="80%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </radialGradient>
+          </defs>
+          <polygon points="50,3 62,36 97,36 69,57 79,92 50,71 21,92 31,57 3,36 38,36" fill="url(#goldStarGlow)" stroke="#fef08a" stroke-width="2"/>
+        </svg>
+        <a href="#f_logo" class="pic-logo-wrap" title="Logo vergrößern">
+          <svg class="talavo-svg" viewBox="0 0 280 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+            <rect width="280" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 185,0 245,0 60,200" fill="#dc2626"/>
+            <text x="140" y="124" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="68" letter-spacing="1">TALAVO</text>
+          </svg>
+        </a>
+      </div>
       <div class="ptxt">
         <h2>
           <span class="de-txt">
@@ -1186,7 +1255,13 @@ details p{
     <span class="de-txt">✖ Schließen</span>
     <span class="en-txt">✖ Close</span>
   </a>
-  <img src="TALAVO-Logo.png" alt="TALAVO Logo">
+  <div class="lb-logo-big">
+    <svg class="talavo-svg" viewBox="0 0 280 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <rect width="280" height="200" fill="#0a2a5e"/>
+      <polygon points="0,200 185,0 245,0 60,200" fill="#dc2626"/>
+      <text x="140" y="124" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="68" letter-spacing="1">TALAVO</text>
+    </svg>
+  </div>
 </div>
 <div id="f1" class="lb">
   <a href="#_" class="lb-bg"></a>
@@ -1394,6 +1469,3 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </script>
 </body>
 </html>
-
-
-  
