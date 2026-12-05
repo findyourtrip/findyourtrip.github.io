@@ -62,9 +62,9 @@ html,body{
   position:fixed;
   inset:0;
   z-index:2000;
-  padding:20px;
+  padding:16px 16px 12vh 16px;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
   background:#071930;
   overflow:hidden
@@ -75,7 +75,7 @@ html,body{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:35% center;
+  object-position:center 25%;
   z-index:0;
   pointer-events:none;
   user-select:none
@@ -85,7 +85,7 @@ html,body{
   position:absolute;
   inset:0;
   z-index:1;
-  background:radial-gradient(circle at center,rgba(7,25,48,.35) 0%,rgba(7,25,48,.82) 100%)
+  background:linear-gradient(180deg,rgba(7,25,48,.12) 0%,rgba(7,25,48,.35) 55%,rgba(7,25,48,.82) 100%)
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
@@ -99,45 +99,45 @@ html,body{
 .w-stage{
   position:relative;
   z-index:2;
-  max-width:520px;
+  max-width:400px;
   width:100%;
-  padding:24px 20px;
-  border-radius:20px;
+  padding:14px 16px;
+  border-radius:16px;
   text-align:center;
-  background:rgba(10,34,66,.78);
+  background:rgba(10,34,66,.82);
   border:2px solid #7dd3fc;
-  box-shadow:0 18px 46px rgba(0,0,0,.75)
+  box-shadow:0 14px 36px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:180px;
-  height:100px;
-  margin:0 auto 14px auto;
-  border-radius:14px;
+  width:126px;
+  height:70px;
+  margin:0 auto 8px auto;
+  border-radius:10px;
   overflow:hidden;
-  border:2px solid #bae6fd;
-  box-shadow:0 6px 18px rgba(0,0,0,.6);
+  border:1.5px solid #bae6fd;
+  box-shadow:0 4px 12px rgba(0,0,0,.6);
   background:#0a2a5e
 }
 .w-stage h2{
-  margin:0 0 8px 0;
+  margin:0 0 4px 0;
   color:#ffffff;
-  font-size:1.5rem;
+  font-size:1.18rem;
   font-weight:900;
-  text-shadow:0 2px 10px rgba(0,0,0,.85)
+  text-shadow:0 2px 8px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 18px 0;
+  margin:0 0 12px 0;
   color:#e0f2fe;
-  font-size:.94rem;
-  line-height:1.42;
+  font-size:.82rem;
+  line-height:1.35;
   font-weight:bold;
-  text-shadow:0 1px 6px rgba(0,0,0,.85)
+  text-shadow:0 1px 5px rgba(0,0,0,.85)
 }
 .w-sub-en{
   display:block;
   color:#7dd3fc;
-  font-size:.86rem;
-  margin-top:4px
+  font-size:.76rem;
+  margin-top:2px
 }
 .wing-start-btn{
   position:relative;
@@ -145,28 +145,28 @@ html,body{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
+  gap:8px;
   width:100%;
-  max-width:420px;
-  min-height:60px;
+  max-width:340px;
+  min-height:48px;
   margin:0 auto;
   box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
-  border:2.5px solid #7dd3fc;
-  border-radius:16px;
-  padding:14px 22px;
-  font-size:1.05rem;
+  border:2px solid #7dd3fc;
+  border-radius:13px;
+  padding:10px 16px;
+  font-size:.92rem;
   font-weight:900;
   cursor:pointer;
   text-align:center;
   font-family:inherit;
-  box-shadow:0 10px 26px rgba(2,132,199,.6);
+  box-shadow:0 8px 20px rgba(2,132,199,.6);
   touch-action:manipulation;
   user-select:none
 }
 .wing-start-btn:hover{
-  box-shadow:0 14px 30px rgba(56,189,248,.8)
+  box-shadow:0 12px 26px rgba(56,189,248,.85)
 }
 .wing-btn-txt{
   position:relative;
@@ -179,10 +179,10 @@ html,body{
   top:0;
   left:0;
   margin:0;
-  font-size:.98rem;
+  font-size:.88rem;
   pointer-events:none;
   user-select:none;
-  offset-path:inset(5px round 12px);
+  offset-path:inset(4px round 10px);
   offset-rotate:auto 45deg;
   opacity:.92;
   animation:orbitSmooth 22s infinite linear;
@@ -630,19 +630,15 @@ label{
   animation:pulseHint 2.2s infinite ease-in-out
 }
 @media(max-width:600px){
-  .w-stage{padding:18px 14px}
-  .w-logo-box{width:136px;height:76px}
-  .w-stage h2{font-size:1.22rem}
-  .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.94rem;padding:12px 14px}
+  .welcome{padding-bottom:9vh}
+  .w-stage{max-width:340px;padding:12px 12px}
+  .w-logo-box{width:110px;height:62px}
+  .w-stage h2{font-size:1.05rem}
+  .w-stage p{font-size:.78rem}
+  .wing-start-btn{font-size:.86rem;padding:9px 12px}
 }
 </style>
 </head>
-Verwende Code mit Vorsicht.
-
-Block 6 (Zeilen 681–815)
-
-html
 <body>
 <input type="checkbox" id="enter-chk" class="state-inp">
 <input type="radio" name="lang" id="lang-de" class="state-inp" checked>
@@ -741,11 +737,6 @@ html
   <option value="SIN">SIN - Singapur (Singapur)</option>
   <option value="HKG">HKG - Hongkong (China)</option>
 </datalist>
-Verwende Code mit Vorsicht.
-
-Block 7 (Zeilen 816–955)
-
-html
 <div class="row">
   <div class="card">
     <div>
@@ -855,8 +846,7 @@ html
             <span class="de-txt">Nonstop (Direkt)</span>
             <span class="en-txt">Nonstop (Direct)</span>
           </label>
-          <div id="btnNonStop" class="sw-box" role="switch"
-            aria-checked="false" tabindex="0" onclick="toggleOpt('nonstop')">
+          <div id="btnNonStop" class="sw-box" tabindex="0" onclick="toggleOpt('nonstop')">
             <span id="txtNonStop" class="sw-txt">Nonstop: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
@@ -866,24 +856,17 @@ html
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
           </label>
-          <div id="btnStop1" class="sw-box" role="switch"
-            aria-checked="false" tabindex="0" onclick="toggleOpt('stop1')">
+          <div id="btnStop1" class="sw-box" tabindex="0" onclick="toggleOpt('stop1')">
             <span id="txtStop1" class="sw-txt">1 Stopp: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-Verwende Code mit Vorsicht.
-
-Block 8 (Zeilen 956–1095)
-
-html
-        <div class="f">
+          <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
           </label>
-          <div id="btnStop2" class="sw-box" role="switch"
-            aria-checked="false" tabindex="0" onclick="toggleOpt('stop2')">
+          <div id="btnStop2" class="sw-box" tabindex="0" onclick="toggleOpt('stop2')">
             <span id="txtStop2" class="sw-txt">2 Stopps: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
@@ -903,8 +886,7 @@ html
             <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
             <span class="en-txt">Low-Cost Airlines (On/Off)</span>
           </label>
-          <div id="btnLowCost" class="sw-box" role="switch"
-            aria-checked="false" tabindex="0" onclick="toggleOpt('lowcost')">
+          <div id="btnLowCost" class="sw-box" tabindex="0" onclick="toggleOpt('lowcost')">
             <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
@@ -999,11 +981,6 @@ function enterPortal(){
   if(c)c.checked=true;
   startBgm();
 }
-Verwende Code mit Vorsicht.
-
-Block 9 (Zeilen 1096–1240)
-
-html
 function skipPortal(){
   const w=byId("wOverlay");
   const c=byId("enter-chk");
@@ -1035,35 +1012,31 @@ function updDurLabel(){
 }
 function updOptButtons(){
   const e=isEn();
-  const bn=byId("btnNonStop"),tn=byId("txtNonStop");
-  const b1=byId("btnStop1"),t1=byId("txtStop1");
-  const b2=byId("btnStop2"),t2=byId("txtStop2");
-  const bl=byId("btnLowCost"),tl=byId("txtLowCost");
-  if(bn&&tn){
-    bn.classList.toggle("on",optNonStop);
-    bn.setAttribute("aria-checked",optNonStop?"true":"false");
-    tn.textContent=optNonStop
+  const elNon=byId("btnNonStop"),txNon=byId("txtNonStop");
+  const elS1=byId("btnStop1"),txS1=byId("txtStop1");
+  const elS2=byId("btnStop2"),txS2=byId("txtStop2");
+  const elLc=byId("btnLowCost"),txLc=byId("txtLowCost");
+  if(elNon&&txNon){
+    elNon.classList.toggle("on",optNonStop);
+    txNon.textContent=optNonStop
       ?(e?"Nonstop: ON":"Nonstop: EIN")
       :(e?"Nonstop: OFF":"Nonstop: AUS");
   }
-  if(b1&&t1){
-    b1.classList.toggle("on",optStop1);
-    b1.setAttribute("aria-checked",optStop1?"true":"false");
-    t1.textContent=optStop1
+  if(elS1&&txS1){
+    elS1.classList.toggle("on",optStop1);
+    txS1.textContent=optStop1
       ?(e?"1 Stop: ON":"1 Stopp: EIN")
       :(e?"1 Stop: OFF":"1 Stopp: AUS");
   }
-  if(b2&&t2){
-    b2.classList.toggle("on",optStop2);
-    b2.setAttribute("aria-checked",optStop2?"true":"false");
-    t2.textContent=optStop2
+  if(elS2&&txS2){
+    elS2.classList.toggle("on",optStop2);
+    txS2.textContent=optStop2
       ?(e?"2 Stops: ON":"2 Stopps: EIN")
       :(e?"2 Stops: OFF":"2 Stopps: AUS");
   }
-  if(bl&&tl){
-    bl.classList.toggle("on",optLowCost);
-    bl.setAttribute("aria-checked",optLowCost?"true":"false");
-    tl.textContent=optLowCost
+  if(elLc&&txLc){
+    elLc.classList.toggle("on",optLowCost);
+    txLc.textContent=optLowCost
       ?(e?"Low-Cost: ON":"Low-Cost: EIN")
       :(e?"Low-Cost: OFF":"Low-Cost: AUS");
   }
@@ -1139,11 +1112,6 @@ function stepMonth(d){
   if(calM<0){calM=11;calY--;}
   renderCal();
 }
-Verwende Code mit Vorsicht.
-
-Block 10 (Zeilen 1241–1395)
-
-html
 function clearCal(){
   byId(calMode).value="";
   if(calMode==="hin")byId("rueck").value="";
