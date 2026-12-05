@@ -267,6 +267,11 @@ html,body{
   cursor:pointer;
   user-select:none
 }
+Verwende Code mit Vorsicht.
+
+Block 3 (Zeilen 271–410)
+
+html
 .row{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -445,29 +450,30 @@ label{
 }
 .port-grid{
   display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:8px
+  grid-template-columns:repeat(7,1fr);
+  gap:6px
 }
-@media(max-width:860px){
-  .port-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){
+  .port-grid{grid-template-columns:repeat(4,1fr)}
 }
-@media(max-width:480px){
+@media(max-width:520px){
   .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
   display:flex;
   align-items:center;
   justify-content:center;
-  height:40px;
+  height:36px;
   border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.87rem;
+  font-size:.8rem;
   border:1px solid #38bdf8;
   text-align:center;
-  padding:0 8px;
+  padding:0 6px;
+  white-space:nowrap;
   box-shadow:0 3px 8px rgba(2,132,199,.25)
 }
 .pbtn:hover{
@@ -862,7 +868,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
- <div class="f">
+        <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -925,12 +931,13 @@ label{
     <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
     <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
     <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
+    <a id="lnkTri" href="#" class="pbtn" onclick="return goPortal('tri')">🔍 Triips.com</a>
     <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
     <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
   </div>
   <div class="hintbox">
-    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 6 Vergleichsportale.</span>
-    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 6 comparison portals here.</span>
+    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 7 Vergleichsportale.</span>
+    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 7 comparison portals here.</span>
   </div>
 </div>
 <div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"></div>
@@ -1180,11 +1187,8 @@ function renderCal(){
 function cleanIata(val){
   return (val||"").trim().toUpperCase().slice(0,3);
 }
-function skyYm(d){
-  return d?d.replace(/-/g,"").slice(0,6):"";
-}
-function skyDay(d){
-  return d?d.slice(8,10):"";
+function skyDate(d){
+  return d?d.replace(/-/g,"").slice(2):"";
 }
 function deDate(d){
   if(!d)return "";
@@ -1199,6 +1203,7 @@ function enDate(d){
 function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const e=isEn();
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
+  const sHin=skyDate(hin),sRueck=skyDate(rueck);
   const maxDur=parseInt(byId("durRng").value||"60",10);
   const bagVal=byId("bagSel").value;
   const bag=(bagVal==="")?-1:parseInt(bagVal,10);
@@ -1208,10 +1213,9 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   if(type==="sky"){
     const sDom=e?("www."+"skyscanner."+"net"):("www."+"skyscanner."+"de");
     const sCls=(cls==="premium")?"premiumeconomy":cls;
-    let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/";
-    u+="?oym="+skyYm(hin)+"&selectedoday="+skyDay(hin);
-    if(rueck)u+="&iym="+skyYm(rueck)+"&selectediday="+skyDay(rueck);
-    u+="&adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
+    let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
+    if(sRueck)u+=sRueck+"/";
+    u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
     u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
     u+=e?"&market=US&locale=en-US&currency=USD":"&market=DE&locale=de-DE&currency=EUR";
     return u;
@@ -1236,6 +1240,15 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     if(e)u+="&locale=en-XX";
     if(directOnly)u+="&nonstoponly=on";
     return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
+  }
+  if(type==="tri"){
+    const trLang=e?"":"de/";
+    let u=pfx+"www."+"triips."+"com/"+trLang+"flights/"+von+"-"+nach+"/"+hin;
+    if(rueck)u+="/"+rueck;
+    u+="?adults="+pax+"&cabin="+cls;
+    if(directOnly)u+="&stops=0";
+    else if(optStop1&&!optStop2)u+="&stops=1";
+    return u;
   }
   if(type==="kwi"){
     const kLang=e?"/en":"";
@@ -1289,6 +1302,7 @@ function updLinks(){
     byId("lnkKyk").href=buildUrl("kyk",von,nach,hin,rueck,pax,cls);
     byId("lnkMom").href=buildUrl("mom",von,nach,hin,rueck,pax,cls);
     byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
+    byId("lnkTri").href=buildUrl("tri",von,nach,hin,rueck,pax,cls);
     byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
     byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
     const sb=byId("statusBox");
@@ -1342,13 +1356,3 @@ restoreState();
 </script>
 </body>
 </html>
-
-
-        
-
-
-
-  
-
-
-  
