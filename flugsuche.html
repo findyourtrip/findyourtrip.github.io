@@ -323,8 +323,13 @@ html,body{
   grid-template-columns:1fr 1fr;
   gap:8px
 }
-@media(max-width:520px){
-  .grid2{grid-template-columns:1fr}
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px
+}
+@media(max-width:600px){
+  .grid2,.grid3{grid-template-columns:1fr}
 }
 label{
   font-weight:bold;
@@ -383,26 +388,27 @@ label{
 }
 .sw-box{
   height:34px;
-  padding:0 9px;
+  padding:0 8px;
   border:1px solid #93c5fd;
   border-radius:7px;
   background:#f8fafc;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:5px;
   cursor:pointer;
   user-select:none;
   box-sizing:border-box
 }
 .sw-txt{
-  font-size:.81rem;
+  font-size:.76rem;
   font-weight:bold;
   color:#0c4a6e
 }
 .sw-track{
   position:relative;
-  width:44px;
-  height:22px;
+  width:40px;
+  height:20px;
   border-radius:999px;
   background:#94a3b8;
   transition:background .2s;
@@ -412,8 +418,8 @@ label{
   position:absolute;
   top:2px;
   left:2px;
-  width:18px;
-  height:18px;
+  width:16px;
+  height:16px;
   border-radius:50%;
   background:#fff;
   box-shadow:0 1px 3px rgba(0,0,0,.35);
@@ -423,7 +429,7 @@ label{
   background:#16a34a
 }
 .sw-box.on .sw-knob{
-  transform:translateX(22px)
+  transform:translateX(20px)
 }
 .bn{
   background:#eff6ff;
@@ -632,6 +638,11 @@ label{
 }
 </style>
 </head>
+Verwende Code mit Vorsicht.
+
+Block 6 (Zeilen 681–815)
+
+html
 <body>
 <input type="checkbox" id="enter-chk" class="state-inp">
 <input type="radio" name="lang" id="lang-de" class="state-inp" checked>
@@ -730,6 +741,11 @@ label{
   <option value="SIN">SIN - Singapur (Singapur)</option>
   <option value="HKG">HKG - Hongkong (China)</option>
 </datalist>
+Verwende Code mit Vorsicht.
+
+Block 7 (Zeilen 816–955)
+
+html
 <div class="row">
   <div class="card">
     <div>
@@ -833,26 +849,42 @@ label{
         <span class="de-txt">🧳 Gepäck &amp; Zwischenstopps</span>
         <span class="en-txt">🧳 Baggage &amp; Layovers</span>
       </div>
-      <div class="grid2">
+      <div class="grid3">
         <div class="f">
           <label>
-            <span class="de-txt">Zwischenstopp 1 (Ein/Aus)</span>
-            <span class="en-txt">Stopover 1 (On/Off)</span>
+            <span class="de-txt">Nonstop (Direkt)</span>
+            <span class="en-txt">Nonstop (Direct)</span>
           </label>
-          <div id="btnStop1" class="sw-box" role="switch"
-            aria-checked="false" tabindex="0" onclick="toggleOpt('stop1')">
-            <span id="txtStop1" class="sw-txt">Zwischenstopp 1: AUS</span>
+          <div id="btnNonStop" class="sw-box" role="switch"
+            aria-checked="false" tabindex="0" onclick="toggleOpt('nonstop')">
+            <span id="txtNonStop" class="sw-txt">Nonstop: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-     <div class="f">
+        <div class="f">
           <label>
-            <span class="de-txt">Zwischenstopp 2 (Ein/Aus)</span>
-            <span class="en-txt">Stopover 2 (On/Off)</span>
+            <span class="de-txt">Zwischenstopp 1</span>
+            <span class="en-txt">Stopover 1</span>
+          </label>
+          <div id="btnStop1" class="sw-box" role="switch"
+            aria-checked="false" tabindex="0" onclick="toggleOpt('stop1')">
+            <span id="txtStop1" class="sw-txt">1 Stopp: AUS</span>
+            <span class="sw-track"><span class="sw-knob"></span></span>
+          </div>
+        </div>
+Verwende Code mit Vorsicht.
+
+Block 8 (Zeilen 956–1095)
+
+html
+        <div class="f">
+          <label>
+            <span class="de-txt">Zwischenstopp 2</span>
+            <span class="en-txt">Stopover 2</span>
           </label>
           <div id="btnStop2" class="sw-box" role="switch"
             aria-checked="false" tabindex="0" onclick="toggleOpt('stop2')">
-            <span id="txtStop2" class="sw-txt">Zwischenstopp 2: AUS</span>
+            <span id="txtStop2" class="sw-txt">2 Stopps: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
@@ -873,7 +905,7 @@ label{
           </label>
           <div id="btnLowCost" class="sw-box" role="switch"
             aria-checked="false" tabindex="0" onclick="toggleOpt('lowcost')">
-            <span id="txtLowCost" class="sw-txt">Ohne Low-Cost: AUS</span>
+            <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
@@ -884,6 +916,7 @@ label{
           <span class="en-txt">🧳 Baggage Selection</span>
         </label>
         <select id="bagSel" class="sel-inp" onchange="updLinks()">
+          <option value="" selected>-- Bitte wählen Sie aus... / Please select... --</option>
           <option value="0">1. Ohne Gepäck</option>
           <option value="1">2. Mit Handgepäck</option>
           <option value="2">3. Aufgabegepäck 20 kg</option>
@@ -920,7 +953,7 @@ label{
 <div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"></div>
 <script>
 let calMode="hin",calY=2026,calM=11;
-let optStop1=false,optStop2=false,optLowCost=false;
+let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
 function byId(id){
   return document.getElementById(id);
@@ -965,7 +998,12 @@ function enterPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
-}   
+}
+Verwende Code mit Vorsicht.
+
+Block 9 (Zeilen 1096–1240)
+
+html
 function skipPortal(){
   const w=byId("wOverlay");
   const c=byId("enter-chk");
@@ -997,34 +1035,55 @@ function updDurLabel(){
 }
 function updOptButtons(){
   const e=isEn();
+  const bn=byId("btnNonStop"),tn=byId("txtNonStop");
   const b1=byId("btnStop1"),t1=byId("txtStop1");
   const b2=byId("btnStop2"),t2=byId("txtStop2");
   const bl=byId("btnLowCost"),tl=byId("txtLowCost");
+  if(bn&&tn){
+    bn.classList.toggle("on",optNonStop);
+    bn.setAttribute("aria-checked",optNonStop?"true":"false");
+    tn.textContent=optNonStop
+      ?(e?"Nonstop: ON":"Nonstop: EIN")
+      :(e?"Nonstop: OFF":"Nonstop: AUS");
+  }
   if(b1&&t1){
     b1.classList.toggle("on",optStop1);
     b1.setAttribute("aria-checked",optStop1?"true":"false");
     t1.textContent=optStop1
-      ?(e?"Stopover 1: ON":"Zwischenstopp 1: EIN")
-      :(e?"Stopover 1: OFF":"Zwischenstopp 1: AUS");
+      ?(e?"1 Stop: ON":"1 Stopp: EIN")
+      :(e?"1 Stop: OFF":"1 Stopp: AUS");
   }
   if(b2&&t2){
     b2.classList.toggle("on",optStop2);
     b2.setAttribute("aria-checked",optStop2?"true":"false");
     t2.textContent=optStop2
-      ?(e?"Stopover 2: ON":"Zwischenstopp 2: EIN")
-      :(e?"Stopover 2: OFF":"Zwischenstopp 2: AUS");
+      ?(e?"2 Stops: ON":"2 Stopps: EIN")
+      :(e?"2 Stops: OFF":"2 Stopps: AUS");
   }
   if(bl&&tl){
     bl.classList.toggle("on",optLowCost);
     bl.setAttribute("aria-checked",optLowCost?"true":"false");
     tl.textContent=optLowCost
-      ?(e?"Low-Cost: ON":"Mit Low-Cost: EIN")
-      :(e?"Low-Cost: OFF":"Ohne Low-Cost: AUS");
+      ?(e?"Low-Cost: ON":"Low-Cost: EIN")
+      :(e?"Low-Cost: OFF":"Low-Cost: AUS");
   }
 }
 function toggleOpt(w){
-  if(w==="stop1")optStop1=!optStop1;
-  if(w==="stop2")optStop2=!optStop2;
+  if(w==="nonstop"){
+    optNonStop=!optNonStop;
+    if(optNonStop){
+      optStop1=false;
+      optStop2=false;
+    }
+  }
+  if(w==="stop1"){
+    optStop1=!optStop1;
+    if(optStop1)optNonStop=false;
+  }
+  if(w==="stop2"){
+    optStop2=!optStop2;
+    if(optStop2)optNonStop=false;
+  }
   if(w==="lowcost")optLowCost=!optLowCost;
   updOptButtons();
   updLinks();
@@ -1080,6 +1139,11 @@ function stepMonth(d){
   if(calM<0){calM=11;calY--;}
   renderCal();
 }
+Verwende Code mit Vorsicht.
+
+Block 10 (Zeilen 1241–1395)
+
+html
 function clearCal(){
   byId(calMode).value="";
   if(calMode==="hin")byId("rueck").value="";
@@ -1158,15 +1222,17 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
   const sHin=skyDate(hin),sRueck=skyDate(rueck);
   const maxDur=parseInt(byId("durRng").value||"60",10);
-  const bag=parseInt(byId("bagSel").value||"0",10);
-  const directOnly=(!optStop1&&!optStop2);
+  const bagVal=byId("bagSel").value;
+  const bag=(bagVal==="")?-1:parseInt(bagVal,10);
+  const directOnly=optNonStop;
   const stopCity=cleanIata(byId("stopCity").value);
   const pfx="https"+":"+"//";
   if(type==="sky"){
-    let u=pfx+"www."+"skyscanner."+"de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin+"/";
-    if(sRueck)u+=sRueck+"/";
-    u+="?adultsv2="+pax+"&cabinclass="+cls+"&rtn="+(rueck?"1":"0");
-    if(directOnly)u+="&preferdirects=true";
+    let u=pfx+"www."+"skyscanner."+"de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin;
+    if(sRueck)u+="/"+sRueck;
+    u+="?adultsv2="+pax+"&cabinclass="+cls+"&children=0&infants=0";
+    u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
+    u+="&outboundaltsenabled=false&inboundaltsenabled=false";
     return u;
   }
   if(type==="kyk"||type==="mom"){
@@ -1176,7 +1242,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
     if(directOnly)u+="&fs=stops=0";
-    else if(!optStop2)u+="&fs=stops=-2";
+    else if(optStop1&&!optStop2)u+="&fs=stops=-2";
     if(maxDur<60)u+="&dur="+(maxDur*60);
     if(bag>=2)u+="&bags=1";
     return u;
@@ -1193,7 +1259,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     if(rueck)u+="&return="+rueck;
     u+="&adults="+pax;
     if(directOnly)u+="&stopNumber=0";
-    else if(!optStop2)u+="&stopNumber=1";
+    else if(optStop1&&!optStop2)u+="&stopNumber=1";
     if(stopCity.length===3)u+="&stopover="+stopCity;
     if(bag>=2)u+="&bags="+pax+".0";
     else if(bag===1)u+="&bags=0."+pax;
@@ -1289,6 +1355,3 @@ restoreState();
 </script>
 </body>
 </html>
-
-
-  
