@@ -63,7 +63,7 @@ html,body{
   inset:0;
   z-index:2000;
   box-sizing:border-box;
-  padding:16px 16px 3vh 16px;
+  padding:16px 16px 7.5vh 16px;
   display:flex;
   align-items:flex-end;
   justify-content:center;
@@ -76,7 +76,7 @@ html,body{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 22%;
+  object-position:center 24%;
   z-index:0;
   pointer-events:none;
   user-select:none
@@ -86,7 +86,7 @@ html,body{
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(180deg,rgba(7,25,48,.05) 0%,rgba(7,25,48,.22) 60%,rgba(7,25,48,.78) 100%)
+  background:linear-gradient(180deg,rgba(7,25,48,.10) 0%,rgba(7,25,48,.30) 58%,rgba(7,25,48,.80) 100%)
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
@@ -100,19 +100,19 @@ html,body{
 .w-stage{
   position:relative;
   z-index:2;
-  max-width:390px;
+  max-width:395px;
   width:100%;
-  padding:13px 16px;
+  padding:14px 16px;
   border-radius:16px;
   text-align:center;
-  background:rgba(10,34,66,.84);
+  background:rgba(10,34,66,.83);
   border:2px solid #7dd3fc;
   box-shadow:0 14px 36px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:120px;
-  height:66px;
-  margin:0 auto 7px auto;
+  width:124px;
+  height:68px;
+  margin:0 auto 8px auto;
   border-radius:10px;
   overflow:hidden;
   border:1.5px solid #bae6fd;
@@ -122,22 +122,22 @@ html,body{
 .w-stage h2{
   margin:0 0 4px 0;
   color:#ffffff;
-  font-size:1.15rem;
+  font-size:1.16rem;
   font-weight:900;
   text-shadow:0 2px 8px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 11px 0;
+  margin:0 0 12px 0;
   color:#e0f2fe;
-  font-size:.81rem;
-  line-height:1.34;
+  font-size:.82rem;
+  line-height:1.35;
   font-weight:bold;
   text-shadow:0 1px 5px rgba(0,0,0,.85)
 }
 .w-sub-en{
   display:block;
   color:#7dd3fc;
-  font-size:.75rem;
+  font-size:.76rem;
   margin-top:2px
 }
 .wing-start-btn{
@@ -148,8 +148,8 @@ html,body{
   justify-content:center;
   gap:8px;
   width:100%;
-  max-width:330px;
-  min-height:46px;
+  max-width:335px;
+  min-height:47px;
   margin:0 auto;
   box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
@@ -157,7 +157,7 @@ html,body{
   border:2px solid #7dd3fc;
   border-radius:13px;
   padding:9px 15px;
-  font-size:.9rem;
+  font-size:.91rem;
   font-weight:900;
   cursor:pointer;
   text-align:center;
@@ -631,12 +631,12 @@ label{
   animation:pulseHint 2.2s infinite ease-in-out
 }
 @media(max-width:600px){
-  .welcome{padding-bottom:3vh}
+  .welcome{padding-bottom:6vh}
   .w-stage{max-width:340px;padding:11px 12px}
-  .w-logo-box{width:106px;height:58px}
-  .w-stage h2{font-size:1.02rem}
-  .w-stage p{font-size:.77rem}
-  .wing-start-btn{font-size:.85rem;padding:8px 12px}
+  .w-logo-box{width:108px;height:60px}
+  .w-stage h2{font-size:1.04rem}
+  .w-stage p{font-size:.78rem}
+  .wing-start-btn{font-size:.86rem;padding:8px 12px}
 }
 </style>
 </head>
@@ -1001,6 +1001,7 @@ function setLang(l){
   updDateDisplays();
   updOptButtons();
   updDurLabel();
+  updLinks();
   setTimeout(updBgmLabel,10);
 }
 function updDurLabel(){
@@ -1179,17 +1180,25 @@ function renderCal(){
 function cleanIata(val){
   return (val||"").trim().toUpperCase().slice(0,3);
 }
-function skyDate(d){
-  return d?d.replace(/-/g,"").slice(2):"";
+function skyYm(d){
+  return d?d.replace(/-/g,"").slice(0,6):"";
+}
+function skyDay(d){
+  return d?d.slice(8,10):"";
 }
 function deDate(d){
   if(!d)return "";
   const p=d.split("-");
   return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):"";
 }
+function enDate(d){
+  if(!d)return "";
+  const p=d.split("-");
+  return p.length===3?(p[1]+"/"+p[2]+"/"+p[0]):"";
+}
 function buildUrl(type,von,nach,hin,rueck,pax,cls){
+  const e=isEn();
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
-  const sHin=skyDate(hin),sRueck=skyDate(rueck);
   const maxDur=parseInt(byId("durRng").value||"60",10);
   const bagVal=byId("bagSel").value;
   const bag=(bagVal==="")?-1:parseInt(bagVal,10);
@@ -1197,18 +1206,20 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const stopCity=cleanIata(byId("stopCity").value);
   const pfx="https"+":"+"//";
   if(type==="sky"){
+    const sDom=e?("www."+"skyscanner."+"net"):("www."+"skyscanner."+"de");
     const sCls=(cls==="premium")?"premiumeconomy":cls;
-    let u=pfx+"www."+"skyscanner."+"de/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
-    if(sRueck)u+=sRueck+"/";
-    u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
+    let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/";
+    u+="?oym="+skyYm(hin)+"&selectedoday="+skyDay(hin);
+    if(rueck)u+="&iym="+skyYm(rueck)+"&selectediday="+skyDay(rueck);
+    u+="&adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
     u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
-    u+="&market=DE&locale=de-DE&currency=EUR";
+    u+=e?"&market=US&locale=en-US&currency=USD":"&market=DE&locale=de-DE&currency=EUR";
     return u;
   }
   if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
-      ?("www."+"kayak."+"de/flights/")
-      :("www."+"momondo."+"de/flight-search/");
+      ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
+      :(e?("www."+"momondo."+"com/flight-search/"):("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
     if(directOnly)u+="&fs=stops=0";
@@ -1218,14 +1229,17 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     return u;
   }
   if(type==="trp"){
+    const tHost=e?("www."+"trip."+"com"):("de."+"trip."+"com");
     const tCls=(cls==="premium")?"Y_S":(cls==="business")?"C":(cls==="first")?"F":"Y";
-    let u=pfx+"de."+"trip."+"com/flights/"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow;
+    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow;
     u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+tCls;
+    if(e)u+="&locale=en-XX";
     if(directOnly)u+="&nonstoponly=on";
     return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
   }
   if(type==="kwi"){
-    let u=pfx+"www."+"kiwi."+"com/deep?from="+von+"&to="+nach+"&departure="+hin;
+    const kLang=e?"/en":"";
+    let u=pfx+"www."+"kiwi."+"com"+kLang+"/deep?from="+von+"&to="+nach+"&departure="+hin;
     if(rueck)u+="&return="+rueck;
     u+="&adults="+pax;
     if(directOnly)u+="&stopNumber=0";
@@ -1235,9 +1249,12 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     else if(bag===1)u+="&bags=0."+pax;
     return u;
   }
-  let u=pfx+"www."+"expedia."+"de/Flights-Search?trip="+(rueck?"roundtrip":"oneway");
-  u+="&leg1=from:"+von+",to:"+nach+",departure:"+deDate(hin)+"TANYT";
-  if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+deDate(rueck)+"TANYT";
+  const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
+  const eHin=e?enDate(hin):deDate(hin);
+  const eRueck=e?enDate(rueck):deDate(rueck);
+  let u=pfx+eDom+"/Flights-Search?trip="+(rueck?"roundtrip":"oneway");
+  u+="&leg1=from:"+von+",to:"+nach+",departure:"+eHin+"TANYT";
+  if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+eRueck+"TANYT";
   if(directOnly)u+="&options=maxhops:0";
   return u+"&passengers=adults:"+pax+"&mode=search";
 }
@@ -1325,6 +1342,13 @@ restoreState();
 </script>
 </body>
 </html>
+
+
         
+
+
+
+  
+
 
   
