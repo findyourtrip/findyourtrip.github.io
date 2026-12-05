@@ -273,8 +273,7 @@ html,body{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
-  flex:1;
-  min-height:0;
+  flex:0 0 auto;
   align-items:stretch
 }
 @media(max-width:780px){
@@ -290,8 +289,14 @@ html,body{
   box-shadow:0 4px 12px rgba(3,105,161,.08);
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  min-height:0
+  justify-content:space-between
+}
+.card-right-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:8px
 }
 .ct{
   font-weight:bold;
@@ -445,12 +450,13 @@ label{
   color:#1e3a8a;
   font-weight:bold;
   font-size:.79rem;
-  margin-top:5px
+  margin-top:6px
 }
 .port-grid{
   display:grid;
   grid-template-columns:repeat(6,1fr);
-  gap:8px
+  gap:8px;
+  flex-shrink:0
 }
 @media(max-width:860px){
   .port-grid{grid-template-columns:repeat(3,1fr)}
@@ -462,13 +468,13 @@ label{
   display:flex;
   align-items:center;
   justify-content:center;
-  height:35px;
+  height:36px;
   border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.86rem;
+  font-size:.87rem;
   border:1px solid #38bdf8;
   text-align:center;
   padding:0 8px;
@@ -615,23 +621,30 @@ label{
 .bb{
   width:100%;
   box-sizing:border-box;
-  flex-shrink:0;
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
   border:1px solid #93c5fd;
   background:#fff;
   border-radius:11px;
-  padding:6px 12px;
+  padding:9px 14px;
+  gap:8px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
 .hintbox{
-  margin-top:6px;
+  flex:1;
+  display:flex;
+  align-items:center;
   background:#0f2942;
   color:#f8fafc;
   border:3px solid #991b1b;
   border-left:7px solid #dc2626;
   border-radius:8px;
-  padding:9px 13px;
-  font-size:.81rem;
-  line-height:1.38;
+  padding:11px 16px;
+  font-size:.98rem;
+  line-height:1.45;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{
@@ -644,6 +657,7 @@ label{
   .w-stage h2{font-size:1.04rem}
   .w-stage p{font-size:.78rem}
   .wing-start-btn{font-size:.86rem;padding:8px 12px}
+  .hintbox{font-size:.86rem}
 }
 </style>
 </head>
@@ -843,11 +857,11 @@ label{
     </div>
   </div>
   <div class="card">
-    <div>
-      <div class="ct">
-        <span class="de-txt">🧳 Gepäck &amp; Zwischenstopps</span>
-        <span class="en-txt">🧳 Baggage &amp; Layovers</span>
-      </div>
+    <div class="ct">
+      <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
+      <span class="en-txt">✈️ Layovers &amp; Airlines</span>
+    </div>
+    <div class="card-right-body">
       <div class="grid3">
         <div class="f">
           <label>
@@ -869,7 +883,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-  <div class="f">
+        <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -900,25 +914,6 @@ label{
           </div>
         </div>
       </div>
-      <div class="f">
-        <label for="bagSel">
-          <span class="de-txt">🧳 Gepäck-Auswahl</span>
-          <span class="en-txt">🧳 Baggage Selection</span>
-        </label>
-        <select id="bagSel" class="sel-inp" onchange="updLinks()">
-          <option value="" selected>-- Bitte wählen Sie aus... / Please select... --</option>
-          <option value="0">1. Ohne Gepäck</option>
-          <option value="1">2. Mit Handgepäck</option>
-          <option value="2">3. Aufgabegepäck 20 kg</option>
-          <option value="3">4. Aufgabegepäck 32 kg</option>
-          <option value="4">5. Handgepäck + Aufgabegepäck 20 kg</option>
-          <option value="5">6. Handgepäck + Aufgabegepäck 32 kg</option>
-        </select>
-      </div>
-    </div>
-    <div class="bn">
-      <span class="de-txt">💡 Tipp: Reisezeit, Stopps, Gepäck &amp; Strecke werden direkt an die Portale unten übergeben.</span>
-      <span class="en-txt">💡 Tip: Travel time, stops, baggage &amp; route are transferred directly to the portals below.</span>
     </div>
   </div>
 </div>
@@ -1211,8 +1206,6 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
   const sHin=skyDate(hin),sRueck=skyDate(rueck);
   const maxDur=parseInt(byId("durRng").value||"60",10);
-  const bagVal=byId("bagSel").value;
-  const bag=(bagVal==="")?-1:parseInt(bagVal,10);
   const directOnly=optNonStop;
   const stopCity=cleanIata(byId("stopCity").value);
   const pfx="https"+":"+"//";
@@ -1237,8 +1230,6 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     else if(optStop1&&!optStop2)fs.push("stops=1");
     else if(optStop2&&!optStop1)fs.push("stops=2");
     if(stopCity.length===3)fs.push("layoverairports="+stopCity);
-    if(bag===1||bag===4||bag===5)fs.push("cfc=1");
-    if(bag>=2)fs.push("bags=1");
     if(fs.length>0)u+="&fs="+fs.join(";");
     if(maxDur<60)u+="&dur="+(maxDur*60);
     return u;
@@ -1261,9 +1252,6 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     else if(optStop1&&!optStop2)u+="&stopNumber=1";
     else if(optStop2&&!optStop1)u+="&stopNumber=2";
     if(stopCity.length===3)u+="&stopover="+stopCity;
-    if(bag===4||bag===5)u+="&bags="+pax+"."+pax;
-    else if(bag===2||bag===3)u+="&bags="+pax+".0";
-    else if(bag===1)u+="&bags=0."+pax;
     return u;
   }
   const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
@@ -1361,12 +1349,3 @@ restoreState();
 </script>
 </body>
 </html>
-
-
-
-
-  
-
-
-
-        
