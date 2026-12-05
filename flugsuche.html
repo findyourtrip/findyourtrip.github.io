@@ -505,7 +505,11 @@ label{
   width:30px;
   height:28px;
   font-weight:bold;
-  cursor:pointer
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none
 }
 .cal-sub{
   background:#e0f2fe;
@@ -536,7 +540,11 @@ label{
   color:#0f172a;
   font-weight:bold;
   font-size:.84rem;
-  cursor:pointer
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none
 }
 .cal-day:hover{
   background:#bae6fd;
@@ -549,13 +557,13 @@ label{
   box-shadow:0 0 8px rgba(2,132,199,.5)
 }
 .cal-day.dis{
-  background:#e2e8f0;
-  color:#94a3b8;
-  border-color:#cbd5e1;
+  background:#cbd5e1;
+  color:#64748b;
+  border-color:#94a3b8;
   text-decoration:line-through;
   cursor:not-allowed;
   pointer-events:none;
-  opacity:.55
+  opacity:.52
 }
 .cal-day.emp{
   border:none;
@@ -578,7 +586,11 @@ label{
   color:#fff;
   font-weight:bold;
   font-size:.78rem;
-  cursor:pointer
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none
 }
 .cal-btn.clr{
   background:#64748b;
@@ -827,20 +839,20 @@ label{
             <span class="de-txt">Zwischenstopp 1 (Ein/Aus)</span>
             <span class="en-txt">Stopover 1 (On/Off)</span>
           </label>
-          <div id="btnStop1" class="sw-box on" role="switch"
-            aria-checked="true" tabindex="0" onclick="toggleOpt('stop1')">
-            <span id="txtStop1" class="sw-txt">Zwischenstopp 1: EIN</span>
+          <div id="btnStop1" class="sw-box" role="switch"
+            aria-checked="false" tabindex="0" onclick="toggleOpt('stop1')">
+            <span id="txtStop1" class="sw-txt">Zwischenstopp 1: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-  <div class="f">
+     <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2 (Ein/Aus)</span>
             <span class="en-txt">Stopover 2 (On/Off)</span>
           </label>
-          <div id="btnStop2" class="sw-box on" role="switch"
-            aria-checked="true" tabindex="0" onclick="toggleOpt('stop2')">
-            <span id="txtStop2" class="sw-txt">Zwischenstopp 2: EIN</span>
+          <div id="btnStop2" class="sw-box" role="switch"
+            aria-checked="false" tabindex="0" onclick="toggleOpt('stop2')">
+            <span id="txtStop2" class="sw-txt">Zwischenstopp 2: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
@@ -859,9 +871,9 @@ label{
             <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
             <span class="en-txt">Low-Cost Airlines (On/Off)</span>
           </label>
-          <div id="btnLowCost" class="sw-box on" role="switch"
-            aria-checked="true" tabindex="0" onclick="toggleOpt('lowcost')">
-            <span id="txtLowCost" class="sw-txt">Mit Low-Cost: EIN</span>
+          <div id="btnLowCost" class="sw-box" role="switch"
+            aria-checked="false" tabindex="0" onclick="toggleOpt('lowcost')">
+            <span id="txtLowCost" class="sw-txt">Ohne Low-Cost: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
@@ -908,7 +920,7 @@ label{
 <div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"></div>
 <script>
 let calMode="hin",calY=2026,calM=11;
-let optStop1=true,optStop2=true,optLowCost=true;
+let optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
 function byId(id){
   return document.getElementById(id);
@@ -953,7 +965,7 @@ function enterPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
-}
+}   
 function skipPortal(){
   const w=byId("wOverlay");
   const c=byId("enter-chk");
@@ -990,18 +1002,21 @@ function updOptButtons(){
   const bl=byId("btnLowCost"),tl=byId("txtLowCost");
   if(b1&&t1){
     b1.classList.toggle("on",optStop1);
+    b1.setAttribute("aria-checked",optStop1?"true":"false");
     t1.textContent=optStop1
       ?(e?"Stopover 1: ON":"Zwischenstopp 1: EIN")
       :(e?"Stopover 1: OFF":"Zwischenstopp 1: AUS");
   }
   if(b2&&t2){
     b2.classList.toggle("on",optStop2);
+    b2.setAttribute("aria-checked",optStop2?"true":"false");
     t2.textContent=optStop2
       ?(e?"Stopover 2: ON":"Zwischenstopp 2: EIN")
       :(e?"Stopover 2: OFF":"Zwischenstopp 2: AUS");
   }
   if(bl&&tl){
     bl.classList.toggle("on",optLowCost);
+    bl.setAttribute("aria-checked",optLowCost?"true":"false");
     tl.textContent=optLowCost
       ?(e?"Low-Cost: ON":"Mit Low-Cost: EIN")
       :(e?"Low-Cost: OFF":"Ohne Low-Cost: AUS");
@@ -1024,7 +1039,7 @@ function todayIso(){
 function fmtDisp(iso){
   if(!iso)return "";
   const p=iso.split("-");
-  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
+  return p.length===3?(p[2]+"."+p[1]+"."+p[0]):iso;
 }
 function updDateDisplays(){
   byId("hinDisp").value=fmtDisp(byId("hin").value);
@@ -1035,23 +1050,24 @@ function buildCalDom(){
   if(!pop||pop.firstChild)return;
   pop.innerHTML=
     '<div class="cal-box"><div class="cal-hdr">'+
-    '<span class="cal-nav" style="display:flex;align-items:center;justify-content:center" onclick="stepMonth(-1)">◀</span>'+
+    '<span class="cal-nav" onclick="stepMonth(-1)">◀</span>'+
     '<span id="calTitle"></span>'+
-    '<span class="cal-nav" style="display:flex;align-items:center;justify-content:center" onclick="stepMonth(1)">▶</span>'+
+    '<span class="cal-nav" onclick="stepMonth(1)">▶</span>'+
     '</div><div class="cal-sub" id="calSub"></div>'+
     '<div class="cal-wk" id="calWk"></div>'+
     '<div class="cal-days" id="calDays"></div>'+
     '<div class="cal-ft">'+
-    '<span class="cal-btn clr" style="display:flex;align-items:center;justify-content:center" onclick="clearCal()">🗑️ Löschen / Clear</span>'+
-    '<span class="cal-btn" style="display:flex;align-items:center;justify-content:center" onclick="closeCal()">✖ OK</span>'+
+    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Löschen / Clear</span>'+
+    '<span class="cal-btn" onclick="closeCal()">✖ OK</span>'+
     '</div></div>';
 }
 function openCal(mode){
   buildCalDom();
   calMode=mode;
-  const p=(byId(mode).value||byId("hin").value||todayIso()).split("-");
-  calY=parseInt(p.at(0),10);
-  calM=parseInt(p.at(1),10)-1;
+  const base=(byId(mode).value||byId("hin").value||todayIso());
+  const p=base.split("-");
+  calY=parseInt(p[0],10);
+  calM=parseInt(p[1],10)-1;
   renderCal();
   byId("calPop").classList.add("open");
 }
@@ -1073,10 +1089,12 @@ function clearCal(){
 }
 function pickDate(iso){
   if(calMode==="hin"){
+    if(iso<todayIso())return;
     byId("hin").value=iso;
     if(byId("rueck").value&&byId("rueck").value<iso)byId("rueck").value="";
   }else{
-    if(iso<(byId("hin").value||todayIso()))return;
+    const minRet=(byId("hin").value||todayIso());
+    if(iso<minRet)return;
     byId("rueck").value=iso;
   }
   updDateDisplays();
@@ -1088,7 +1106,8 @@ function renderCal(){
   const mStr=e
     ?"January,February,March,April,May,June,July,August,September,October,November,December"
     :"Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember";
-  byId("calTitle").textContent=mStr.split(",").at(calM)+" "+calY;
+  const mArr=mStr.split(",");
+  byId("calTitle").textContent=mArr[calM]+" "+calY;
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
@@ -1114,7 +1133,6 @@ function renderCal(){
     const iso=calY+"-"+pad2(calM+1)+"-"+pad2(d);
     const btn=document.createElement("span");
     btn.className="cal-day";
-    btn.style.cssText="display:flex;align-items:center;justify-content:center";
     btn.textContent=""+d;
     if(iso<minIso){
       btn.classList.add("dis");
@@ -1134,7 +1152,7 @@ function skyDate(d){
 function deDate(d){
   if(!d)return "";
   const p=d.split("-");
-  return p.length===3?(p.at(2)+"/"+p.at(1)+"/"+p.at(0)):"";
+  return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):"";
 }
 function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
@@ -1190,6 +1208,13 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
 function updLinks(){
   const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
   let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
+  if(hin&&hin<todayIso()){
+    hin="";
+    byId("hin").value="";
+    rueck="";
+    byId("rueck").value="";
+    updDateDisplays();
+  }
   if(hin&&rueck&&rueck<hin){
     rueck="";
     byId("rueck").value="";
@@ -1244,7 +1269,8 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     const savedBgm=localStorage.getItem("pab_bgm");
     if(savedBgm==="off")bgmPref="off";
-    new Array("von","nach","hin","rueck","pax").forEach(function(k){
+    const keys=["von","nach","hin","rueck","pax"];
+    keys.forEach(function(k){
       const v=localStorage.getItem("fyt_"+k);
       if(v&&byId(k))byId(k).value=v;
     });
@@ -1263,10 +1289,6 @@ restoreState();
 </script>
 </body>
 </html>
-
-
-        
-
 
 
   
