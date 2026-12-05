@@ -861,7 +861,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-          <div class="f">
+<div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -1196,9 +1196,10 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const stopCity=cleanIata(byId("stopCity").value);
   const pfx="https"+":"+"//";
   if(type==="sky"){
-    let u=pfx+"www."+"skyscanner."+"de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin;
-    if(sRueck)u+="/"+sRueck;
-    u+="?adultsv2="+pax+"&cabinclass="+cls+"&children=0&infants=0";
+    const sCls=(cls==="premium")?"premiumeconomy":cls;
+    let u=pfx+"www."+"skyscanner."+"de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin+"/";
+    if(sRueck)u+=sRueck+"/";
+    u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
     u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
     u+="&outboundaltsenabled=false&inboundaltsenabled=false";
     return u;
@@ -1323,3 +1324,10 @@ restoreState();
 </script>
 </body>
 </html>
+
+
+        
+
+
+
+  
