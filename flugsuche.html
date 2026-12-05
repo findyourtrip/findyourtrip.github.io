@@ -449,29 +449,29 @@ label{
 }
 .port-grid{
   display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:6px
+  grid-template-columns:repeat(6,1fr);
+  gap:8px
 }
-@media(max-width:960px){
-  .port-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){
+  .port-grid{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:520px){
+@media(max-width:480px){
   .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
   display:flex;
   align-items:center;
   justify-content:center;
-  height:35px;
+  height:36px;
   border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.79rem;
+  font-size:.86rem;
   border:1px solid #38bdf8;
   text-align:center;
-  padding:0 5px;
+  padding:0 8px;
   white-space:nowrap;
   box-shadow:0 3px 8px rgba(2,132,199,.25)
 }
@@ -867,7 +867,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
- <div class="f">
+        <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -930,13 +930,12 @@ label{
     <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
     <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
     <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
-    <a id="lnkTri" href="#" class="pbtn" onclick="return goPortal('tri')">🔍 Triips.com</a>
     <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
     <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
   </div>
   <div class="hintbox">
-    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 7 Vergleichsportale.</span>
-    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 7 comparison portals here.</span>
+    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 6 Vergleichsportale.</span>
+    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 6 comparison portals here.</span>
   </div>
 </div>
 <div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"></div>
@@ -1225,10 +1224,13 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
       :(e?("www."+"momondo."+"com/flight-search/"):("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
-    if(directOnly)u+="&fs=stops=0";
-    else if(optStop1&&!optStop2)u+="&fs=stops=-2";
+    const fs=[];
+    if(directOnly)fs.push("stops=0");
+    else if(optStop1&&!optStop2)fs.push("stops=-2");
+    if(bag===1||bag===4||bag===5)fs.push("cfc=1");
+    if(bag>=2)fs.push("bags=1");
+    if(fs.length>0)u+="&fs="+fs.join(";");
     if(maxDur<60)u+="&dur="+(maxDur*60);
-    if(bag>=2)u+="&bags=1";
     return u;
   }
   if(type==="trp"){
@@ -1240,15 +1242,6 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     if(directOnly)u+="&nonstoponly=on";
     return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
   }
-  if(type==="tri"){
-    const trLang=e?"":"de/";
-    let u=pfx+"www."+"triips."+"com/"+trLang+"flights/"+von+"-"+nach+"/"+hin;
-    if(rueck)u+="/"+rueck;
-    u+="?adults="+pax+"&cabin="+cls;
-    if(directOnly)u+="&stops=0";
-    else if(optStop1&&!optStop2)u+="&stops=1";
-    return u;
-  }
   if(type==="kwi"){
     const kLang=e?"/en":"";
     let u=pfx+"www."+"kiwi."+"com"+kLang+"/deep?from="+von+"&to="+nach+"&departure="+hin;
@@ -1257,7 +1250,8 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     if(directOnly)u+="&stopNumber=0";
     else if(optStop1&&!optStop2)u+="&stopNumber=1";
     if(stopCity.length===3)u+="&stopover="+stopCity;
-    if(bag>=2)u+="&bags="+pax+".0";
+    if(bag===4||bag===5)u+="&bags="+pax+"."+pax;
+    else if(bag===2||bag===3)u+="&bags="+pax+".0";
     else if(bag===1)u+="&bags=0."+pax;
     return u;
   }
@@ -1301,7 +1295,6 @@ function updLinks(){
     byId("lnkKyk").href=buildUrl("kyk",von,nach,hin,rueck,pax,cls);
     byId("lnkMom").href=buildUrl("mom",von,nach,hin,rueck,pax,cls);
     byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
-    byId("lnkTri").href=buildUrl("tri",von,nach,hin,rueck,pax,cls);
     byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
     byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
     const sb=byId("statusBox");
@@ -1355,17 +1348,3 @@ restoreState();
 </script>
 </body>
 </html>
-
-  
-
-
-
-  
-
-
-
-
-        
-
-
-  
