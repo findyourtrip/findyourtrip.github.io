@@ -62,7 +62,8 @@ html,body{
   position:fixed;
   inset:0;
   z-index:2000;
-  padding:16px 16px 12vh 16px;
+  box-sizing:border-box;
+  padding:16px 16px 3vh 16px;
   display:flex;
   align-items:flex-end;
   justify-content:center;
@@ -75,7 +76,7 @@ html,body{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 25%;
+  object-position:center 22%;
   z-index:0;
   pointer-events:none;
   user-select:none
@@ -85,7 +86,7 @@ html,body{
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(180deg,rgba(7,25,48,.12) 0%,rgba(7,25,48,.35) 55%,rgba(7,25,48,.82) 100%)
+  background:linear-gradient(180deg,rgba(7,25,48,.05) 0%,rgba(7,25,48,.22) 60%,rgba(7,25,48,.78) 100%)
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
@@ -99,19 +100,19 @@ html,body{
 .w-stage{
   position:relative;
   z-index:2;
-  max-width:400px;
+  max-width:390px;
   width:100%;
-  padding:14px 16px;
+  padding:13px 16px;
   border-radius:16px;
   text-align:center;
-  background:rgba(10,34,66,.82);
+  background:rgba(10,34,66,.84);
   border:2px solid #7dd3fc;
   box-shadow:0 14px 36px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:126px;
-  height:70px;
-  margin:0 auto 8px auto;
+  width:120px;
+  height:66px;
+  margin:0 auto 7px auto;
   border-radius:10px;
   overflow:hidden;
   border:1.5px solid #bae6fd;
@@ -121,22 +122,22 @@ html,body{
 .w-stage h2{
   margin:0 0 4px 0;
   color:#ffffff;
-  font-size:1.18rem;
+  font-size:1.15rem;
   font-weight:900;
   text-shadow:0 2px 8px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 12px 0;
+  margin:0 0 11px 0;
   color:#e0f2fe;
-  font-size:.82rem;
-  line-height:1.35;
+  font-size:.81rem;
+  line-height:1.34;
   font-weight:bold;
   text-shadow:0 1px 5px rgba(0,0,0,.85)
 }
 .w-sub-en{
   display:block;
   color:#7dd3fc;
-  font-size:.76rem;
+  font-size:.75rem;
   margin-top:2px
 }
 .wing-start-btn{
@@ -147,16 +148,16 @@ html,body{
   justify-content:center;
   gap:8px;
   width:100%;
-  max-width:340px;
-  min-height:48px;
+  max-width:330px;
+  min-height:46px;
   margin:0 auto;
   box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   border:2px solid #7dd3fc;
   border-radius:13px;
-  padding:10px 16px;
-  font-size:.92rem;
+  padding:9px 15px;
+  font-size:.9rem;
   font-weight:900;
   cursor:pointer;
   text-align:center;
@@ -630,12 +631,12 @@ label{
   animation:pulseHint 2.2s infinite ease-in-out
 }
 @media(max-width:600px){
-  .welcome{padding-bottom:9vh}
-  .w-stage{max-width:340px;padding:12px 12px}
-  .w-logo-box{width:110px;height:62px}
-  .w-stage h2{font-size:1.05rem}
-  .w-stage p{font-size:.78rem}
-  .wing-start-btn{font-size:.86rem;padding:9px 12px}
+  .welcome{padding-bottom:3vh}
+  .w-stage{max-width:340px;padding:11px 12px}
+  .w-logo-box{width:106px;height:58px}
+  .w-stage h2{font-size:1.02rem}
+  .w-stage p{font-size:.77rem}
+  .wing-start-btn{font-size:.85rem;padding:8px 12px}
 }
 </style>
 </head>
@@ -861,7 +862,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-<div class="f">
+ <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -1197,11 +1198,11 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const pfx="https"+":"+"//";
   if(type==="sky"){
     const sCls=(cls==="premium")?"premiumeconomy":cls;
-    let u=pfx+"www."+"skyscanner."+"de/transport/fluege/"+vLow+"/"+nLow+"/"+sHin+"/";
+    let u=pfx+"www."+"skyscanner."+"de/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
     if(sRueck)u+=sRueck+"/";
     u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
     u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
-    u+="&outboundaltsenabled=false&inboundaltsenabled=false";
+    u+="&market=DE&locale=de-DE&currency=EUR";
     return u;
   }
   if(type==="kyk"||type==="mom"){
@@ -1324,10 +1325,6 @@ restoreState();
 </script>
 </body>
 </html>
-
-
         
-
-
 
   
