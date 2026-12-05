@@ -88,7 +88,12 @@ html,body{
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(180deg,rgba(7,25,48,.10) 0%,rgba(7,25,48,.30) 58%,rgba(7,25,48,.80) 100%)
+  background:linear-gradient(
+    180deg,
+    rgba(7,25,48,.10) 0%,
+    rgba(7,25,48,.30) 58%,
+    rgba(7,25,48,.80) 100%
+  )
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
@@ -273,8 +278,7 @@ html,body{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
-  flex:1;
-  min-height:0;
+  flex:0 0 auto;
   align-items:stretch
 }
 @media(max-width:780px){
@@ -285,13 +289,19 @@ html,body{
   box-sizing:border-box;
   border:1px solid #93c5fd;
   border-radius:11px;
-  padding:10px 14px;
+  padding:9px 14px;
   background:#fff;
   box-shadow:0 4px 12px rgba(3,105,161,.08);
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  min-height:0
+  justify-content:space-between
+}
+.card-right-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:8px
 }
 .ct{
   font-weight:bold;
@@ -306,13 +316,18 @@ html,body{
 }
 .iata-lnk{
   font-size:.74rem;
-  background:#e0f2fe;
-  color:#0369a1;
-  padding:3px 8px;
+  background:#0284c7;
+  color:#fff;
+  padding:3px 9px;
   border-radius:5px;
   text-decoration:none;
-  border:1px solid #7dd3fc;
-  font-weight:bold
+  border:1px solid #0369a1;
+  font-weight:bold;
+  cursor:pointer;
+  font-family:inherit
+}
+.iata-lnk:hover{
+  background:#0369a1
 }
 .f{
   margin-bottom:6px;
@@ -445,35 +460,43 @@ label{
   color:#1e3a8a;
   font-weight:bold;
   font-size:.79rem;
-  margin-top:5px
+  margin-top:6px
 }
 .port-grid{
   display:grid;
   grid-template-columns:repeat(6,1fr);
-  gap:8px
+  gap:7px;
+  flex-shrink:0
 }
-@media(max-width:860px){
+@media(max-width:960px){
   .port-grid{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:480px){
+@media(max-width:520px){
   .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  height:36px;
+  min-height:38px;
   border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.86rem;
+  font-size:.84rem;
+  line-height:1.15;
   border:1px solid #38bdf8;
   text-align:center;
-  padding:0 8px;
-  white-space:nowrap;
+  padding:3px 6px;
   box-shadow:0 3px 8px rgba(2,132,199,.25)
+}
+.pbtn small{
+  font-size:.66rem;
+  font-weight:bold;
+  color:#fde047;
+  display:block
 }
 .pbtn:hover{
   background:#0369a1
@@ -499,6 +522,88 @@ label{
   max-width:330px;
   box-shadow:0 14px 34px rgba(15,41,66,.45);
   overflow:hidden
+}
+.iata-box{
+  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
+  border:2px solid #0284c7;
+  border-radius:14px;
+  width:100%;
+  max-width:540px;
+  max-height:84vh;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 16px 40px rgba(15,41,66,.55);
+  overflow:hidden
+}
+.iata-srch{
+  padding:10px 12px;
+  background:#e0f2fe;
+  border-bottom:1px solid #bae6fd
+}
+.iata-srch input{
+  width:100%;
+  height:36px;
+  padding:0 12px;
+  border:2px solid #0284c7;
+  border-radius:8px;
+  font-size:.92rem;
+  font-weight:bold;
+  box-sizing:border-box;
+  background:#fff;
+  color:#0f172a
+}
+.iata-list{
+  flex:1;
+  overflow-y:auto;
+  padding:8px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+.iata-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:#fff;
+  border:1px solid #bae6fd;
+  border-radius:8px;
+  padding:7px 10px
+}
+.iata-code{
+  background:#0f2942;
+  color:#fde047;
+  font-weight:900;
+  font-size:.86rem;
+  padding:3px 7px;
+  border-radius:5px;
+  margin-right:7px
+}
+.iata-name{
+  font-size:.84rem;
+  font-weight:bold;
+  color:#0f172a
+}
+.iata-acts{
+  display:flex;
+  gap:5px;
+  flex-shrink:0
+}
+.iata-pick{
+  background:#0284c7;
+  color:#fff;
+  border:1px solid #38bdf8;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.75rem;
+  font-weight:bold;
+  cursor:pointer
+}
+.iata-pick.dst{
+  background:#1d4ed8
+}
+.iata-pick:hover{
+  background:#0369a1
 }
 .cal-hdr{
   background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
@@ -602,7 +707,8 @@ label{
   display:flex;
   align-items:center;
   justify-content:center;
-  user-select:none
+  user-select:none;
+  text-decoration:none
 }
 .cal-btn.clr{
   background:#64748b;
@@ -615,25 +721,34 @@ label{
 .bb{
   width:100%;
   box-sizing:border-box;
-  flex-shrink:0;
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
   border:1px solid #93c5fd;
   background:#fff;
   border-radius:11px;
-  padding:8px 14px;
+  padding:9px 14px;
+  gap:8px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
 .hintbox{
-  margin-top:6px;
+  flex:1;
+  display:flex;
+  align-items:center;
   background:#0f2942;
-  color:#fff;
+  color:#f8fafc;
   border:3px solid #991b1b;
-  border-left:7px solid #991b1b;
+  border-left:7px solid #dc2626;
   border-radius:8px;
-  padding:7px 12px;
-  font-weight:bold;
-  font-size:.82rem;
-  line-height:1.3;
+  padding:11px 16px;
+  font-size:.96rem;
+  line-height:1.42;
   animation:pulseHint 2.2s infinite ease-in-out
+}
+.hintbox strong{
+  color:#fde047
 }
 @media(max-width:600px){
   .welcome{padding-bottom:6vh}
@@ -642,6 +757,7 @@ label{
   .w-stage h2{font-size:1.04rem}
   .w-stage p{font-size:.78rem}
   .wing-start-btn{font-size:.86rem;padding:8px 12px}
+  .hintbox{font-size:.86rem}
 }
 </style>
 </head>
@@ -651,14 +767,17 @@ label{
 <input type="radio" name="lang" id="lang-en" class="state-inp">
 <audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <div class="welcome" id="wOverlay">
-  <img src="Flügel.jpg" alt="" class="welcome-bg-img" fetchpriority="high" decoding="sync">
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img" fetchpriority="high">
   <div class="w-stage">
     <div class="w-logo-box">
-      <svg class="talavo-svg" viewBox="0 0 360 200" preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <svg class="talavo-svg" viewBox="0 0 360 200" preserveAspectRatio="none">
         <rect width="360" height="200" fill="#0a2a5e"/>
         <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
-        <text x="180" y="116" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="68" letter-spacing="2">TALAVO</text>
-        <text x="344" y="184" text-anchor="end" fill="#e0f2fe" font-family="sans-serif" font-weight="bold" font-size="16">
+        <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="68" letter-spacing="2">TALAVO</text>
+        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+          font-family="sans-serif" font-weight="bold" font-size="16">
           <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
           <tspan class="svg-en">Find your Hotel / Flight</tspan>
         </text>
@@ -667,14 +786,18 @@ label{
     <h2>TALAVO Flugsuche!</h2>
     <p>
       Starte jetzt deine weltweite Flugkonfiguration mit Hintergrundmusik.
-      <span class="w-sub-en">Start your worldwide flight configuration with background music now.</span>
+      <span class="w-sub-en">
+        Start your worldwide flight configuration with background music now.
+      </span>
     </p>
-    <button type="button" class="wing-start-btn" id="wEnterBtn" onclick="enterPortal()">
-      <span class="btn-p p1" aria-hidden="true">✈️</span>
-      <span class="btn-p p2" aria-hidden="true">✈️</span>
-      <span class="btn-p p3" aria-hidden="true">✈️</span>
-      <span class="btn-p p4" aria-hidden="true">✈️</span>
-      <span class="wing-btn-txt">Flugsuche starten / Start Flight Search ➡️</span>
+    <button type="button" class="wing-start-btn" onclick="enterPortal()">
+      <span class="btn-p p1">✈️</span>
+      <span class="btn-p p2">✈️</span>
+      <span class="btn-p p3">✈️</span>
+      <span class="btn-p p4">✈️</span>
+      <span class="wing-btn-txt">
+        Flugsuche starten / Start Flight Search ➡️
+      </span>
     </button>
   </div>
 </div>
@@ -700,7 +823,9 @@ label{
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
-    <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">🔇 Musik Aus</button>
+    <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
+      🔇 Musik Aus
+    </button>
     <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
     <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
   </div>
@@ -712,6 +837,13 @@ label{
   <option value="DUS">DUS - Düsseldorf (Deutschland)</option>
   <option value="HAM">HAM - Hamburg (Deutschland)</option>
   <option value="LEJ">LEJ - Leipzig/Halle (Deutschland)</option>
+  <option value="FMO">FMO - Münster / Osnabrück (Deutschland)</option>
+  <option value="DTM">DTM - Dortmund (Deutschland)</option>
+  <option value="CGN">CGN - Köln / Bonn (Deutschland)</option>
+  <option value="STR">STR - Stuttgart (Deutschland)</option>
+  <option value="HAJ">HAJ - Hannover (Deutschland)</option>
+  <option value="BRE">BRE - Bremen (Deutschland)</option>
+  <option value="NUE">NUE - Nürnberg (Deutschland)</option>
   <option value="VIE">VIE - Wien (Österreich)</option>
   <option value="ZRH">ZRH - Zürich (Schweiz)</option>
   <option value="AMS">AMS - Amsterdam (Niederlande)</option>
@@ -739,8 +871,16 @@ label{
   <option value="ILO">ILO - Iloilo (Philippinen)</option>
   <option value="BCD">BCD - Bacolod (Philippinen)</option>
   <option value="BKK">BKK - Bangkok (Thailand)</option>
+  <option value="UTP">UTP - Pattaya / U-Tapao (Thailand)</option>
   <option value="HKT">HKT - Phuket (Thailand)</option>
+  <option value="CNX">CNX - Chiang Mai (Thailand)</option>
+  <option value="USM">USM - Koh Samui (Thailand)</option>
+  <option value="SGN">SGN - Ho-Chi-Minh-Stadt (Vietnam)</option>
+  <option value="HAN">HAN - Hanoi (Vietnam)</option>
+  <option value="DAD">DAD - Da Nang (Vietnam)</option>
+  <option value="PQC">PQC - Phu Quoc (Vietnam)</option>
   <option value="SIN">SIN - Singapur (Singapur)</option>
+  <option value="KUL">KUL - Kuala Lumpur (Malaysia)</option>
   <option value="HKG">HKG - Hongkong (China)</option>
 </datalist>
 <div class="row">
@@ -751,10 +891,10 @@ label{
           <span class="de-txt">🛫 Strecke &amp; Reisedaten</span>
           <span class="en-txt">🛫 Route &amp; Travel Dates</span>
         </span>
-        <a href="https://iata.org" target="_blank" class="iata-lnk">
+        <button type="button" class="iata-lnk" onclick="openIataPop()">
           <span class="de-txt">🔎 Alle IATA-Codes</span>
           <span class="en-txt">🔎 All IATA Codes</span>
-        </a>
+        </button>
       </div>
       <div class="grid2">
         <div class="f req">
@@ -763,7 +903,7 @@ label{
             <span class="en-txt">Departure Airport (City or Code)</span>
           </label>
           <input type="text" id="von" class="txt-inp" list="iataList"
-            placeholder="z.B. FRA oder Paphos" oninput="updLinks()">
+            placeholder="z.B. Münster, FRA, Paphos" oninput="updLinks()">
         </div>
         <div class="f req">
           <label for="nach">
@@ -771,7 +911,7 @@ label{
             <span class="en-txt">Destination Airport (City or Code)</span>
           </label>
           <input type="text" id="nach" class="txt-inp" list="iataList"
-            placeholder="z.B. Pagadian, Dumaguete" oninput="updLinks()">
+            placeholder="z.B. Pattaya, Pagadian" oninput="updLinks()">
         </div>
       </div>
       <div class="grid2">
@@ -836,23 +976,28 @@ label{
       </div>
     </div>
     <div class="bn" id="statusBox">
-      <span class="de-txt">🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben – dann unten Portal anklicken.</span>
-      <span class="en-txt">🔴 Please enter departure, destination and date – then click a portal below.</span>
+      <span class="de-txt">
+        🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben.
+      </span>
+      <span class="en-txt">
+        🔴 Please enter departure, destination and date.
+      </span>
     </div>
   </div>
-  <div class="card">
-    <div>
-      <div class="ct">
-        <span class="de-txt">🧳 Gepäck &amp; Zwischenstopps</span>
-        <span class="en-txt">🧳 Baggage &amp; Layovers</span>
-      </div>
+ <div class="card">
+    <div class="ct">
+      <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
+      <span class="en-txt">✈️ Layovers &amp; Airlines</span>
+    </div>
+    <div class="card-right-body">
       <div class="grid3">
         <div class="f">
           <label>
             <span class="de-txt">Nonstop (Direkt)</span>
             <span class="en-txt">Nonstop (Direct)</span>
           </label>
-          <div id="btnNonStop" class="sw-box" tabindex="0" onclick="toggleOpt('nonstop')">
+          <div id="btnNonStop" class="sw-box" tabindex="0"
+            onclick="toggleOpt('nonstop')">
             <span id="txtNonStop" class="sw-txt">Nonstop: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
@@ -862,7 +1007,8 @@ label{
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
           </label>
-          <div id="btnStop1" class="sw-box" tabindex="0" onclick="toggleOpt('stop1')">
+          <div id="btnStop1" class="sw-box" tabindex="0"
+            onclick="toggleOpt('stop1')">
             <span id="txtStop1" class="sw-txt">1 Stopp: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
@@ -872,103 +1018,364 @@ label{
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
           </label>
-          <div id="btnStop2" class="sw-box" tabindex="0" onclick="toggleOpt('stop2')">
+          <div id="btnStop2" class="sw-box" tabindex="0"
+            onclick="toggleOpt('stop2')">
             <span id="txtStop2" class="sw-txt">2 Stopps: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
       </div>
-      <div class="grid2">
-        <div class="f">
-          <label for="stopCity">
-            <span class="de-txt">Stadt Zwischenstopp (optional)</span>
-            <span class="en-txt">Layover City / Code (optional)</span>
-          </label>
-          <input type="text" id="stopCity" class="txt-inp" list="iataList"
-            placeholder="z.B. IST, DXB, DOH" oninput="updLinks()">
-        </div>
-        <div class="f">
-          <label>
-            <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
-            <span class="en-txt">Low-Cost Airlines (On/Off)</span>
-          </label>
-          <div id="btnLowCost" class="sw-box" tabindex="0" onclick="toggleOpt('lowcost')">
-            <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
-      </div>
       <div class="f">
-        <label for="bagSel">
-          <span class="de-txt">🧳 Gepäck-Auswahl</span>
-          <span class="en-txt">🧳 Baggage Selection</span>
+        <label>
+          <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
+          <span class="en-txt">Low-Cost Airlines (On/Off)</span>
         </label>
-        <select id="bagSel" class="sel-inp" onchange="updLinks()">
-          <option value="" selected>-- Bitte wählen Sie aus... / Please select... --</option>
-          <option value="0">1. Ohne Gepäck</option>
-          <option value="1">2. Mit Handgepäck</option>
-          <option value="2">3. Aufgabegepäck 20 kg</option>
-          <option value="3">4. Aufgabegepäck 32 kg</option>
-          <option value="4">5. Handgepäck + Aufgabegepäck 20 kg</option>
-          <option value="5">6. Handgepäck + Aufgabegepäck 32 kg</option>
-        </select>
+        <div id="btnLowCost" class="sw-box" tabindex="0"
+          onclick="toggleOpt('lowcost')">
+          <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
+          <span class="sw-track"><span class="sw-knob"></span></span>
+        </div>
       </div>
-    </div>
-    <div class="bn">
-      <span class="de-txt">💡 Tipp: Reisezeit, Stopps, Gepäck &amp; Strecke werden direkt an die Portale unten übergeben.</span>
-      <span class="en-txt">💡 Tip: Travel time, stops, baggage &amp; route are transferred directly to the portals below.</span>
     </div>
   </div>
 </div>
 <div class="bb">
-  <div class="ct" style="margin-bottom:6px">
-    <span class="de-txt">🌐 Direkt-Absprung (mit Datenübergabe)</span>
-    <span class="en-txt">🌐 Direct Jump (with Data Transfer)</span>
-  </div>
   <div class="port-grid">
-    <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">🔍 Skyscanner</a>
-    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
-    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
-    <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
-    <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
-    <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
+    <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">
+      🔍 Skyscanner
+    </a>
+    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">
+      🔍 Kayak
+      <small>
+        <span class="de-txt">Low-Cost Airline wählbar</span>
+        <span class="en-txt">Low-Cost airline selectable</span>
+      </small>
+    </a>
+    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">
+      🔍 Momondo
+      <small>
+        <span class="de-txt">Low-Cost Airline wählbar</span>
+        <span class="en-txt">Low-Cost airline selectable</span>
+      </small>
+    </a>
+    <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">
+      🔍 Trip.com
+    </a>
+    <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">
+      🔍 Kiwi.com
+    </a>
+    <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">
+      🔍 Expedia
+    </a>
   </div>
   <div class="hintbox">
-    <span class="de-txt">⚠️ Wichtiger Hinweis: Bitte fülle oben Strecke, Reisedaten &amp; Optionen aus und klicke danach hier auf eines der 6 Vergleichsportale.</span>
-    <span class="en-txt">⚠️ Important Note: Please fill in route, travel dates &amp; options above first, then click one of the 6 comparison portals here.</span>
+    <span class="de-txt">
+      <strong>ℹ️ Wichtiger Hinweis zur Datenübergabe:</strong>
+      <strong>Direkt übernommen werden:</strong> Abflug, Ziel (auch kleinere
+      Orte wie Münster oder Pattaya über den Zielflughafen), Reisedaten,
+      Personen, Reiseklasse sowie Nonstop &amp; Stopps (bei Kayak/Momondo
+      zudem sichere Low-Cost-Airlines inkl. AirAsia-Gruppe, Philippinen,
+      Vietnam &amp; China).<br>
+      <strong>Bitte auf der Zielseite selbst auswählen:</strong> Die genaue
+      <strong>Gepäckauswahl</strong> sowie spezielle Stopp-Filter (bei
+      Skyscanner/Trip.com).<br>
+      <strong>Begründung &amp; Entschuldigung:</strong> Aus technischen
+      Sicherheits- und Tarifgründen blockieren externe Flugportale eine
+      automatische Vorbelegung von Gepäck- und Detailfiltern per Link. Wir
+      bitten diese kleinen Unannehmlichkeiten vielmals zu entschuldigen!
+    </span>
+    <span class="en-txt">
+      <strong>ℹ️ Important Note on Data Transfer:</strong>
+      <strong>Automatically transferred:</strong> Departure, destination (incl.
+      smaller cities like Münster or Pattaya via regional airport), dates,
+      passengers, cabin class, and Nonstop/Stops (plus safe Low-Cost Airlines
+      incl. AirAsia Group, Philippines, Vietnam &amp; China on
+      Kayak/Momondo).<br>
+      <strong>Please select directly on the target website:</strong> Exact
+      <strong>baggage selection</strong> and specific stop filters (on
+      Skyscanner/Trip.com).<br>
+      <strong>Reason &amp; Apology:</strong> For technical security and airline
+      fare reasons, external portals do not allow pre-selecting baggage or
+      detailed filters via URL links. We sincerely apologize!
+    </span>
   </div>
 </div>
-<div id="calPop" class="cal-pop" onclick="if(event.target===this)closeCal()"></div>
+<div id="calPop" class="cal-pop"
+  onclick="if(event.target===this)closeCal()"></div>
+<div id="iataPop" class="cal-pop"
+  onclick="if(event.target===this)closeIataPop()"></div>
 <script>
 let calMode="hin",calY=2026,calM=11;
 let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
-function byId(id){
-  return document.getElementById(id);
-}
-function isEn(){
-  const r=byId("lang-en");
-  return r&&r.checked;
-}
+const SAFE_LCC=[
+  "FR","U2","W6","EW","VY","DY","HV","PC","FZ","G9",
+  "AK","D7","Z2","FD","XJ","QZ","KT",
+  "5J","DG","2R","VJ","BL","VU","QH",
+  "TR","JQ","3K","MM","ZG","7C","LJ","TW","BX","6E","QP",
+  "9C","HO","KN","8L","JD","GS","PN","AQ","UQ"
+];
+const WORLD_AIRPORTS=[
+  ["FRA","Frankfurt am Main (Deutschland)"],
+  ["MUC","München (Deutschland)"],
+  ["BER","Berlin Brandenburg (Deutschland)"],
+  ["DUS","Düsseldorf (Deutschland)"],
+  ["HAM","Hamburg (Deutschland)"],
+  ["LEJ","Leipzig / Halle (Deutschland)"],
+  ["FMO","Münster / Osnabrück (Deutschland)"],
+  ["DTM","Dortmund (Deutschland)"],
+  ["CGN","Köln / Bonn (Deutschland)"],
+  ["STR","Stuttgart (Deutschland)"],
+  ["HAJ","Hannover (Deutschland)"],
+  ["BRE","Bremen (Deutschland)"],
+  ["NUE","Nürnberg (Deutschland)"],
+  ["DRS","Dresden (Deutschland)"],
+  ["FMM","Memmingen / Allgäu (Deutschland)"],
+  ["VIE","Wien / Vienna (Österreich)"],
+  ["SZG","Salzburg (Österreich)"],
+  ["INN","Innsbruck (Österreich)"],
+  ["ZRH","Zürich (Schweiz)"],
+  ["GVA","Genf / Geneva (Schweiz)"],
+  ["BSL","Basel / Mulhouse (Schweiz)"],
+  ["AMS","Amsterdam (Niederlande)"],
+  ["BRU","Brüssel (Belgien)"],
+  ["LHR","London Heathrow (Großbritannien)"],
+  ["LGW","London Gatwick (Großbritannien)"],
+  ["MAN","Manchester (Großbritannien)"],
+  ["DUB","Dublin (Irland)"],
+  ["CDG","Paris Charles de Gaulle (Frankreich)"],
+  ["NCE","Nizza / Côte d'Azur (Frankreich)"],
+  ["MAD","Madrid (Spanien)"],
+  ["BCN","Barcelona (Spanien)"],
+  ["PMI","Palma de Mallorca (Spanien)"],
+  ["IBZ","Ibiza (Spanien)"],
+  ["AGP","Málaga / Costa del Sol (Spanien)"],
+  ["ALC","Alicante (Spanien)"],
+  ["LPA","Gran Canaria (Kanaren)"],
+  ["TFS","Teneriffa Süd (Kanaren)"],
+  ["ACE","Lanzarote (Kanaren)"],
+  ["FUE","Fuerteventura (Kanaren)"],
+  ["LIS","Lissabon (Portugal)"],
+  ["OPO","Porto (Portugal)"],
+  ["FAO","Faro / Algarve (Portugal)"],
+  ["FNC","Funchal / Madeira (Portugal)"],
+  ["FCO","Rom Fiumicino (Italien)"],
+  ["MXP","Mailand Malpensa (Italien)"],
+  ["VCE","Venedig (Italien)"],
+  ["NAP","Neapel (Italien)"],
+  ["CTA","Catania / Sizilien (Italien)"],
+  ["OLB","Olbia / Sardinien (Italien)"],
+  ["ATH","Athen (Griechenland)"],
+  ["HER","Heraklion / Kreta (Griechenland)"],
+  ["RHO","Rhodos (Griechenland)"],
+  ["KGS","Kos (Griechenland)"],
+  ["CFU","Korfu (Griechenland)"],
+  ["JTR","Santorin (Griechenland)"],
+  ["PFO","Paphos (Zypern)"],
+  ["LCA","Larnaka (Zypern)"],
+  ["MLA","Malta (Malta)"],
+  ["IST","Istanbul (Türkei)"],
+  ["AYT","Antalya (Türkei)"],
+  ["ADB","Izmir (Türkei)"],
+  ["CPH","Kopenhagen (Dänemark)"],
+  ["ARN","Stockholm Arlanda (Schweden)"],
+  ["OSL","Oslo (Norwegen)"],
+  ["HEL","Helsinki (Finnland)"],
+  ["WAW","Warschau (Polen)"],
+  ["PRG","Prag (Tschechien)"],
+  ["BUD","Budapest (Ungarn)"],
+  ["SPU","Split (Kroatien)"],
+  ["DBV","Dubrovnik (Kroatien)"],
+  ["DXB","Dubai (VAE)"],
+  ["AUH","Abu Dhabi (VAE)"],
+  ["DOH","Doha (Katar)"],
+  ["MCT","Maskat (Oman)"],
+  ["MNL","Manila Ninoy Aquino (Philippinen)"],
+  ["CRK","Clark / Angeles (Philippinen)"],
+  ["CEB","Cebu Mactan (Philippinen)"],
+  ["PAG","Pagadian (Philippinen)"],
+  ["DGT","Dumaguete (Philippinen)"],
+  ["MPH","Boracay / Caticlan (Philippinen)"],
+  ["KLO","Kalibo / Boracay (Philippinen)"],
+  ["PPS","Puerto Princesa / Palawan (Philippinen)"],
+  ["ENI","El Nido / Palawan (Philippinen)"],
+  ["USU","Coron / Busuanga (Philippinen)"],
+  ["TAG","Panglao / Bohol (Philippinen)"],
+  ["DVO","Davao (Philippinen)"],
+  ["ZAM","Zamboanga (Philippinen)"],
+  ["GES","General Santos (Philippinen)"],
+  ["BXU","Butuan (Philippinen)"],
+  ["CGY","Cagayan de Oro (Philippinen)"],
+  ["TAC","Tacloban (Philippinen)"],
+  ["IAO","Siargao (Philippinen)"],
+  ["ILO","Iloilo (Philippinen)"],
+  ["BCD","Bacolod (Philippinen)"]
+];
+const MORE_AIRPORTS=[
+  ["BKK","Bangkok Suvarnabhumi (Thailand)"],
+  ["DMK","Bangkok Don Mueang (Thailand)"],
+  ["UTP","Pattaya / U-Tapao (Thailand)"],
+  ["HKT","Phuket (Thailand)"],
+  ["CNX","Chiang Mai (Thailand)"],
+  ["USM","Koh Samui (Thailand)"],
+  ["KBV","Krabi (Thailand)"],
+  ["SGN","Ho-Chi-Minh-Stadt / Saigon (Vietnam)"],
+  ["HAN","Hanoi (Vietnam)"],
+  ["DAD","Da Nang (Vietnam)"],
+  ["PQC","Phu Quoc (Vietnam)"],
+  ["CXR","Nha Trang (Vietnam)"],
+  ["SIN","Singapur Changi (Singapur)"],
+  ["KUL","Kuala Lumpur (Malaysia)"],
+  ["PEN","Penang (Malaysia)"],
+  ["LGK","Langkawi (Malaysia)"],
+  ["CGK","Jakarta (Indonesien)"],
+  ["DPS","Denpasar / Bali (Indonesien)"],
+  ["LOP","Lombok (Indonesien)"],
+  ["PNH","Phnom Penh (Kambodscha)"],
+  ["SAI","Siem Reap / Angkor (Kambodscha)"],
+  ["HKG","Hongkong (China)"],
+  ["MFM","Macau (China)"],
+  ["PEK","Peking Capital (China)"],
+  ["PKX","Peking Daxing (China)"],
+  ["PVG","Shanghai Pudong (China)"],
+  ["CAN","Guangzhou / Kanton (China)"],
+  ["SZX","Shenzhen (China)"],
+  ["CTU","Chengdu (China)"],
+  ["CKG","Chongqing (China)"],
+  ["XIY","Xi'an (China)"],
+  ["SYX","Sanya / Hainan (China)"],
+  ["TPE","Taipeh Taoyuan (Taiwan)"],
+  ["HND","Tokio Haneda (Japan)"],
+  ["NRT","Tokio Narita (Japan)"],
+  ["KIX","Osaka Kansai (Japan)"],
+  ["ICN","Seoul Incheon (Südkorea)"],
+  ["PUS","Busan (Südkorea)"],
+  ["DEL","Neu-Delhi (Indien)"],
+  ["BOM","Mumbai / Bombay (Indien)"],
+  ["GOI","Goa (Indien)"],
+  ["CMB","Colombo (Sri Lanka)"],
+  ["MLE","Malé (Malediven)"],
+  ["KTM","Kathmandu (Nepal)"],
+  ["JFK","New York JFK (USA)"],
+  ["EWR","New York Newark (USA)"],
+  ["LAX","Los Angeles (USA)"],
+  ["SFO","San Francisco (USA)"],
+  ["MIA","Miami (USA)"],
+  ["MCO","Orlando (USA)"],
+  ["LAS","Las Vegas (USA)"],
+  ["ORD","Chicago O'Hare (USA)"],
+  ["BOS","Boston (USA)"],
+  ["IAD","Washington Dulles (USA)"],
+  ["HNL","Honolulu / Hawaii (USA)"],
+  ["YYZ","Toronto Pearson (Kanada)"],
+  ["YVR","Vancouver (Kanada)"],
+  ["YUL","Montreal (Kanada)"],
+  ["YYC","Calgary (Kanada)"],
+  ["CUN","Cancún (Mexiko)"],
+  ["MEX","Mexiko-Stadt (Mexiko)"],
+  ["PUJ","Punta Cana (Dom. Republik)"],
+  ["HAV","Havanna (Kuba)"],
+  ["GRU","São Paulo (Brasilien)"],
+  ["GIG","Rio de Janeiro (Brasilien)"],
+  ["EZE","Buenos Aires (Argentinien)"],
+  ["BOG","Bogotá (Kolumbien)"],
+  ["LIM","Lima (Peru)"],
+  ["SCL","Santiago de Chile (Chile)"],
+  ["CPT","Kapstadt (Südafrika)"],
+  ["JNB","Johannesburg (Südafrika)"],
+  ["CAI","Kairo (Ägypten)"],
+  ["HRG","Hurghada (Ägypten)"],
+  ["RMF","Marsa Alam (Ägypten)"],
+  ["RAK","Marrakesch (Marokko)"],
+  ["NBO","Nairobi (Kenia)"],
+  ["ZNZ","Sansibar (Tansania)"],
+  ["MRU","Mauritius (Mauritius)"],
+  ["SEZ","Mahé (Seychellen)"],
+  ["SYD","Sydney (Australien)"],
+  ["MEL","Melbourne (Australien)"],
+  ["BNE","Brisbane (Australien)"],
+  ["PER","Perth (Australien)"],
+  ["AKL","Auckland (Neuseeland)"],
+  ["NAN","Nadi (Fidschi)"]
+];
+const ALL_AIRPORTS=WORLD_AIRPORTS.concat(MORE_AIRPORTS);
+const CITY_TO_IATA={
+  "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
+  "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
+  "leipzig":"LEJ","halle":"LEJ","muenster":"FMO","munster":"FMO",
+  "osnabrueck":"FMO","osnabruck":"FMO","dortmund":"DTM","koeln":"CGN",
+  "koln":"CGN","cologne":"CGN","bonn":"CGN","stuttgart":"STR",
+  "hannover":"HAJ","hanover":"HAJ","bremen":"BRE","nuernberg":"NUE",
+  "nurnberg":"NUE","nuremberg":"NUE","dresden":"DRS","memmingen":"FMM",
+  "wien":"VIE","vienna":"VIE","salzburg":"SZG","innsbruck":"INN",
+  "zuerich":"ZRH","zurich":"ZRH","genf":"GVA","basel":"BSL",
+  "amsterdam":"AMS","bruessel":"BRU","brussel":"BRU","london":"LHR",
+  "manchester":"MAN","dublin":"DUB","paris":"CDG","nizza":"NCE",
+  "madrid":"MAD","barcelona":"BCN","mallorca":"PMI","palma":"PMI",
+  "ibiza":"IBZ","malaga":"AGP","alicante":"ALC","gran canaria":"LPA",
+  "teneriffa":"TFS","tenerife":"TFS","lanzarote":"ACE",
+  "fuerteventura":"FUE","lissabon":"LIS","lisbon":"LIS","porto":"OPO",
+  "faro":"FAO","algarve":"FAO","madeira":"FNC","rom":"FCO","rome":"FCO",
+  "mailand":"MXP","milan":"MXP","venedig":"VCE","neapel":"NAP",
+  "sizilien":"CTA","sardinien":"OLB","athen":"ATH","athens":"ATH",
+  "kreta":"HER","heraklion":"HER","rhodos":"RHO","kos":"KGS",
+  "korfu":"CFU","santorin":"JTR","paphos":"PFO","larnaka":"LCA",
+  "larnaca":"LCA","zypern":"LCA","cyprus":"LCA","malta":"MLA",
+  "istanbul":"IST","antalya":"AYT","izmir":"ADB","kopenhagen":"CPH",
+  "stockholm":"ARN","oslo":"OSL","helsinki":"HEL","warschau":"WAW",
+  "prag":"PRG","budapest":"BUD","split":"SPU","dubrovnik":"DBV",
+  "dubai":"DXB","abu dhabi":"AUH","doha":"DOH","maskat":"MCT",
+  "manila":"MNL","cebu":"CEB","pagadian":"PAG","dumaguete":"DGT",
+  "clark":"CRK","angeles":"CRK","boracay":"MPH","caticlan":"MPH",
+  "kalibo":"KLO","palawan":"PPS","puerto princesa":"PPS",
+  "el nido":"ENI","elnido":"ENI","coron":"USU","busuanga":"USU",
+  "bohol":"TAG","panglao":"TAG","davao":"DVO","zamboanga":"ZAM",
+  "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
+  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD",
+  "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
+  "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
+  "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
+  "da nang":"DAD","danang":"DAD","phu quoc":"PQC","nha trang":"CXR",
+  "singapur":"SIN","singapore":"SIN","kuala lumpur":"KUL",
+  "penang":"PEN","langkawi":"LGK","jakarta":"CGK","bali":"DPS",
+  "denpasar":"DPS","lombok":"LOP","phnom penh":"PNH","siem reap":"SAI",
+  "hongkong":"HKG","hong kong":"HKG","macau":"MFM","peking":"PEK",
+  "beijing":"PEK","shanghai":"PVG","guangzhou":"CAN","kanton":"CAN",
+  "shenzhen":"SZX","chengdu":"CTU","chongqing":"CKG","xian":"XIY",
+  "sanya":"SYX","hainan":"SYX","taipeh":"TPE","taipei":"TPE",
+  "tokio":"HND","tokyo":"HND","osaka":"KIX","kyoto":"KIX",
+  "seoul":"ICN","busan":"PUS","delhi":"DEL","mumbai":"BOM","goa":"GOI",
+  "colombo":"CMB","sri lanka":"CMB","male":"MLE","malediven":"MLE",
+  "maldives":"MLE","kathmandu":"KTM","new york":"JFK",
+  "los angeles":"LAX","san francisco":"SFO","miami":"MIA",
+  "orlando":"MCO","las vegas":"LAS","chicago":"ORD","boston":"BOS",
+  "washington":"IAD","hawaii":"HNL","honolulu":"HNL","toronto":"YYZ",
+  "vancouver":"YVR","montreal":"YUL","calgary":"YYC","cancun":"CUN",
+  "mexiko":"MEX","punta cana":"PUJ","havanna":"HAV","sao paulo":"GRU",
+  "rio":"GIG","buenos aires":"EZE","bogota":"BOG","lima":"LIM",
+  "santiago":"SCL","kapstadt":"CPT","cape town":"CPT",
+  "johannesburg":"JNB","kairo":"CAI","cairo":"CAI","hurghada":"HRG",
+  "marsa alam":"RMF","marrakesch":"RAK","nairobi":"NBO",
+  "sansibar":"ZNZ","zanzibar":"ZNZ","mauritius":"MRU",
+  "seychellen":"SEZ","sydney":"SYD","melbourne":"MEL",
+  "brisbane":"BNE","perth":"PER","auckland":"AKL","fidschi":"NAN"
+};
+function byId(id){return document.getElementById(id);}
+function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function updBgmLabel(){
   const b=byId("mbtn");
   if(!b)return;
   b.classList.toggle("on",bgmOn);
-  if(bgmOn){
-    b.textContent=isEn()?"🔇 Music Off":"🔇 Musik Aus";
-  }else{
-    b.textContent=isEn()?"🎵 Music On":"🎵 Musik An";
-  }
+  b.textContent=bgmOn
+    ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
+    :(isEn()?"🎵 Music On":"🎵 Musik An");
 }
 function startBgm(){
   bgmOn=true;
   try{localStorage.setItem("pab_bgm","on");}catch(e){}
   updBgmLabel();
   const a=byId("bgm");
-  if(a){
-    a.volume=1.0;
-    a.play().catch(function(){});
-  }
+  if(a){a.volume=1.0;a.play().catch(function(){});}
 }
 function stopBgm(){
   bgmOn=false;
@@ -977,19 +1384,15 @@ function stopBgm(){
   const a=byId("bgm");
   if(a)a.pause();
 }
-function toggleBgm(){
-  if(bgmOn){stopBgm();}else{startBgm();}
-}
+function toggleBgm(){if(bgmOn){stopBgm();}else{startBgm();}}
 function enterPortal(){
-  const w=byId("wOverlay");
-  const c=byId("enter-chk");
+  const w=byId("wOverlay"),c=byId("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
 }
 function skipPortal(){
-  const w=byId("wOverlay");
-  const c=byId("enter-chk");
+  const w=byId("wOverlay"),c=byId("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
   bgmOn=false;
@@ -1000,9 +1403,7 @@ function setLang(l){
   byId("lang-en").checked=isE;
   byId("lang-de").checked=!isE;
   document.documentElement.lang=isE?"en":"de";
-  try{
-    localStorage.setItem("pab_lang",isE?"en":"de");
-  }catch(e){}
+  try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
   updDateDisplays();
   updOptButtons();
   updDurLabel();
@@ -1051,26 +1452,15 @@ function updOptButtons(){
 function toggleOpt(w){
   if(w==="nonstop"){
     optNonStop=!optNonStop;
-    if(optNonStop){
-      optStop1=false;
-      optStop2=false;
-    }
+    if(optNonStop){optStop1=false;optStop2=false;}
   }
-  if(w==="stop1"){
-    optStop1=!optStop1;
-    if(optStop1)optNonStop=false;
-  }
-  if(w==="stop2"){
-    optStop2=!optStop2;
-    if(optStop2)optNonStop=false;
-  }
+  if(w==="stop1"){optStop1=!optStop1;if(optStop1)optNonStop=false;}
+  if(w==="stop2"){optStop2=!optStop2;if(optStop2)optNonStop=false;}
   if(w==="lowcost")optLowCost=!optLowCost;
   updOptButtons();
   updLinks();
 }
-function pad2(n){
-  return n<10?"0"+n:""+n;
-}
+function pad2(n){return n<10?"0"+n:""+n;}
 function todayIso(){
   const d=new Date();
   return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
@@ -1096,7 +1486,7 @@ function buildCalDom(){
     '<div class="cal-wk" id="calWk"></div>'+
     '<div class="cal-days" id="calDays"></div>'+
     '<div class="cal-ft">'+
-    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Löschen / Clear</span>'+
+    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Clear</span>'+
     '<span class="cal-btn" onclick="closeCal()">✖ OK</span>'+
     '</div></div>';
 }
@@ -1110,9 +1500,7 @@ function openCal(mode){
   renderCal();
   byId("calPop").classList.add("open");
 }
-function closeCal(){
-  byId("calPop").classList.remove("open");
-}
+function closeCal(){byId("calPop").classList.remove("open");}
 function stepMonth(d){
   calM+=d;
   if(calM>11){calM=0;calY++;}
@@ -1143,8 +1531,10 @@ function pickDate(iso){
 function renderCal(){
   const e=isEn();
   const mStr=e
-    ?"January,February,March,April,May,June,July,August,September,October,November,December"
-    :"Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember";
+    ?"January,February,March,April,May,June,July,August,"+
+     "September,October,November,December"
+    :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
+     "September,Oktober,November,Dezember";
   const mArr=mStr.split(",");
   byId("calTitle").textContent=mArr[calM]+" "+calY;
   byId("calSub").textContent=(calMode==="hin")
@@ -1152,16 +1542,19 @@ function renderCal(){
     :(e?"Select Return Date":"Rückflug-Datum wählen");
   const wk=byId("calWk");
   wk.textContent="";
-  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So").split(",").forEach(function(w){
-    const s=document.createElement("span");
-    s.textContent=w;
-    wk.appendChild(s);
-  });
+  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
+    .split(",").forEach(function(w){
+      const s=document.createElement("span");
+      s.textContent=w;
+      wk.appendChild(s);
+    });
   const daysBox=byId("calDays");
   daysBox.textContent="";
   const firstDow=(new Date(calY,calM,1).getDay()+6)%7;
   const maxDays=new Date(calY,calM+1,0).getDate();
-  const minIso=(calMode==="rueck")?(byId("hin").value||todayIso()):todayIso();
+  const minIso=(calMode==="rueck")
+    ?(byId("hin").value||todayIso())
+    :todayIso();
   const selIso=byId(calMode).value;
   for(let i=0;i<firstDow;i++){
     const emp=document.createElement("span");
@@ -1182,8 +1575,122 @@ function renderCal(){
     daysBox.appendChild(btn);
   }
 }
+function openIataPop(){
+  const pop=byId("iataPop");
+  if(!pop)return;
+  const e=isEn();
+  pop.innerHTML=
+    '<div class="iata-box"><div class="cal-hdr">'+
+    '<span>'+(e?'🔎 Global Airport Finder':'🔎 Weltweite IATA-Suche')+
+    '</span><span class="cal-nav" onclick="closeIataPop()">✖</span>'+
+    '</div><div class="iata-srch">'+
+    '<input type="text" id="iataInp" placeholder="'+
+    (e?'City, island, country or code...':'Stadt, Insel, Land, Code...')+
+    '" oninput="filterIataList()">'+
+    '</div><div class="iata-list" id="iataRes"></div>'+
+    '<div class="cal-ft">'+
+    '<a class="cal-btn" href="https://world-airport-codes.com" '+
+    'target="_blank" rel="noopener">'+
+    (e?'🌐 More Airfields':'🌐 Weitere Flugplätze')+'</a>'+
+    '<span class="cal-btn clr" onclick="closeIataPop()">✖ '+
+    (e?'Close':'Schließen')+'</span></div></div>';
+  pop.classList.add("open");
+  filterIataList();
+  setTimeout(function(){
+    const inp=byId("iataInp");
+    if(inp)inp.focus();
+  },30);
+}
+function closeIataPop(){
+  const pop=byId("iataPop");
+  if(pop)pop.classList.remove("open");
+}
+function pickIata(target,code,label){
+  const el=byId(target);
+  if(el)el.value=code+" - "+label;
+  updLinks();
+  closeIataPop();
+}
+function filterIataList(){
+  const res=byId("iataRes");
+  if(!res)return;
+  const q=normTxt(byId("iataInp")?byId("iataInp").value:"");
+  const e=isEn();
+  res.textContent="";
+  let count=0;
+  for(let i=0;i<ALL_AIRPORTS.length;i++){
+    const code=ALL_AIRPORTS[i][0],name=ALL_AIRPORTS[i][1];
+    if(!q||normTxt(code+" "+name).indexOf(q)!==-1){
+      const row=document.createElement("div");
+      row.className="iata-item";
+      const left=document.createElement("div");
+      const bCode=document.createElement("span");
+      bCode.className="iata-code";
+      bCode.textContent=code;
+      const bName=document.createElement("span");
+      bName.className="iata-name";
+      bName.textContent=name;
+      left.appendChild(bCode);
+      left.appendChild(bName);
+      const acts=document.createElement("div");
+      acts.className="iata-acts";
+      const btnVon=document.createElement("button");
+      btnVon.type="button";
+      btnVon.className="iata-pick";
+      btnVon.textContent=e?"🛫 From":"🛫 Abflug";
+      btnVon.onclick=function(){pickIata("von",code,name);};
+      const btnNach=document.createElement("button");
+      btnNach.type="button";
+      btnNach.className="iata-pick dst";
+      btnNach.textContent=e?"🛬 To":"🛬 Ziel";
+      btnNach.onclick=function(){pickIata("nach",code,name);};
+      acts.appendChild(btnVon);
+      acts.appendChild(btnNach);
+      row.appendChild(left);
+      row.appendChild(acts);
+      res.appendChild(row);
+      count++;
+      if(count>=80)break;
+    }
+  }
+  if(count===0){
+    const emp=document.createElement("div");
+    emp.style.padding="12px";
+    emp.style.textAlign="center";
+    emp.style.fontWeight="bold";
+    emp.style.color="#0c4a6e";
+    emp.textContent=e
+      ?"No airport found – use button below."
+      :"Kein Treffer – nutze den Button unten.";
+    res.appendChild(emp);
+  }
+}
+function normTxt(s){
+  return (s||"").trim().toLowerCase()
+    .replace(/ä/g,"ae").replace(/ö/g,"oe")
+    .replace(/ü/g,"ue").replace(/ß/g,"ss");
+}
 function cleanIata(val){
-  return (val||"").trim().toUpperCase().slice(0,3);
+  const raw=(val||"").trim();
+  if(!raw)return "";
+  const mCode=raw.match(/^([A-Za-z]{3})(?:\b|\s|-)/);
+  if(mCode&&raw.length===3)return mCode[1].toUpperCase();
+  if(mCode&&raw.indexOf("-")>0)return mCode[1].toUpperCase();
+  const norm=normTxt(raw);
+  if(CITY_TO_IATA[norm])return CITY_TO_IATA[norm];
+  const keys=Object.keys(CITY_TO_IATA);
+  for(let i=0;i<keys.length;i++){
+    if(norm.indexOf(keys[i])!==-1)return CITY_TO_IATA[keys[i]];
+  }
+  const letters=raw.replace(/[^A-Za-z]/g,"").toUpperCase();
+  return letters.length===3?letters:"";
+}
+function cleanCityLabel(val){
+  const raw=(val||"").trim();
+  if(!raw)return "";
+  const mFull=raw.match(/^[A-Za-z]{3}\s*-\s*([^(]+)/);
+  if(mFull)return mFull[1].trim();
+  return raw;
 }
 function skyDate(d){
   return d?d.replace(/-/g,"").slice(2):"";
@@ -1203,56 +1710,67 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
   const sHin=skyDate(hin),sRueck=skyDate(rueck);
   const maxDur=parseInt(byId("durRng").value||"60",10);
-  const bagVal=byId("bagSel").value;
-  const bag=(bagVal==="")?-1:parseInt(bagVal,10);
   const directOnly=optNonStop;
-  const stopCity=cleanIata(byId("stopCity").value);
   const pfx="https"+":"+"//";
   if(type==="sky"){
-    const sDom=e?("www."+"skyscanner."+"net"):("www."+"skyscanner."+"de");
+    const sDom=e
+      ?("www."+"skyscanner."+"net")
+      :("www."+"skyscanner."+"de");
     const sCls=(cls==="premium")?"premiumeconomy":cls;
     let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
     if(sRueck)u+=sRueck+"/";
     u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
-    u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
-    u+=e?"&market=US&locale=en-US&currency=USD":"&market=DE&locale=de-DE&currency=EUR";
+    u+="&rtn="+(rueck?"1":"0");
+    u+="&preferdirects="+(directOnly?"true":"false");
+    u+=e
+      ?"&market=US&locale=en-US&currency=USD"
+      :"&market=DE&locale=de-DE&currency=EUR";
     return u;
   }
   if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
       ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
-      :(e?("www."+"momondo."+"com/flight-search/"):("www."+"momondo."+"de/flight-search/"));
+      :(e
+        ?("www."+"momondo."+"com/flight-search/")
+        :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
     const fs=[];
     if(directOnly)fs.push("stops=0");
-    else if(optStop1&&!optStop2)fs.push("stops=-2");
-    if(bag===1||bag===4||bag===5)fs.push("cfc=1");
-    if(bag>=2)fs.push("bags=1");
+    else if(optStop1&&!optStop2)fs.push("stops=1");
+    else if(optStop2&&!optStop1)fs.push("stops=2");
+    if(!optLowCost){
+      const excl=SAFE_LCC.map(function(c){return "-"+c;}).join(",");
+      fs.push("airlines="+excl);
+    }
     if(fs.length>0)u+="&fs="+fs.join(";");
     if(maxDur<60)u+="&dur="+(maxDur*60);
     return u;
   }
   if(type==="trp"){
     const tHost=e?("www."+"trip."+"com"):("de."+"trip."+"com");
-    const tCls=(cls==="premium")?"Y_S":(cls==="business")?"C":(cls==="first")?"F":"Y";
-    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow;
-    u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+tCls;
+    const tCls=(cls==="premium")?"Y_S"
+      :(cls==="business")?"C"
+      :(cls==="first")?"F":"Y";
+    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow;
+    u+="/tickets-"+vLow+"-"+nLow;
+    u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin;
+    u+="&adult="+pax+"&class="+tCls;
     if(e)u+="&locale=en-XX";
     if(directOnly)u+="&nonstoponly=on";
-    return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
+    return rueck
+      ?(u+"&rdate="+rueck+"&flighttype=rt")
+      :(u+"&flighttype=ow");
   }
   if(type==="kwi"){
     const kLang=e?"/en":"";
-    let u=pfx+"www."+"kiwi."+"com"+kLang+"/deep?from="+von+"&to="+nach+"&departure="+hin;
+    let u=pfx+"www."+"kiwi."+"com"+kLang+"/deep?from="+von;
+    u+="&to="+nach+"&departure="+hin;
     if(rueck)u+="&return="+rueck;
     u+="&adults="+pax;
     if(directOnly)u+="&stopNumber=0";
     else if(optStop1&&!optStop2)u+="&stopNumber=1";
-    if(stopCity.length===3)u+="&stopover="+stopCity;
-    if(bag===4||bag===5)u+="&bags="+pax+"."+pax;
-    else if(bag===2||bag===3)u+="&bags="+pax+".0";
-    else if(bag===1)u+="&bags=0."+pax;
+    else if(optStop2&&!optStop1)u+="&stopNumber=2";
     return u;
   }
   const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
@@ -1262,10 +1780,14 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   u+="&leg1=from:"+von+",to:"+nach+",departure:"+eHin+"TANYT";
   if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+eRueck+"TANYT";
   if(directOnly)u+="&options=maxhops:0";
+  else if(optStop1&&!optStop2)u+="&options=maxhops:1";
+  else if(optStop2&&!optStop1)u+="&options=maxhops:2";
   return u+"&passengers=adults:"+pax+"&mode=search";
 }
 function updLinks(){
-  const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
+  const vonRaw=byId("von").value||"",nachRaw=byId("nach").value||"";
+  const von=cleanIata(vonRaw),nach=cleanIata(nachRaw);
+  const nachOrt=cleanCityLabel(nachRaw)||nach;
   let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
   if(hin&&hin<todayIso()){
     hin="";
@@ -1281,15 +1803,16 @@ function updLinks(){
   }
   const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
   try{
-    localStorage.setItem("fyt_von",von);
-    localStorage.setItem("fyt_nach",nach);
+    localStorage.setItem("fyt_von",vonRaw.trim());
+    localStorage.setItem("fyt_nach",nachRaw.trim());
     localStorage.setItem("fyt_hin",hin);
     localStorage.setItem("fyt_rueck",rueck);
     localStorage.setItem("fyt_pax",pax);
   }catch(e){}
-  byId("lnkHtl").href="meine-hotelsuche.html?ziel="+encodeURIComponent(nach)+
-    "&hin="+encodeURIComponent(hin)+"&rueck="+encodeURIComponent(rueck)+
-    "&pax="+encodeURIComponent(pax);
+  byId("lnkHtl").href="meine-hotelsuche.html?ziel="+
+    encodeURIComponent(nachOrt)+"&hin="+encodeURIComponent(hin)+
+    "&rueck="+encodeURIComponent(rueck)+"&pax="+encodeURIComponent(pax);
+  const sb=byId("statusBox");
   if(von.length===3&&nach.length===3&&hin){
     byId("lnkSky").href=buildUrl("sky",von,nach,hin,rueck,pax,cls);
     byId("lnkKyk").href=buildUrl("kyk",von,nach,hin,rueck,pax,cls);
@@ -1297,12 +1820,21 @@ function updLinks(){
     byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
     byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
     byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
-    const sb=byId("statusBox");
     if(sb){
       sb.style.borderColor="#16a34a";
       sb.style.background="#f0fdf4";
       sb.style.color="#166534";
+      sb.innerHTML=isEn()
+        ?("🟢 Route ready: <strong>"+von+" ➡️ "+nach+"</strong>")
+        :("🟢 Strecke bereit: <strong>"+von+" ➡️ "+nach+"</strong>");
     }
+  }else if(sb){
+    sb.style.borderColor="#0284c7";
+    sb.style.background="#eff6ff";
+    sb.style.color="#1e3a8a";
+    sb.innerHTML=isEn()
+      ?"🔴 Please enter departure, destination and date."
+      :"🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben.";
   }
 }
 function goPortal(type){
@@ -1334,9 +1866,7 @@ function restoreState(){
       if(v&&byId(k))byId(k).value=v;
     });
   }catch(e){}
-  if(bgmPref==="off"){
-    skipPortal();
-  }
+  if(bgmPref==="off")skipPortal();
   const rng=byId("durRng");
   if(rng)rng.value="60";
   updDurLabel();
@@ -1348,3 +1878,7 @@ restoreState();
 </script>
 </body>
 </html>
+
+
+  
+  
