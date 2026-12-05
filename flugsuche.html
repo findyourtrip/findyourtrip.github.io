@@ -455,31 +455,38 @@ label{
 .port-grid{
   display:grid;
   grid-template-columns:repeat(6,1fr);
-  gap:8px;
+  gap:7px;
   flex-shrink:0
 }
-@media(max-width:860px){
+@media(max-width:960px){
   .port-grid{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:480px){
+@media(max-width:520px){
   .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  height:36px;
+  min-height:38px;
   border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
   text-decoration:none;
   font-weight:bold;
-  font-size:.87rem;
+  font-size:.84rem;
+  line-height:1.15;
   border:1px solid #38bdf8;
   text-align:center;
-  padding:0 8px;
-  white-space:nowrap;
+  padding:3px 6px;
   box-shadow:0 3px 8px rgba(2,132,199,.25)
+}
+.pbtn small{
+  font-size:.66rem;
+  font-weight:bold;
+  color:#fde047;
+  display:block
 }
 .pbtn:hover{
   background:#0369a1
@@ -643,8 +650,8 @@ label{
   border-left:7px solid #dc2626;
   border-radius:8px;
   padding:11px 16px;
-  font-size:.98rem;
-  line-height:1.45;
+  font-size:.96rem;
+  line-height:1.42;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{
@@ -883,7 +890,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-        <div class="f">
+          <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 2</span>
             <span class="en-txt">Stopover 2</span>
@@ -920,8 +927,14 @@ label{
 <div class="bb">
   <div class="port-grid">
     <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">🔍 Skyscanner</a>
-    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">🔍 Kayak</a>
-    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">🔍 Momondo</a>
+    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">
+      🔍 Kayak
+      <small><span class="de-txt">Low-Cost Airline wählbar</span><span class="en-txt">Low-Cost airline selectable</span></small>
+    </a>
+    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">
+      🔍 Momondo
+      <small><span class="de-txt">Low-Cost Airline wählbar</span><span class="en-txt">Low-Cost airline selectable</span></small>
+    </a>
     <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">🔍 Trip.com</a>
     <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">🔍 Kiwi.com</a>
     <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">🔍 Expedia</a>
@@ -929,13 +942,13 @@ label{
   <div class="hintbox">
     <span class="de-txt">
       <strong>ℹ️ Wichtiger Hinweis zur Datenübergabe:</strong>
-      <strong>Direkt übernommen werden:</strong> Abflug, Ziel, Reisedaten, Personen, Reiseklasse sowie Nonstop &amp; Stopps (bei Kayak/Momondo/Kiwi auch der Umsteigeort).<br>
+      <strong>Direkt übernommen werden:</strong> Abflug, Ziel, Reisedaten, Personen, Reiseklasse sowie Nonstop &amp; Stopps (bei Kayak/Momondo/Kiwi auch der Umsteigeort; bei Kayak/Momondo zudem sichere Low-Cost-Airlines weltweit inkl. Asien, Philippinen, Vietnam &amp; China).<br>
       <strong>Bitte auf der Zielseite selbst auswählen:</strong> Die genaue <strong>Gepäckauswahl</strong>, spezielle Stopp-Filter (bei Skyscanner/Trip.com) sowie die feste Umsteigestation über die dortige Multi-Stopp-Suche.<br>
       <strong>Begründung &amp; Entschuldigung:</strong> Aus technischen Sicherheits- und Tarifgründen blockieren externe Flugportale eine automatische Vorbelegung von Gepäck- und Detailfiltern per Link. Wir bitten diese kleinen Unannehmlichkeiten vielmals zu entschuldigen!
     </span>
     <span class="en-txt">
       <strong>ℹ️ Important Note on Data Transfer:</strong>
-      <strong>Automatically transferred:</strong> Departure, destination, dates, passengers, cabin class, and Nonstop/Stops (plus layover airport on Kayak/Momondo/Kiwi).<br>
+      <strong>Automatically transferred:</strong> Departure, destination, dates, passengers, cabin class, and Nonstop/Stops (plus layover airport on Kayak/Momondo/Kiwi, and safe Low-Cost Airlines worldwide incl. Asia, Philippines, Vietnam &amp; China on Kayak/Momondo).<br>
       <strong>Please select directly on the target website:</strong> Your exact <strong>baggage selection</strong>, specific stop filters (on Skyscanner/Trip.com), and fixed layover cities via their multi-city search.<br>
       <strong>Reason &amp; Apology:</strong> For technical security and airline fare reasons, external flight portals do not allow pre-selecting baggage or detailed filters via URL links. We sincerely apologize for this minor inconvenience!
     </span>
@@ -946,6 +959,13 @@ label{
 let calMode="hin",calY=2026,calM=11;
 let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
+const SAFE_LCC=[
+  "FR","U2","W6","EW","VY","DY","HV","PC","FZ","G9",
+  "AK","D7","Z2","FD","XJ","QZ","KT",
+  "5J","DG","2R","VJ","BL","VU","QH",
+  "TR","JQ","3K","MM","ZG","7C","LJ","TW","BX","6E","QP",
+  "9C","HO","KN","8L","JD","GS","PN","AQ","UQ"
+];
 function byId(id){
   return document.getElementById(id);
 }
@@ -1230,6 +1250,10 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     else if(optStop1&&!optStop2)fs.push("stops=1");
     else if(optStop2&&!optStop1)fs.push("stops=2");
     if(stopCity.length===3)fs.push("layoverairports="+stopCity);
+    if(!optLowCost){
+      const excl=SAFE_LCC.map(function(c){return "-"+c;}).join(",");
+      fs.push("airlines="+excl);
+    }
     if(fs.length>0)u+="&fs="+fs.join(";");
     if(maxDur<60)u+="&dur="+(maxDur*60);
     return u;
@@ -1349,3 +1373,9 @@ restoreState();
 </script>
 </body>
 </html>
+
+
+  
+
+
+  
